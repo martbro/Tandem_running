@@ -3,6 +3,8 @@
 from collections import defaultdict
 
 from .criteria import note, score_class, signed_rows
+from .rule_prediction import splice_effect_predicted
+from .selection import CODING, consequence_set
 
 
 EXCLUSIVE = (
@@ -15,7 +17,26 @@ def active(rows, *codes):
     return all(rows[code]["status"] == "applied" for code in codes)
 
 
-def remove_incompatible(rows, alerts, generic):
+def bs3_exclusion(annotation):
+    """Identify S4 exclusions for benign protein-assay evidence."""
+    if splice_effect_predicted(annotation):
+        return "BS3 exclu : effet d’épissage prédit dans l’annotation (S4)."
+    terms = consequence_set({"consequence": annotation.get("all_consequences")
+                             or annotation.get("consequence")})
+    # A splice-region consequence alone can also describe an intronic site.
+    exonic_splice_region = "splice_region_variant" in terms and bool(terms & CODING)
+    if annotation.get("exon_boundary_3bp") is True or exonic_splice_region:
+        return "BS3 exclu : variant dans les trois premières ou dernières bases d’un exon (S4)."
+    return None
+
+
+def remove_incompatible(rows, alerts, generic, annotation):
+    if generic:
+        reason = bs3_exclusion(annotation)
+        if reason:
+            if active(rows, "BS3"):
+                alerts.append(reason)
+            note(rows["BS3"], reason, status="not_applicable")
     for priority, other in EXCLUSIVE if generic else ():
         if active(rows, priority, other):
             note(rows[other], f"Combinaison exclue avec {priority} (S4).")

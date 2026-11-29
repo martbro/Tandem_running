@@ -157,11 +157,27 @@ def pvs1_event(data, annotation, consequence, rna):
     return row
 
 
-def pm4(annotation, consequence):
-    """Use a characterized in-frame downstream stop for a stop-loss SNV."""
+def pm4(annotation, context, consequence):
+    """Evaluate stop-loss extensions and last-exon GOF truncations."""
+    data = annotation.get("lof")
+    if consequence == "stop_gained" and token(context.get("mechanism")) in {
+        "gof", "gain_of_function",
+    }:
+        if not transcript_assessed(data) or data.get("last_exon") is not True:
+            return result("Troncation du dernier exon du transcrit pertinent à documenter.")
+        disease = token(context.get("disease"))
+        if not disease or token(data.get("disease")) != disease:
+            return result("Lien entre la troncation et la maladie évaluée à documenter.")
+        if data.get("truncation_causes_gof") is not True:
+            return result("Gain de fonction lié à la troncation à documenter.")
+        established = data.get("truncation_gof_established") is True
+        reason = "Troncation du dernier exon causant un gain de fonction."
+        if established:
+            reason += " Mécanisme établi pour ce gène et cette maladie."
+        return result(reason, "strong" if established else "moderate",
+                      data["source"], (data["evidence_id"],))
     if consequence != "stop_lost":
         return result("Allongement protéique à évaluer si pertinent.")
-    data = annotation.get("lof")
     if not transcript_assessed(data):
         return result("Conséquence sur le transcrit pertinent à documenter.")
     if data.get("stop_before_polya") is True:
@@ -179,5 +195,5 @@ def assess_lof(annotation, context):
         why = "Conséquence transcriptomique non renseignée."
         return {code: result(why) for code in ("PVS1", "PM4")}
     rows = {"PVS1": pvs1(annotation, context, consequence)}
-    rows["PM4"] = pm4(annotation, consequence)
+    rows["PM4"] = pm4(annotation, context, consequence)
     return rows

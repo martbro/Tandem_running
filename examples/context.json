@@ -1,5 +1,6 @@
 {
   "inheritance": "AD",
   "disease": "Affection mendélienne simulée",
+  "mechanism": "LOF",
   "gene": "GENE_DEMO"
 }

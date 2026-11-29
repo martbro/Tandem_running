@@ -79,9 +79,14 @@ def _classify(args):
     annotation = None
     if args.annotation is not None:
         annotation = parse_annotation(_read_text(args.annotation), variant)
+    overrides = []
+    if args.overrides is not None:
+        overrides = json.loads(_read_text(args.overrides))
+        if not isinstance(overrides, list):
+            raise ValueError("Les modifications de critères doivent former une liste JSON.")
     with _classifier(args) as classifier:
         result = classifier.classify(
-            variant, context, annotation, _object(args.overrides)
+            variant, context, annotation, overrides
         )
     print(json.dumps(result, indent=2, ensure_ascii=True, allow_nan=False))
 
@@ -233,7 +238,7 @@ def _classify_parser(commands):
     _common_context(command)
     command.add_argument("--variant", required=True, help="chr1:123:A:G")
     command.add_argument("--annotation", help="Fichier d’annotation ou -")
-    command.add_argument("--overrides", help="Critères modifiés au format JSON")
+    command.add_argument("--overrides", help="Liste JSON de modifications de critères")
     command.set_defaults(run=_classify)
 
 

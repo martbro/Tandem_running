@@ -16,8 +16,11 @@ demande. Utiliser le bouton de validation après avoir relu les preuves.
 
 Pour essayer l’interface, saisir `chr1:123:A:G` avec la transmission AD et coller
 `examples/annotation_a_coller.json` dans les annotations. Le résultat simulé est
-VUS à 3 points (PM2 et PP3). Ajouter le fichier `examples/ps3.tsv` donne LP à
-7 points si le contexte est inchangé. Les exemples sont entièrement simulés.
+VUS à 3 points (PM2 et PP3). Renseigner ensuite l’affection
+`Affection mendélienne simulée`, choisir le mécanisme « Perte de fonction »
+et ajouter `examples/ps3.tsv`. L’essai PS3 du gène `GENE_DEMO` apporte
+4 points pour cette affection et porte la proposition à LP (7 points).
+Les exemples sont entièrement simulés.
 
 **Linux.** Depuis le dossier extrait, utiliser Python 3.10 ou plus récent.
 
@@ -129,15 +132,52 @@ Adapter les ressources de la tâche à la taille du VCF et au stockage du cluste
   BA1/BS1/PM2, les prédictions PP3/BP4/BP7, des branches de PVS1, les
   comparaisons PS1/PM5 documentées et les données cliniques structurées
   PS2/PM6, PM3, PP1 et PP4. Autres situations à documenter en revue.
+- En cotation générique, PM1 fort demande une preuve propre au résidu
+  critique d’un variant faux-sens. Documenter la source et la justification
+  et confirmer `critical_residue: true` dans la modification de critère.
+  Par exemple, `classify --overrides modifications.json` lit une liste JSON
+  de la forme suivante (données simulées).
+
+  ```json
+  [
+    {
+      "code": "PM1", "strength": "strong", "critical_residue": true,
+      "reason": "Le résidu modifié est indispensable à la fonction du domaine étudié.",
+      "source": "Étude simulée du résidu", "evidence_ids": ["residu-demo"]
+    }
+  ]
+  ```
+- Pour PM4, une troncation avec gain de fonction dans le dernier exon du
+  transcrit clinique peut être cotée avec `consequence: "stop_gained"` dans
+  l’annotation et `mechanism: "GOF"` dans le contexte. Renseigner la même
+  maladie dans `context.disease` et dans `lof.disease`. Le bloc `lof` documente
+  `transcript_relevant`, `last_exon` et `truncation_causes_gof` (tous à
+  `true`), ainsi que la `source` et l’`evidence_id`. La force est modérée
+  et passe à forte avec `truncation_gof_established: true` lorsque les
+  données établissent ce mécanisme pour le gène et la maladie considérés.
+- En cotation générique, le logiciel écarte BS3 pour un essai protéique
+  lorsqu’un effet d’épissage est prédit ou que le variant touche l’une des
+  trois premières ou dernières bases d’un exon. Les champs booléens
+  `splice_effect_predicted` et `exon_boundary_3bp` permettent de fournir
+  ces informations. Le moteur exploite aussi un score SpliceAI applicable
+  d’au moins 0,2 et, lorsqu’il est disponible, le positionnement MANE.
 - Le résumé clinique et la ségrégation en texte libre sont conservés dans la
   fiche. Pour une proposition cotée, ajouter des observations structurées,
   ou sélectionner le critère et sa force avec une justification et une
   source. Utiliser des identifiants de preuve stables pour repérer les
   observations réutilisées.
-- Le fichier fonctionnel PS3 est un TSV ou CSV UTF-8 comportant
-  `variant`, `strength` et `reason`. `source` et `evidence_id` sont facultatifs.
-  Une ligne unique par allèle, issue d’un essai protéique spécifique validé,
-  a priorité sur les preuves PS3 importées de la littérature. Les essais
+- Le fichier fonctionnel PS3 est un TSV ou CSV UTF-8. Pour coter un essai
+  protéique validé, renseigner `variant`, `gene`, `disease`, `mechanism`,
+  `strength` et `reason`. `source` et `evidence_id` identifient sa provenance.
+  Un même allèle peut avoir plusieurs lignes pour des contextes différents.
+  Utiliser le même identifiant de maladie dans le fichier et dans la fiche.
+  Les mécanismes reconnus pour la cotation automatique sont `LOF`, `GOF` et
+  `DN` (perte de fonction, gain de fonction et effet dominant négatif).
+  Une ligne du laboratoire correspondant au contexte a priorité sur une
+  preuve de littérature applicable. Fournir également `gene`, `disease` et
+  `mechanism` dans une preuve importée sous `functional_ps3`. Les anciens
+  fichiers restent lisibles. Pour réutiliser leurs essais, documenter leur
+  contexte ou justifier explicitement une cotation manuelle. Les essais
   d’épissage ARN relèvent de l’évaluation PVS1(RNA) ou BP7(RNA) selon S4.
 - Pour un gène associé à plusieurs maladies, renseigner la maladie et le
   mécanisme pertinents. Quand plusieurs gènes ou transcrits sont candidats,
@@ -146,7 +186,14 @@ Adapter les ressources de la tâche à la taille du VCF et au stockage du cluste
 - `provisional` signifie proposition non validée. Les cas `needs_context`,
   `not_evaluable`, `out_of_scope` et `review_required` peuvent avoir une classe
   vide. `approved` correspond à la validation explicitement saisie par
-  l’utilisateur dans cette session.
+  l’utilisateur dans cette session. Pour valider, renseigner l’affection et
+  la zygosité du patient (`zygosity` dans le contexte JSON, avec la valeur
+  `heterozygous`, `homozygous`, `hemizygous` ou `mosaic`).
+  Lorsqu’une description HGVS d’ADNc est fournie,
+  indiquer le transcrit clinique avec sa version. Une proposition peut être
+  calculée avant que ces éléments de compte rendu soient disponibles.
+  En traitement VCF, utiliser `--contexts` pour préciser la zygosité
+  propre à chaque allèle du patient.
 
 ## ClinGen VCEP
 
@@ -171,8 +218,9 @@ des profils de seuils partiels validés localement sont chargeables avec
 
 Durkie et al., *Association for Clinical Genomic Science Best Practice
 Guidelines for Variant Classification in Rare Disease*, 2026,
-recommandation 6, figures 1 et 2, suppléments S2, S3 et S4.
+recommandations 6, 10 et 12, figures 1 et 2, suppléments S2, S3 et S4.
 [DOI 10.1136/jmg-2026-111835](https://doi.org/10.1136/jmg-2026-111835)
+· [Tables supplémentaires](https://jmg.bmj.com/content/jmedgenet/early/2026/11/16/jmg-2026-111835/DC1/embed/inline-supplementary-material-1.pdf?download=true)
 
 [ClinGen CSpec](https://cspec.genome.network/cspec/ui/svi/srvc) ·
 [Catalogue ClinGen](https://cspec.genome.network/cspec/api/svis) ·

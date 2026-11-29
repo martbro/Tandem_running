@@ -1,2 +1,2 @@
-variant	strength	reason	source	evidence_id
-chr1:123:A:G	strong	Essai protéique spécifique simulé validé avec témoins.	Contrôles simulés	essai-demo-1
+variant	strength	reason	source	evidence_id	gene	disease	mechanism
+chr1:123:A:G	strong	Essai protéique spécifique simulé validé avec témoins.	Contrôles simulés	essai-demo-1	GENE_DEMO	Affection mendélienne simulée	LOF

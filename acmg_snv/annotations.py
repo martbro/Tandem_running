@@ -29,6 +29,7 @@ _INTS = {
 _BOOLEAN = {
     "population_pass", "population_eligible", "population_absence_verified",
     "bp7_rna_used", "protein_splice_impact_excluded",
+    "exon_boundary_3bp", "splice_effect_predicted",
 }
 _JSON = {"lof", "comparators", "functional_ps3"}
 
