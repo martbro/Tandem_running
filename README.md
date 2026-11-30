@@ -6,6 +6,8 @@ commande VCF utilisent le même moteur Python. Les fichiers sont lus sur le post
 de travail. Aucune connexion Internet ni installation de dépendances ne sont
 nécessaires à l’exécution.
 
+Pour préparer un dossier, consulter le [manuel des fichiers d’annotation et de contexte](docs/manuel-annotation-contexte.md). Il détaille chaque champ et montre comment reproduire une classification, interpréter son score et vérifier son statut de revue.
+
 ## Démarrer
 
 **Windows x64.** Extraire l’archive dans un dossier utilisateur, puis ouvrir
