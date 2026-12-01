@@ -8,6 +8,8 @@ nécessaires à l’exécution.
 
 Pour préparer un dossier, consulter le [manuel des fichiers d’annotation et de contexte](docs/manuel-annotation-contexte.md). Il détaille chaque champ et montre comment reproduire une classification, interpréter son score et vérifier son statut de revue.
 
+Le [catalogue public gène–maladie](catalogue/genes-maladies/README.md) réunit les entrées HGNC, les évaluations du lien gène–maladie, les mécanismes rapportés, les transcrits MANE et les spécifications PVS1 des VCEP. Le classeur se filtre par gène, maladie et transmission.
+
 ## Démarrer
 
 **Windows x64.** Extraire l’archive dans un dossier utilisateur, puis ouvrir
