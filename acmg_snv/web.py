@@ -47,13 +47,8 @@ def _read_ps3(payload):
     ps3_text = _read_input(payload, "ps3", str, "")
     if not ps3_text.strip():
         return None
-    rows = load_ps3(text=ps3_text)
     filename = _read_input(payload, "ps3_name", str, "")
-    if filename:
-        for entry in rows.values():
-            if entry["source"] == "fichier PS3 importé":
-                entry["source"] = filename
-    return rows
+    return load_ps3(text=ps3_text, source_name=filename)
 
 
 def _classify(classifier, payload):

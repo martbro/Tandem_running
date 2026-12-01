@@ -61,6 +61,16 @@
             </select>
           </div>
           <div>
+            <label for="zygosity">Zygosité du patient</label>
+            <select id="zygosity" name="zygosity">
+              <option value="">À préciser pour valider</option>
+              <option value="heterozygous">Hétérozygote</option>
+              <option value="homozygous">Homozygote</option>
+              <option value="hemizygous">Hémizygote</option>
+              <option value="mosaic">Mosaïque</option>
+            </select>
+          </div>
+          <div>
             <label for="mechanism">Mécanisme de la maladie</label>
             <select id="mechanism" name="mechanism">
               <option value="">À préciser</option>
@@ -82,15 +92,17 @@
         <p class="hint" id="annotation-help">
           Pour le VCF annoté, incluez l’en-tête VEP INFO/CSQ.
         </p>
-        <label for="functional-file">Données fonctionnelles PS3 (TSV)</label>
+        <label for="functional-file">Données fonctionnelles PS3 (TSV ou CSV)</label>
         <input id="functional-file" type="file"
-               accept=".tsv,.txt,text/plain,text/tab-separated-values">
+               accept=".tsv,.csv,.txt,text/csv,text/plain,text/tab-separated-values">
         <button type="button" class="secondary" id="clear-functional" hidden>
           Retirer le tableau PS3
         </button>
         <p class="hint">
           Colonnes obligatoires <code>variant</code>, <code>strength</code>
-          et <code>reason</code>. Encodage UTF-8.
+          et <code>reason</code>. Pour la cotation automatique, renseignez aussi
+          <code>gene</code>, <code>disease</code> et <code>mechanism</code>
+          pour le contexte étudié. Encodage UTF-8.
         </p>
         <p class="hint" id="functional-status" aria-live="polite"></p>
       </details>

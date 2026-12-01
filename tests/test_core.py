@@ -95,13 +95,15 @@ class CoreTests(unittest.TestCase):
         ))
 
     def test_functional_file_takes_priority(self):
-        text = "variant\tstrength\treason\nchr1:123:A:G\tstrong\tEssai.\n"
+        text = ("variant\tstrength\treason\tgene\tdisease\tmechanism\n"
+                "chr1:123:A:G\tstrong\tEssai.\tGENE_DEMO\tMaladie simulée\tLOF\n")
         annotation = BASE | {"functional_ps3": {
             "validated": True, "strength": "supporting", "reason": "papier",
+            "gene": "GENE_DEMO", "disease": "Maladie simulée", "mechanism": "LOF",
             "source": "PMID simulé", "evidence_id": "papier",
         }}
         report = self.engine.classify(
-            SNV, CONTEXT, annotation, ps3=load_ps3(text=text),
+            SNV, CONTEXT | {"mechanism": "LOF"}, annotation, ps3=load_ps3(text=text),
         )
         self.assertEqual(row(report, "PS3")["points"], 4)
         self.assertEqual(row(report, "PS3")["origin"], "laboratory_ps3")

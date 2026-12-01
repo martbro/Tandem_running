@@ -58,11 +58,11 @@ const phaseChecks = {
 };
 const contextFields = [
   "inheritance", "gene", "disease", "mechanism", "phenotype", "segregation",
-  "transcript", "conflict-resolution", "vcep-exclusion-reason",
+  "transcript", "zygosity", "conflict-resolution", "vcep-exclusion-reason",
 ];
 const contextLabels = {
   gene: "Gène", transcript: "Transcrit", disease: "Affection",
-  inheritance: "Transmission", mechanism: "Mécanisme",
+  inheritance: "Transmission", zygosity: "Zygosité", mechanism: "Mécanisme",
   phenotype: "Phénotype", phase: "Phase",
   segregation: "Ségrégation", target_genes: "Gènes étudiés",
   conflict_resolution: "Résolution des conflits",
@@ -105,6 +105,7 @@ function addCheck(container, title, key) {
   control.dataset.key = key;
   label.append(control, document.createTextNode(title));
   container.append(label);
+  return control;
 }
 
 function addText(container, title, key, placeholder = "") {
@@ -135,9 +136,18 @@ function manualFields(row, item) {
   row.append(grid);
   if (item.code) code.value = item.code;
   if (item.strength in strengths) strength.value = item.strength;
-  action.addEventListener("change", () => {
+  const critical = addCheck(row, "Résidu critique documenté pour PM1 fort", "critical_residue");
+  critical.checked = item.critical_residue === true;
+  function updateControls() {
     strength.disabled = action.value === "remove";
-  });
+    const relevant = !strength.disabled && code.value === "PM1" && strength.value === "strong";
+    critical.disabled = !relevant;
+    critical.closest("label").hidden = !relevant;
+  }
+  for (const control of [code, strength, action]) {
+    control.addEventListener("change", updateControls);
+  }
+  updateControls();
 }
 
 function manualRow(item = {}) {
@@ -317,6 +327,9 @@ function manualValues() {
       byId("manual-section").open = true;
       const message = "Justifiez la décision et renseignez force et source.";
       throw new Error(message);
+    }
+    if (!(apply && item.code === "PM1" && item.strength === "strong")) {
+      delete item.critical_residue;
     }
     return {...item, evidence_ids: splitEntries(item.evidence_ids || "")};
   });
@@ -573,9 +586,13 @@ function renderContext(container, report) {
   for (const [key, label] of Object.entries(contextLabels)) {
     const value = report.context?.[key];
     if (value?.length || (value && typeof value !== "string")) {
-      addValues(table, [label, value]);
+      const zygosity = byId("zygosity").options;
+      const displayed = key === "zygosity" ? Array.from(zygosity).find((o) => o.value === value)?.text : value;
+      addValues(table, [label, displayed || value]);
     }
   }
+  if (report.annotation?.hgvsc) addValues(table, ["HGVS d’ADNc", report.annotation.hgvsc]);
+  if (report.annotation?.hgvsp) addValues(table, ["HGVS protéique", report.annotation.hgvsp]);
   const reference = report.reference_checked ? "Vérifiée" : "—";
   addValues(table, ["Référence FASTA", reference]);
   addValues(table, ["Référentiel", report.framework]);

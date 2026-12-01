@@ -1,5 +1,7 @@
 """Shared classification workflow for the browser and the batch command."""
 
+import re
+
 from . import __version__
 from .ann_mane import ManeStore
 from .annotations import AnnotationStore, Reference
@@ -14,6 +16,7 @@ from .criteria import (
 from .family import assess_family
 from .functional import functional_evidence, load_ps3
 from .rules import assess
+from .rule_prediction import splice_effect_predicted
 from .selection import (
     brief_annotation, choose_annotation, combine_annotations, prepare_context,
     select_consequence,
@@ -61,8 +64,7 @@ class Classifier:
         selected.setdefault("variant_id", variant.key)
         if not apply_annotation(report, selected):
             return report
-        internal = (ps3 or {}).get(variant.key) or self.ps3.get(variant.key)
-        return self.evaluate(report, selected, overrides, internal)
+        return self.evaluate(report, selected, overrides, (ps3, self.ps3))
 
     def annotations(self, variant, annotation):
         database = self.store.lookup(variant)
@@ -71,7 +73,7 @@ class Classifier:
         pasted = pasted or []
         return combine_annotations(combine_annotations(mane, database), pasted)
 
-    def evaluate(self, report, annotation, overrides, internal):
+    def evaluate(self, report, annotation, overrides, laboratory_tables):
         context = report["context"]
         resolution = self.catalog.resolve(
             context.get("gene"), context.get("disease"), context["inheritance"],
@@ -82,8 +84,10 @@ class Classifier:
             return report
         generic = not resolution["matches"]
         rows = self.criteria(annotation, context, resolution)
-        allowed = strength_check(resolution, context)
-        functional = functional_evidence(annotation, internal)
+        allowed = strength_check(resolution, context, annotation, rows)
+        functional = functional_evidence(
+            annotation, context, report["variant"]["key"], laboratory_tables,
+        )
         if functional:
             add_functional(rows, functional, allowed)
         apply_overrides(rows, overrides, allowed)
@@ -145,12 +149,27 @@ def stop(report, status, message):
     return report
 
 
+def reporting_transcript(selected, requested):
+    """Use a documented version of the selected accession when available."""
+    transcript = selected.get("transcript") or requested or ""
+    hgvsc = selected.get("hgvsc")
+    prefix = hgvsc.partition(":")[0] if isinstance(hgvsc, str) and ":" in hgvsc else ""
+    for candidate in (requested, prefix):
+        if candidate and candidate.partition(".")[0] == transcript and versioned_transcript(candidate):
+            return candidate
+    return transcript
+
+
+def versioned_transcript(value):
+    return isinstance(value, str) and bool(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*\.[1-9][0-9]*", value))
+
+
 def apply_annotation(report, selected):
     report["annotation"] = selected
     context = report["context"]
     context["disease"] = context.get("disease") or selected.get("disease", "")
     context["gene"] = context.get("gene") or selected.get("gene", "")
-    transcript = selected.get("transcript") or context.get("transcript")
+    transcript = reporting_transcript(selected, context.get("transcript"))
     context["transcript"] = transcript
     consequence = select_consequence(selected)
     if not selected.get("consequence"):
@@ -166,15 +185,26 @@ def apply_annotation(report, selected):
     return False
 
 
-def strength_check(resolution, context):
+def strength_check(resolution, context, annotation, rows):
     reviewed = context.get("vcep_specification")
 
-    def allowed(code, strength):
+    def allowed(code, strength, update=None):
         if strength == "standalone" and code != "BA1":
             return False
         level = vcep_level(resolution, code, strength, reviewed)
         if resolution["matches"]:
             return level is True
+        if code == "PM1" and strength == "strong":
+            # S4 restricts this upgrade to specific critical protein residues.
+            lof = annotation.get("lof")
+            return (
+                annotation.get("consequence") == "missense_variant"
+                and not splice_effect_predicted(annotation)
+                and not (isinstance(lof, dict) and lof.get("rna_confirmed") is True)
+                and update is not None and update.get("critical_residue") is True
+            )
+        if code == "PM4" and strength == "strong":
+            return rows["PM4"]["strength"] == "strong"
         return is_generic_strength(code, strength)
 
     return allowed
@@ -183,12 +213,12 @@ def strength_check(resolution, context):
 def add_functional(rows, functional, allowed):
     row = rows["PS3"]
     row.update(functional)
-    if not allowed("PS3", functional["strength"]):
+    if row["status"] == "applied" and not allowed("PS3", row["strength"]):
         note(row, "Force du fichier hors référentiel applicable.")
 
 
 def combination_alerts(rows, annotation, generic):
-    alerts = remove_incompatible(rows, [], generic)
+    alerts = remove_incompatible(rows, [], generic, annotation)
     alerts.extend(remove_duplicates(rows))
     assign_points(rows)
     alerts.extend(apply_caps(rows, annotation, generic))
@@ -230,6 +260,29 @@ def finish(report, rows, hard_alerts, generic):
     )
 
 
+def approval_alerts(report):
+    """Identify missing patient and reference information for the reviewed report."""
+    context = report["context"]
+    alerts = []
+    if not context.get("disease"):
+        alerts.append("Renseignez la maladie pour valider.")
+    zygosity = context.get("zygosity")
+    if zygosity not in ("heterozygous", "homozygous", "hemizygous", "mosaic"):
+        alerts.append("Renseignez la zygosité du patient pour valider.")
+    hgvsc = report["annotation"].get("hgvsc")
+    if hgvsc:
+        transcript = context.get("transcript")
+        if not versioned_transcript(transcript):
+            alerts.append("Indiquez la version du transcrit pour valider le HGVS d’ADNc.")
+        elif not isinstance(hgvsc, str):
+            alerts.append("Vérifiez la description HGVS d’ADNc pour valider.")
+        elif ":" in hgvsc:
+            accession = hgvsc.split(":", 1)[0]
+            if accession not in (transcript, transcript.split(".")[0]):
+                alerts.append("Le HGVS d’ADNc et le transcrit clinique doivent désigner le même transcrit et la même version.")
+    return alerts
+
+
 def finish_review(report, rows, hard_alerts, classification, has_conflict):
     context = report["context"]
     resolved = context.get("reviewed") is True and bool(
@@ -240,8 +293,10 @@ def finish_review(report, rows, hard_alerts, classification, has_conflict):
         report["status"] = "review_required"
     else:
         report["classification"] = classification
-        approved = context.get("reviewed") is True and context.get("disease")
-        report["status"] = "approved" if approved else "provisional"
-        if context.get("reviewed") is True and not approved:
-            report["alerts"].append("Renseignez la maladie pour valider.")
+        report["status"] = "provisional"
+        if context.get("reviewed") is True:
+            missing = approval_alerts(report)
+            report["alerts"].extend(missing)
+            if not missing:
+                report["status"] = "approved"
     return report

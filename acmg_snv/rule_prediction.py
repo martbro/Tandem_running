@@ -88,6 +88,14 @@ def splice_score(annotation):
     return read_score(annotation, "spliceai")
 
 
+def splice_effect_predicted(annotation):
+    """Use a curated splice prediction or an applicable SpliceAI result."""
+    score = splice_score(annotation)
+    return annotation.get("splice_effect_predicted") is True or (
+        score is not None and score >= 0.2
+    )
+
+
 def splice_result(annotation, consequence, context):
     """Interpret one splice prediction or retain the missense interpretation."""
     if annotation.get("bp7_rna_used") is True:

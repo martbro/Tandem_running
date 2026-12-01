@@ -287,6 +287,10 @@ def _transcript_effect(reference, record, variant):
     return effect | {
         "gene": record["gene"], "transcript": record["transcript"],
         "mane": record["mane"], "assembly": "GRCh38",
+        "exon_boundary_3bp": any(
+            start <= variant.pos <= end and min(variant.pos - start, end - variant.pos) < 3
+            for start, end in record["exon"]
+        ),
         "source": "NCBI MANE RefSeq GFF3 + FASTA local",
         "version": record["release"],
     }

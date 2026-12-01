@@ -113,7 +113,7 @@ def apply_override(row, update, allowed):
 def override_record(code, update, reason, allowed):
     strength = update.get("strength")
     valid = strength in (*STRENGTHS, "standalone")
-    if not valid or not allowed(code, strength):
+    if not valid or not allowed(code, strength, update):
         raise ValueError(f"Force {strength} indisponible pour {code}.")
     source = str(update.get("source") or "").strip()
     evidence = update.get("evidence_ids") or []
@@ -121,12 +121,15 @@ def override_record(code, update, reason, allowed):
         raise ValueError(f"Source et liste des preuves requises pour {code}.")
     if any(not isinstance(item, str) or not item.strip() for item in evidence):
         raise ValueError(f"Identifiant de preuve invalide pour {code}.")
-    return {
+    record = {
         "status": "applied", "strength": strength, "reason": reason,
         "source": source,
         "evidence_ids": evidence or [f"source:{source.casefold()}"],
         "standalone": strength == "standalone",
     }
+    if code == "PM1" and strength == "strong" and update.get("critical_residue") is True:
+        record["critical_residue"] = True
+    return record
 
 
 def score_class(score):

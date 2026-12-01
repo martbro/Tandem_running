@@ -1,0 +1,283 @@
+{
+  "snapshot": "2026-12-01",
+  "stats": {
+    "date": "2026-12-01",
+    "loci": 45470,
+    "genes_avec_fiche": 6181,
+    "genes_sans_fiche": 39289,
+    "rows": 62487,
+    "fiches": 23198,
+    "disease_keys": 8917,
+    "protein_coding": 19299,
+    "rows_with_explicit_LoF_GoF_DN": 4056,
+    "by_status": {
+      "aucune association recensée dans cet inventaire": 39289,
+      "association contestée, réfutée ou non établie": 496,
+      "avis favorables et défavorables": 99,
+      "association rapportée avec niveau publié": 15935,
+      "association germinale Orphanet évaluée": 6623,
+      "périmètre VCEP uniquement": 35,
+      "association germinale Orphanet à évaluer": 10
+    },
+    "accepted_sources": {
+      "GenCC": 31856,
+      "Gene2Phenotype": 3860,
+      "Orphanet": 6828,
+      "ClinGen CSpec": 144
+    },
+    "all_records": 44363,
+    "excluded": {
+      "autre type de lien Orphanet": 1637,
+      "hors inventaire HGNC": 38
+    },
+    "mane_select_genes": 19316,
+    "mane_plus_genes": 73,
+    "different_mechanical_reports": 13
+  },
+  "hgnc_mane": [
+    {
+      "filename": "hgnc_complete_set.txt",
+      "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+      "bytes": 17037207,
+      "sha256": "46b83736ec351f15e22331575dce2f08416c5233765b26a08c65e6b42e56b651",
+      "http_metadata": {
+        "Last-Modified": "Mon, 23 Nov 2026 17:19:30 GMT",
+        "ETag": "\"503e0fb117366fb16b4a7cd8f12403ea\"",
+        "x-goog-generation": "1795454370152629",
+        "Content-Length": "17037207"
+      },
+      "url_generation": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt?generation=1795454370152629",
+      "source": "HUGO Gene Nomenclature Committee (HGNC)",
+      "version": "2026-11-23",
+      "license": "CC0",
+      "terms_url": "https://www.genenames.org/about/license/",
+      "approved_record_count": 45470,
+      "documentation": "https://www.genenames.org/download/statistics-and-files/",
+      "retrieved_date": "2026-12-01"
+    },
+    {
+      "filename": "MANE.GRCh38.v1.5.summary.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.5/MANE.GRCh38.v1.5.summary.txt.gz",
+      "bytes": 1115288,
+      "sha256": "d10ace2720681a3b2e0eefd9da4f551274a6b4141ac9bfd6a2565dfb6e9ad55c",
+      "http_metadata": {
+        "Last-Modified": "Thu, 04 Dec 2025 19:53:44 GMT",
+        "ETag": null,
+        "x-goog-generation": null,
+        "Content-Length": "1115288"
+      },
+      "source": "MANE, collaboration NCBI RefSeq et EMBL-EBI Ensembl/GENCODE",
+      "version": "1.5",
+      "reference": "GRCh38, RefSeq GCF_000001405.40-RS_2025_08, Ensembl 116",
+      "terms": "NCBI places no restrictions on use or distribution of molecular data. Acknowledgment requested. Third-party rights can apply.",
+      "terms_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+      "documentation": "https://www.ncbi.nlm.nih.gov/refseq/MANE/",
+      "retrieved_date": "2026-12-01"
+    }
+  ],
+  "gencc": {
+    "url": "https://thegencc.org/download/action/submissions-export-tsv?format=new",
+    "documentation": "https://thegencc.org/download",
+    "license": "CC0-1.0; GenCC requests attribution to GenCC and the contributing sources",
+    "coverage": "Public GenCC submissions export, excluding OMIM submissions due to licensing",
+    "retrieved_utc": "2026-12-01T08:58:58+00:00",
+    "last_modified": "Sun, 29 Nov 2026 06:01:50 GMT",
+    "etag": "\"be5babfed222e2ad2c1e97c737544c3d\"",
+    "sha256": "25bc3a671b0dc4282102285ac50d2379a79e8101d2c0e7fde466da5325d899d3",
+    "bytes": 26021134,
+    "rows": 31856,
+    "genes": 6145,
+    "diseases": 8445,
+    "submitters": [
+      "Ambry Genetics",
+      "Baylor College of Medicine Research Center",
+      "Broad Center for Mendelian Genomics",
+      "ClinGen",
+      "Franklin by Genoox",
+      "G2P",
+      "Genomics England PanelApp",
+      "Illumina",
+      "King Faisal Specialist Hospital and Research Center",
+      "Labcorp Genetics (formerly Invitae)",
+      "Laboratory for Molecular Medicine",
+      "LiferaOmics",
+      "Myriad Women's Health",
+      "Natera",
+      "Orphanet",
+      "PMGRC",
+      "PanelApp Australia",
+      "Stanford Center for Undiagnosed Diseases",
+      "University of Washington Center for Rare Disease Research (UW-CRDR)"
+    ],
+    "gene_disease_inheritance_groups": 16348,
+    "assertions_by_inheritance": {
+      "Autosomal dominant": 13005,
+      "Autosomal recessive": 15848,
+      "Semidominant": 286,
+      "Unknown": 1008,
+      "X-linked": 1521,
+      "X-linked recessive": 59,
+      "Mitochondrial": 126,
+      "Y-linked inheritance": 2,
+      "Digenic inheritance": 1
+    },
+    "assertions_by_classification": {
+      "Definitive": 5814,
+      "Moderate": 3152,
+      "Limited": 4414,
+      "Strong": 11314,
+      "No Known Disease Relationship": 258,
+      "Disputed Evidence": 307,
+      "Refuted Evidence": 59,
+      "Supportive": 6538
+    },
+    "columns": [
+      "sgc_id",
+      "version_number",
+      "gene_curie",
+      "gene_symbol",
+      "disease_curie",
+      "disease_title",
+      "disease_original_curie",
+      "disease_original_title",
+      "classification_curie",
+      "classification_title",
+      "moi_curie",
+      "moi_title",
+      "submitter_curie",
+      "submitter_title",
+      "submitted_as_hgnc_id",
+      "submitted_as_hgnc_symbol",
+      "submitted_as_disease_id",
+      "submitted_as_disease_name",
+      "submitted_as_moi_id",
+      "submitted_as_moi_name",
+      "submitted_as_submitter_id",
+      "submitted_as_submitter_name",
+      "submitted_as_classification_id",
+      "submitted_as_classification_name",
+      "submitted_as_date",
+      "submitted_as_public_report_url",
+      "submitted_as_notes",
+      "submitted_as_pmids",
+      "submitted_as_assertion_criteria_url",
+      "submitted_as_submission_id",
+      "submitted_run_date"
+    ]
+  },
+  "orphanet": {
+    "resources": [
+      {
+        "filename": "en_product6.xml",
+        "url": "https://www.orphadata.com/data/xml/en_product6.xml",
+        "xml_date": "2026-06-23 07:57:31",
+        "xml_version": "1.3.42 / 4.1.8 [2025-03-03]",
+        "copyright": "Orphanet (c) 2026",
+        "license": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "sha256": "f1c039f78683beea7ca5b34d1c01c4ec98f80e8ca488eee69770074db1020e39",
+        "bytes": 22612034
+      },
+      {
+        "filename": "en_product9_ages.xml",
+        "url": "https://www.orphadata.com/data/xml/en_product9_ages.xml",
+        "xml_date": "2026-06-23 07:57:51",
+        "xml_version": "1.3.42 / 4.1.8 [2025-03-03]",
+        "copyright": "Orphanet (c) 2026",
+        "license": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "sha256": "38fef7e9e398addb147e57df7bb523e5ef072e03c0208ae81b37a2fd200af1ab",
+        "bytes": 6948952
+      }
+    ],
+    "method": "Full public XML export. All 10 relationship types retained, including somatic, candidate and modifier roles, with source assessment status. Only association types explicitly disease-causing germline qualify as germline_causal. Mechanisms only for explicitly named germline LOF and GOF, scope gene and disorder; no mode is asserted by gene. Types of inheritance remain disease-level annotations. record_id is constructed from ORPHA disorder ID, Orphanet internal gene ID and relationship type ID (unique in this release). Blank Entrez: no source Entrez references. HGNC IDs in the XML are numeric and prefixed here. The validated publications field is copied or parsed from SourceOfValidation. No records are merged by name.",
+    "assertion_count": 8503,
+    "diseases_with_associations": 4245,
+    "gene_ids": 4623,
+    "distinct_hgnc_ids": 4621,
+    "disease_count_in_inheritance_source": 7790,
+    "types": {
+      "Disease-causing germline mutation(s) in": 5421,
+      "Candidate gene tested in": 302,
+      "Disease-causing germline mutation(s) (loss of function) in": 1222,
+      "Disease-causing somatic mutation(s) in": 250,
+      "Major susceptibility factor in": 440,
+      "Modifying germline mutation in": 57,
+      "Disease-causing germline mutation(s) (gain of function) in": 214,
+      "Role in the phenotype of": 282,
+      "Part of a fusion gene in": 262,
+      "Biomarker tested in": 53
+    },
+    "statuses": {
+      "Assessed": 8136,
+      "Not yet assessed": 367
+    },
+    "fetched_date": "2026-12-01",
+    "homepage": "https://sciences.orphadata.com/genes/"
+  },
+  "mondo_clingen": {
+    "source_date": "2026-12-01",
+    "mondo_release": "2026-11-03",
+    "mondo_url": "https://github.com/monarch-initiative/mondo/releases/download/v2026-11-03/mondo.obo",
+    "mondo_sha256": "b5a3d848578694601dffb1c2866798d4f6f4b4a12c315030c4d4c62ffe4e7e22",
+    "mondo_license": "https://creativecommons.org/licenses/by/4.0/",
+    "mondo_active_terms": 32137,
+    "exact_unambiguous_counts": {
+      "ORPHA": 8395,
+      "OMIM": 9772
+    },
+    "ambiguous_source_count": 0,
+    "mapping_rule": "Only active MONDO terms; explicit xref source=MONDO:equivalentTo on OMIM and Orphanet numeric IDs. One unique target per source in mondo_exact; no name or parent fallback. ORPHA is normalized from Orphanet.",
+    "clingen_source": "https://cspec.genome.network/cspec/api/svis",
+    "clingen_index_sha256": "0c3413fefc49061b6bb69f2a8f95ef29e1ada960829b34e38090ce66acbb4efe",
+    "clingen_license": "https://clinicalgenome.org/docs/terms-of-use/",
+    "clingen_entries": 214,
+    "clingen_released": 127,
+    "clingen_active": 109,
+    "clingen_active_with_no_gene_in_registry": [
+      "GN015@1.0"
+    ],
+    "clingen_rows": 144,
+    "clingen_genes": 120,
+    "clingen_disease_ids_without_active_mondo_label": [
+      "MONDO:0016054"
+    ],
+    "clingen_modes": {
+      "XL": 9,
+      "": 33,
+      "AR": 46,
+      "AD": 54,
+      "SEMIDOMINANT": 2
+    },
+    "clingen_selection": "Live registry status Released with full official document at explicit same version, excluding legacyFullySuperseded=true; gene, disease and inheritance as jointly defined in each gene entry in each rule set.",
+    "released_cspec_docs_sha256_uncompressed": "a7d0d5e9b6f64136aec31b86fdfe23a26dfd74d47b918ba93736bb41e3b25f99"
+  },
+  "gene2phenotype": {
+    "url": "https://www.ebi.ac.uk/gene2phenotype/api/panel/all/download/",
+    "file": "G2P_all_2026-12-01.csv",
+    "version": "v23",
+    "terms": "https://www.ebi.ac.uk/gene2phenotype/disclaimer",
+    "ebi_terms": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "local_sha256": "898d3c6f5c2a11bfed446bddda5b285db2d988474a3329538e593c7ea59dd112",
+    "rows": 3860,
+    "panels": 7
+  },
+  "outputs": {
+    "assertions.tsv.gz": {
+      "bytes": 2038546,
+      "sha256": "71689d06426d1dc0d35d225e50e52c1df792fb1f53df447509639afb38eded43"
+    },
+    "genes_maladies.tsv.gz": {
+      "bytes": 1781058,
+      "sha256": "8d68c498ddbee81ff793c79edddc795eaaca54b43bdd7c888e8526cda111fcb8"
+    },
+    "genes_maladies.xlsx": {
+      "bytes": 4971163,
+      "sha256": "7f8a05cc91b59a530a5e8896a967c6f11653c48f9e1721e48e8950dfd2d333bc"
+    },
+    "vcep_pvs1.tsv": {
+      "bytes": 707355,
+      "sha256": "6a121a783ed5997d651e416a5e1eecced1072cde000b43365c21a73c6b7909fa"
+    }
+  }
+}
