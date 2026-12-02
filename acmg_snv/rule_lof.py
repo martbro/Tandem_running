@@ -15,7 +15,10 @@ PLUS_TWO = re.compile(r"\+2[ACGT]>[ACGT]$", re.I)
 def recorded(data, reason, strength):
     """Attribute the decision tree result to the local assessment."""
     source = f"{FIGURE} | {data['source']}"
-    return result(reason, strength, source, (data["evidence_id"],))
+    ids = data.get("supporting_evidence_ids", [])
+    if not isinstance(ids, list) or not all(isinstance(item, str) and item for item in ids):
+        ids = []
+    return result(reason, strength, source, tuple(dict.fromkeys([data["evidence_id"], *ids])))
 
 
 def affected_region(data):

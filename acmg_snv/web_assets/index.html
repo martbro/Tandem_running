@@ -19,10 +19,10 @@
         <h2 id="variant-title">Variant à interpréter</h2>
         <label for="variant">Coordonnées GRCh38 (hg38)</label>
         <textarea id="variant" name="variant" required rows="1"
-                  placeholder="chr1:12345:A:G" spellcheck="false"
+                  placeholder="1-12345-A-G" spellcheck="false"
                   aria-describedby="variant-format"></textarea>
         <p class="hint" id="variant-format">
-          Position à partir de 1. Saisissez un HGVS génomique,
+          Format CHROM-POS-REF-ALT, position à partir de 1. Vous pouvez aussi saisir un HGVS génomique,
           une ligne VCF monoallélique ou des coordonnées avec REF et ALT.
         </p>
         <div id="context-prompt" class="notice" hidden></div>

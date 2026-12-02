@@ -18,7 +18,10 @@ from .annotations import (
 )
 from .ann_mane import build_mane_db
 from .engine import Classifier
-from .model import INHERITANCES, Variant
+from .model import CHROMOSOMES, INHERITANCES, Variant
+from .expert_repo import build_expert_repo
+from .offline_evidence import build_clinvar, build_evidence
+from .offline_sources import read_resources
 from .vcep import Catalog
 from .vcf import Batch, BgzfWriter, annotate_vcf
 
@@ -30,7 +33,7 @@ def _classifier(args):
         reference=args.reference,
         mane_db=args.mane_db,
         vcep_dir=args.vcep_dir,
-        ps3=args.ps3,
+        ps3=args.ps3, resources=args.resources,
     )
     try:
         yield classifier
@@ -184,6 +187,20 @@ def _check_paths(args, report):
         args.annotation_db, args.mane_db, args.ps3,
     )
     outputs = [Path(path) for path in (args.output, report) if path != "-"]
+    config = read_resources(args.resources)
+    external = [config.get(k) for k in ("reference", "annotation_db", "evidence_db", "mane_db", "clinvar_db", "ps3")]
+    external.extend(Path(__file__).with_name("data").glob("*.sqlite"))
+    external.append(config.get("experts_db"))
+    for ref in (config.get("reference"), args.reference):
+        if ref:
+            external.append(f"{ref}.fai")
+    configured = config.get("gnomad", {})
+    for resource in [configured, configured.get("coverage", {}), *config.get("predictions", [])]:
+        if "file" in resource:
+            for chrom in CHROMOSOMES:
+                path = resource["file"].replace("{chrom}", chrom)
+                external.extend((path, path + ".tbi", path + ".csi"))
+    sources = (*sources, args.resources or os.environ.get("TANDEM_RESOURCES", "tandem-resources.json"), *external)
     inputs = [Path(path) for path in sources if path not in (None, "-")]
     checks = list(combinations(outputs, 2))
     checks += [(output, source) for output in outputs for source in inputs]
@@ -220,6 +237,7 @@ def _vcf(args):
 
 
 def _resources(parser):
+    parser.add_argument("--resources", help="Manifeste JSON des ressources hors ligne")
     parser.add_argument("--annotation-db", help="Base locale d’annotations")
     parser.add_argument("--reference", help="FASTA GRCh38 indexé")
     parser.add_argument("--mane-db", help="Base locale des transcrits MANE")
@@ -236,7 +254,7 @@ def _classify_parser(commands):
     command = commands.add_parser("classify", help="Évaluer un SNV")
     _resources(command)
     _common_context(command)
-    command.add_argument("--variant", required=True, help="chr1:123:A:G")
+    command.add_argument("--variant", required=True, help="1-123-A-G (GRCh38)")
     command.add_argument("--annotation", help="Fichier d’annotation ou -")
     command.add_argument("--overrides", help="Liste JSON de modifications de critères")
     command.set_defaults(run=_classify)
@@ -290,6 +308,15 @@ def _index_fasta(args):
 
 
 def _index_parsers(commands):
+    for name, builder, description in (
+        ("index-evidence", build_evidence, "Indexer les fiches et preuves revues JSONL"),
+        ("index-experts", build_expert_repo, "Indexer le TSV public ClinGen Evidence Repository"),
+        ("index-clinvar", build_clinvar, "Indexer le variant_summary GRCh38 de ClinVar"),
+    ):
+        command = commands.add_parser(name, help=description)
+        command.add_argument("input")
+        command.add_argument("output")
+        command.set_defaults(run=lambda args, build=builder: build(args.input, args.output))
     command = commands.add_parser("index", help="Indexer les annotations")
     command.add_argument("input", help="Annotations normalisées TSV ou JSONL")
     command.add_argument("output", help="Destination SQLite")

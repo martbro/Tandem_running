@@ -64,6 +64,21 @@ class Reference:
             raise ValueError(f"Base FASTA illisible à {chrom}:{pos}.")
         return base.decode("ascii")
 
+    def sequence(self, chrom, first, last):
+        """Read a contiguous one-based closed interval, including wrapped lines."""
+        if chrom not in self.entries or not 1 <= first <= last <= self.entries[chrom][0]:
+            raise ValueError(f"Intervalle FASTA invalide {chrom}:{first}-{last}.")
+        _, offset, bases, width = self.entries[chrom]
+        a, b = first - 1, last - 1
+        start = offset + a // bases * width + a % bases
+        end = offset + b // bases * width + b % bases
+        with self.lock:
+            self.handle.seek(start)
+            seq = b"".join(self.handle.read(end - start + 1).split()).upper()
+        if len(seq) != last - first + 1:
+            raise ValueError("Index FASTA discordant.")
+        return seq.decode("ascii")
+
     def check(self, variant):
         """Raise ValueError if the supplied reference allele mismatches."""
         observed = self.base(variant.chrom, variant.pos)

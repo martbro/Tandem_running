@@ -23,6 +23,7 @@ const criterionCodes = [
 ];
 const reportStatuses = {
   needs_context: "Contexte à compléter",
+  multiple_contexts: "Résultats par indication",
   out_of_scope: "Hors périmètre",
   not_evaluable: "Classe non évaluable",
   provisional: "Classification provisoire",
@@ -439,7 +440,7 @@ function updateContextPrompt(report) {
   const prompt = byId("context-prompt");
   const inheritanceMissing = !report.context?.inheritance;
   const choices = report.gene_catalog?.status === "ambiguous" && report.gene_catalog.candidates?.length;
-  prompt.hidden = report.status !== "needs_context" || !inheritanceMissing || choices;
+  prompt.hidden = report.status !== "needs_context" || !inheritanceMissing || choices || !report.annotation;
   if (!prompt.hidden) {
     prompt.textContent = "Sélectionnez le mode de transmission pour évaluer.";
     byId("inheritance").focus();
@@ -494,7 +495,7 @@ function editFromReport(item) {
   row.querySelector('[data-key="reason"]').focus();
 }
 
-function renderCriteria(container, criteria) {
+function renderCriteria(container, criteria, editable = true) {
   if (!criteria || !criteria.length) return;
   const table = reportTable([
     "Critère", "Évaluation", "Force", "Points", "Justification et sources",
@@ -505,10 +506,13 @@ function renderCriteria(container, criteria) {
       item.code, criterionStatuses[item.status] || item.status,
       strengths[item.strength] || item.strength,
       item.points ?? (item.standalone ? "Hors score" : null),
-      [item.reason, item.source, ...(item.evidence_ids || [])].filter(Boolean),
+      [item.reason, item.source, ...(item.evidence_ids || []),
+        ...(item.published_assessments || []).map((r) =>
+          [r.panel, r.date, r.code, r.assessment === "reported_met" ? "retenu par le panel" : "écarté par le panel"].join(" · ")),
+      ].filter(Boolean),
     ]);
     const cell = row.insertCell();
-    if (criterionCodes.includes(item.code)) {
+    if (editable && criterionCodes.includes(item.code)) {
       const edit = element("button", "Modifier", "secondary report-edit");
       edit.type = "button";
       edit.setAttribute("aria-label", `Modifier le critère ${item.code}`);
@@ -677,6 +681,7 @@ function renderContext(container, report) {
   if (report.annotation?.hgvsp) addValues(table, ["HGVS protéique", report.annotation.hgvsp]);
   const reference = report.reference_checked ? "Vérifiée" : "—";
   addValues(table, ["Référence FASTA", reference]);
+  if (report.resource_release) addValues(table, ["Ressources locales", report.resource_release]);
   addValues(table, ["Référentiel", report.framework]);
   addValues(table, ["Version du logiciel", report.software_version]);
   container.append(table.wrapper);
@@ -685,7 +690,7 @@ function renderContext(container, report) {
 function renderReport(report) {
   currentReport = report;
   const container = byId("result-body");
-  const category = report.classification;
+  const category = report.classification || report.provisional_classification;
   const classification = classes[category] ?? category;
   const status = reportStatuses[report.status] || report.status;
   const score = Number.isFinite(report.score) ? `Score : ${report.score}` : "";
@@ -693,6 +698,22 @@ function renderReport(report) {
   container.replaceChildren(element("p", summary, "result-summary"));
   if (report.score_reason) container.append(element("p", report.score_reason));
   renderContext(container, report);
+  for (const sub of report.disease_reports || []) {
+    const panel = element("details");
+    const disease = sub.gene_catalog?.records?.[0]?.disease || sub.context.disease;
+    const label = [sub.context.gene, disease, sub.context.inheritance,
+      classes[sub.classification || sub.provisional_classification], reportStatuses[sub.status]].filter(Boolean).join(" · ");
+    panel.append(element("summary", label));
+    renderContext(panel, sub);
+    if (sub.score_reason) panel.append(element("p", sub.score_reason));
+    if (Number.isFinite(sub.score)) panel.append(element("p", "Score : " + sub.score));
+    appendList(panel, "Points à vérifier", sub.alerts);
+    renderCriteria(panel, sub.criteria, false);
+    renderAnnotation(panel, sub.annotation);
+    renderSources(panel, sub);
+    container.append(panel);
+  }
+  renderSources(container, report);
   renderGeneCatalog(container, report.gene_catalog);
   appendList(container, "Points à vérifier", report.alerts);
   appendList(container, "Conflits", report.conflicts);
@@ -704,6 +725,26 @@ function renderReport(report) {
   byId("outdated").hidden = true;
   byId("download").disabled = false;
   byId("print").disabled = false;
+}
+
+function renderSources(container, report) {
+  if (report.expert_observations?.length) {
+    const table = reportTable(["Groupe expert", "Date", "Classe publiée", "Critères retenus"]);
+    for (const row of report.expert_observations) {
+      addValues(table, [row.panel, row.date, row.classification, row.reported_met.filter(Boolean).join(", ")]);
+    }
+    container.append(element("h3", "Interprétations publiées pour cette indication"), table.wrapper);
+  }
+  for (const [title, rows] of [
+    ["Fiches et observations utilisées ou examinées", report.local_evidence],
+    ["Observations ClinVar à examiner", report.clinvar_observations],
+  ]) {
+    if (!rows?.length) continue;
+    const panel = element("details");
+    panel.append(element("summary", title));
+    panel.append(element("pre", JSON.stringify(rows, null, 2)));
+    container.append(panel);
+  }
 }
 
 function renderAnnotation(container, annotation) {

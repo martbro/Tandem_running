@@ -50,6 +50,10 @@ class Variant:
     def parse(cls, text):
         """Accept a structured chromosome coordinate or genomic HGVS."""
         value = text.strip()
+        dashed = re.fullmatch(r"(?:chr)?([0-9XY]+)-([0-9]+)-([ACGT])-([ACGT])", value, re.I)
+        if dashed:
+            chrom, pos, ref, alt = dashed.groups()
+            return cls(chrom, int(pos), ref, alt)
         match = HGVS.fullmatch(value)
         if match:
             accession, pos, ref, alt = match.groups()
@@ -65,7 +69,7 @@ class Variant:
             )
             if alleles:
                 return cls(chrom, int(pos), *alleles.groups())
-        raise ValueError("Format attendu : chr1:123:A:G ou HGVS génomique.")
+        raise ValueError("Format attendu : 1-123-A-G, chr1:123:A:G ou HGVS génomique.")
 
     @property
     def key(self):

@@ -1,10 +1,11 @@
 """Shared classification workflow for the browser and the batch command."""
 
 import re
+from pathlib import Path
 
 from . import __version__
 from .ann_mane import ManeStore
-from .annotations import AnnotationStore, Reference
+from .annotations import AnnotationStore, Reference, readonly_db
 from .combination import (
     apply_caps, opposing_evidence, remove_duplicates, remove_incompatible,
     suppress_pm2, total_and_class,
@@ -14,13 +15,17 @@ from .criteria import (
     note, signed_rows,
 )
 from .family import assess_family
-from .gene_catalog import align_evidence_diseases, get_gene_catalog
+from .gene_catalog import VCEP, align_evidence_diseases, eligible, get_gene_catalog, safe_identity
+from .expert_repo import add_expert_observations, expert_records
 from .functional import functional_evidence, load_ps3
 from .model import STRENGTHS
+from .offline_evidence import Evidence, clinvar_records, enrich
+from .offline_sources import add_predictions, annotate_vep, population, read_resources
+from .panel_reference import PanelReference
 from .rules import assess
 from .rule_prediction import splice_effect_predicted
 from .selection import (
-    brief_annotation, catalog_transcripts, choose_annotation, combine_annotations, prepare_context,
+    annotation_context, brief_annotation, catalog_transcripts, choose_annotation, combine_annotations, prepare_context,
     select_consequence,
 )
 from .vcep import Catalog, apply_profile, catalog_specification, vcep_level
@@ -31,15 +36,39 @@ class Classifier:
 
     def __init__(
         self, annotation_db=None, reference=None, vcep_dir=None, ps3=None,
-        mane_db=None,
+        mane_db=None, resources=None,
     ):
+        self.resources = read_resources(resources)
+        self.evidence = Evidence(self.resources.get("evidence_db"))
+        clinvar = self.resources.get("clinvar_db")
+        self.clinvar = readonly_db(clinvar) if clinvar else None
+        self.experts = readonly_db(self.resources.get("experts_db") or Path(__file__).with_name("data") / "clingen-evidence.sqlite")
+        reference = reference or self.resources.get("reference")
+        annotation_db = annotation_db or self.resources.get("annotation_db")
+        mane_db = mane_db or self.resources.get("mane_db")
+        vcep_dir = vcep_dir or self.resources.get("vcep_dir")
+        ps3 = ps3 or self.resources.get("ps3")
         self.reference = Reference(reference) if reference else None
         self.store = AnnotationStore(annotation_db)
+        if self.resources and self.reference and not mane_db:
+            mane_db = Path(__file__).with_name("data") / "mane-v1.5.sqlite"
         self.mane = ManeStore(mane_db, self.reference)
+        self.panel = self.panel_mane = None
+        if not reference and not annotation_db and not mane_db:
+            data = Path(__file__).with_name("data")
+            self.panel = PanelReference(data / "mane-grch38-bases.sqlite")
+            self.panel_mane = ManeStore(data / "mane-v1.5.sqlite", self.panel)
         self.catalog = Catalog(vcep_dir)
         self.ps3 = load_ps3(ps3)
 
     def close(self):
+        self.evidence.close()
+        self.experts.close()
+        if self.clinvar:
+            self.clinvar.close()
+        if self.panel:
+            self.panel_mane.close()
+            self.panel.close()
         self.mane.close()
         self.store.close()
         if self.reference:
@@ -49,19 +78,81 @@ class Classifier:
         self, variant, context, annotation=None, overrides=None, ps3=None,
     ):
         context = prepare_context(context)
-        report = base_report(variant, context)
         if self.reference:
             self.reference.check(variant)
-            report["reference_checked"] = True
-        rows = self.annotations(variant, annotation)
+        bundled = bool(self.panel and not annotation and self.panel.interval(variant.chrom, variant.pos))
+        if bundled:
+            self.panel.check(variant)
+            rows = self.panel_mane.lookup(variant)
+        else:
+            rows = self.annotations(variant, annotation)
+        notes = add_predictions(variant, rows, self.resources.get("predictions", [])) if rows else []
+        if rows and "gnomad" in self.resources:
+            site, message = population(variant, self.resources["gnomad"])
+            rows = [row if any(k.startswith(("population_", "popmax_")) for k in row)
+                    else site | row for row in rows]
+            notes.append(message)
+        # Keep patient observations and manual overrides within their original indication.
+        automatic = not any(context.values()) and not overrides and not ps3 and (
+            self.resources or not annotation)
+        hypotheses = clinical_scopes(rows, self.evidence) if automatic else []
+        contexts = [context | scope for scope in hypotheses] or [context]
+        reports = []
+        for clinical in contexts:
+            report = base_report(variant, clinical)
+            report["reference_checked"] = bool(self.reference or bundled)
+            if hypotheses:
+                report["hypothesis"] = dict(clinical)
+            if bundled:
+                report["resource_release"] = "GRCh38 UCSC hg38 / NCBI MANE 1.5"
+            report["alerts"].extend(notes)
+            if self.resources:
+                report["resource_release"] = self.resources["release"]
+            self._classify(variant, clinical, rows, report, overrides, ps3)
+            if not report["criteria"]:
+                report["criteria"] = list(fill_records({}).values())
+            if report["annotation"] and report["context"].get("disease"):
+                aliases = report.get("gene_catalog", {}).get("disease_aliases", ())
+                refs = expert_records(self.experts, report["annotation"], report["context"], aliases)
+                add_expert_observations(report, refs)
+            reports.append(report)
+        if len(reports) == 1:
+            return reports[0]
+        summary = base_report(variant, context)
+        summary.update(reference_checked=bool(self.reference or bundled), disease_reports=reports,
+                       status="multiple_contexts", resource_release=reports[0].get("resource_release"))
+        summary["alerts"].append("Plusieurs indications possibles. Chaque hypothèse a sa propre évaluation.")
+        return summary
+
+    def _classify(self, variant, context, rows, report, overrides, ps3):
         catalogue = get_gene_catalog()
         if not rows:
             self.prefill(report, catalogue, [])
+            if not context.get("gene") and not any(context.values()):
+                return stop(report, "needs_context" if not self.resources else "not_evaluable",
+                            "Aucune annotation locale pour cet allèle. Pour élargir la couverture MANE, fournir le FASTA GRCh38 et VEP ou un index d’annotations (guide hors ligne).")
             if not report["context"]["inheritance"]:
                 return stop(report, "needs_context", "Renseignez la transmission.")
             return stop(report, "not_evaluable", "Annotation GRCh38 absente.")
         rows, transcripts = catalog_transcripts(rows, context, catalogue)
         report["candidates"] = [brief_annotation(row) for row in rows]
+        # A reviewed disease-specific transcript may precede the general MANE ranking.
+        # An explicit transcript still takes precedence.
+        if self.evidence.db and context.get("disease") and context.get("inheritance") and not context.get("transcript"):
+            curated = []
+            for row in annotation_context(rows, context):
+                if not row.get("transcript") or not select_consequence(row):
+                    continue
+                scope = context | {"gene": row.get("gene"), "transcript": row["transcript"]}
+                prepared, card = catalogue.prefill(scope, scope["gene"])
+                candidate = dict(row, key=variant.key, consequence=select_consequence(row))
+                flags = {r["lof"]["transcript_relevant"] for r in self.evidence.records(
+                    candidate, prepared, card.get("disease_aliases", ())) if r["kind"] == "card"
+                    and "transcript_relevant" in r.get("lof", {})}
+                if flags == {True}:
+                    curated.append(row)
+            if curated:
+                rows = curated
         selected, message = choose_annotation(rows, context)
         if message:
             if transcripts:
@@ -75,7 +166,14 @@ class Classifier:
             return report
         if not report["context"]["inheritance"]:
             return stop(report, "needs_context", "La transmission du variant reste à préciser.")
-        return self.evaluate(report, selected, overrides, (ps3, self.ps3))
+        records = self.evidence.records(selected, report["context"], report["gene_catalog"].get("disease_aliases", ()))
+        if records:
+            report["local_evidence"] = records
+        leads = clinvar_records(self.clinvar, selected)
+        if leads:
+            report["clinvar_observations"] = leads
+        decisions = enrich(report, selected, records)
+        return self.evaluate(report, selected, overrides, (ps3, self.ps3), decisions)
 
     @staticmethod
     def prefill(report, catalogue, transcripts):
@@ -87,11 +185,26 @@ class Classifier:
     def annotations(self, variant, annotation):
         database = self.store.lookup(variant)
         mane = self.mane.lookup(variant)
+        if "vep" in self.resources:
+            vep = annotate_vep(variant, self.resources["vep"], str(self.reference.path))
+            # VEP hgvs uses Feature (ENST), whereas the local MANE model uses NM.
+            # Group the explicitly paired MANE records without relabeling their HGVS.
+            native = {(r["gene"], r["transcript"]): r for r in mane}
+            additional = []
+            for row in vep:
+                tags = row["vep"]
+                accession = tags.get("MANE_SELECT") or tags.get("MANE_PLUS_CLINICAL")
+                match = native.get((row.get("gene"), accession))
+                if match is None:
+                    additional.append(row)
+                else:
+                    match["vep"] = tags
+            database = combine_annotations(additional, database)
         pasted = [annotation] if isinstance(annotation, dict) else annotation
         pasted = pasted or []
         return combine_annotations(combine_annotations(mane, database), pasted)
 
-    def evaluate(self, report, annotation, overrides, laboratory_tables):
+    def evaluate(self, report, annotation, overrides, laboratory_tables, decisions):
         context = report["context"]
         card = report["gene_catalog"]
         disease = card["canonical_disease"] or context.get("disease")
@@ -114,6 +227,7 @@ class Classifier:
         )
         if functional:
             add_functional(rows, functional, allowed)
+        curated_decisions(report, rows, decisions, allowed)
         apply_overrides(rows, overrides, allowed)
         hard_alerts = combination_alerts(rows, annotation, generic)
         report["alerts"].extend(hard_alerts)
@@ -159,6 +273,22 @@ class Classifier:
                 row["source"] = f"ClinGen CSpec {selected_key}"
                 if all(ok is False for ok in policy.values()):
                     row.update(status="not_applicable", reason="Ce VCEP exclut toutes les forces de ce critère.")
+        # The published RS1 VCEP specifies these two coding intervals explicitly
+        # for nonsense variants. Other consequences retain their own decision tree.
+        if (selected_key == "GN126@1.0" and context.get("gene") == "RS1"
+                and context.get("inheritance") == "XL"
+                and context.get("transcript") == "NM_000330.4"
+                and annotation.get("consequence") == "stop_gained"
+                and any(m["exact"] and m["key"] == selected_key
+                        and m["disease"] == "MONDO:0010725" for m in resolution["matches"])):
+            match = re.fullmatch(r"NM_000330\.4:c\.(\d+)[ACGT]>[ACGT]", annotation.get("hgvsc") or "")
+            if match and 1 <= int(match[1]) <= 677:
+                level = "very_strong" if int(match[1]) <= 671 else "strong"
+                if vcep_level(resolution, "PVS1", level, selected_key) is True:
+                    rows["PVS1"].update(status="applied", strength=level,
+                        reason=f"Variant non-sens {match[0]} dans l’intervalle publié par le VCEP RS1.",
+                        source="https://cspec.genome.network/cspec/ui/svi/doc/GN126?version=1.0",
+                        evidence_ids=[f"nonsense:{annotation['key']}:{context['transcript']}"])
         profile = resolution.get("profile")
         if profile:
             for code, assessment in apply_profile(
@@ -166,6 +296,61 @@ class Classifier:
             ).items():
                 rows[code].update(assessment)
         return rows
+
+
+def clinical_scopes(rows, evidence):
+    """Enumerate disease hypotheses independently, retaining uncertain contexts for review."""
+    genes = sorted({r["gene"] for r in rows if r.get("gene") and select_consequence(r)})
+    scopes = []
+    for gene in genes:
+        cards = get_gene_catalog().lookup(gene)
+        diseases = {}
+        observations = [r for r in rows if r.get("gene") == gene]
+        specified = {r["disease"] for r in observations if r.get("disease")}
+        if specified and all(r.get("disease") for r in observations):
+            selected_cards = [c for disease in specified for c in get_gene_catalog().disease_rows(cards, disease)]
+            cards = selected_cards
+            for disease in specified:
+                if not get_gene_catalog().disease_rows(cards, disease):
+                    diseases[disease] = {""}
+        for card in cards:
+            if eligible(card) or (safe_identity(card) and card["statut_association"] == VCEP):
+                diseases.setdefault(card["disease_id"], set()).add(card["inheritance"])
+        for annotation in rows:
+            if annotation.get("gene") == gene:
+                for disease, mode in evidence.card_scopes(annotation):
+                    diseases.setdefault(disease, set()).add(mode)
+        if not diseases:
+            scopes.append({"gene": gene})
+        for disease, modes in sorted(diseases.items()):
+            for mode in sorted(modes - {""} or {""}):
+                scopes.append({"gene": gene, "disease": disease, "inheritance": mode})
+    return scopes
+
+
+def curated_decisions(report, rows, records, allowed):
+    scope = report["context"].get("vcep_specification") if report["vcep"]["matches"] else "ACGS 2026"
+    by_code = {}
+    if report["vcep"]["matches"] and not any(
+            m["exact"] and m["key"] == scope for m in report["vcep"]["matches"]):
+        return
+    for record in records:
+        decision = record["evaluation"]
+        if scope and scope == decision["specification"]:
+            by_code.setdefault(decision["code"], []).append(record)
+    for code, matches in by_code.items():
+        strengths = {r["evaluation"]["strength"] for r in matches}
+        if len(strengths) != 1 or not all(allowed(code, r["evaluation"]["strength"], r["evaluation"])
+                                          for r in matches):
+            report["alerts"].append(f"{code} : forces documentées discordantes ou hors spécification.")
+            continue
+        row = rows[code]
+        if row["status"] in {"applied", "not_applicable"}:
+            continue
+        row.update(status="applied", strength=strengths.pop(), origin="curated",
+                   reason=" | ".join(r["evaluation"]["reason"] for r in matches),
+                   evidence_ids=[r["evidence_id"] for r in matches],
+                   source=" | ".join(f"{r['source']} ({r['version']})" for r in matches))
 
 
 def base_report(variant, context):
@@ -286,6 +471,10 @@ def finish(report, rows, hard_alerts, generic):
         message = "Preuves pathogènes et bénignes : revue experte requise."
         report["alerts"].append(message)
     if not vcep_confirmed(report):
+        if signed_rows(rows) and not has_conflict and not hard_alerts:
+            report["provisional_classification"] = classification
+        if not signed_rows(rows):
+            report["score"] = None
         return stop(report, "review_required", "Spécification VCEP à revoir.")
     if not signed_rows(rows) and not hard_alerts:
         report["score"] = None
