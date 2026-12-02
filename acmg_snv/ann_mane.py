@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import unquote
 
+from .transcript_geometry import geometry
 from .ann_reference import primary_chromosome
 from .annotations import new_db, preferred_annotations, readonly_db, text_input
 
@@ -284,7 +285,8 @@ def _transcript_effect(reference, record, variant):
             effect["consequence"] = "&".join(filter(None, terms))
     if not effect:
         effect = {"consequence": _utr_consequence(record, variant.pos)}
-    return effect | {
+    info = geometry(record, reference, variant, effect)
+    return effect | {"transcript_geometry": info,
         "gene": record["gene"], "transcript": record["transcript"],
         "mane": record["mane"], "assembly": "GRCh38",
         "exon_boundary_3bp": any(

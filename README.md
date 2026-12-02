@@ -6,6 +6,16 @@ commande VCF utilisent le même moteur Python. Les fichiers sont lus sur le post
 de travail. Aucune connexion Internet ni installation de dépendances ne sont
 nécessaires à l’exécution.
 
+## Classer un variant sans connexion
+
+Dans le navigateur local, saisir les coordonnées GRCh38 au format `CHROM-POS-REF-ALT` et cliquer sur **Évaluer le variant**. La version 0.4.0 embarque les séquences des exons MANE et de leurs huit bases flanquantes, les fiches gène–maladie et les évaluations publiques ClinGen correspondantes. Le rapport présente chaque indication plausible et le détail des 28 critères. En ligne de commande, le même exemple fonctionne directement depuis le dépôt.
+
+```sh
+python3 -m acmg_snv classify --variant 22-19724087-C-T
+```
+
+Le guide décrit la couverture exacte, le calcul PVS1 et le raccordement des fichiers facultatifs de grande taille. [Guide du mode hors ligne](docs/variant-seul-hors-ligne.md)
+
 Pour préparer un dossier, consulter le [manuel des fichiers d’annotation et de contexte](docs/manuel-annotation-contexte.md). Il détaille chaque champ et montre comment reproduire une classification, interpréter son score et vérifier son statut de revue.
 
 Depuis la version 0.3.0, le navigateur, `classify` et le traitement VCF consultent automatiquement les fiches gène–maladie incluses. À partir du gène annoté et du contexte déjà renseigné, le moteur complète les champs utilisables pour les critères ACMG. Le rapport indique les valeurs retenues et les suggestions à examiner. [Exemple de préremplissage](docs/manuel-annotation-contexte.md#prefill) · [Catalogue et sources](catalogue/genes-maladies/README.md)

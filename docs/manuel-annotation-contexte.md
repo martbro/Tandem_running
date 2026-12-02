@@ -1,6 +1,8 @@
 # Manuel Tandem Running — préparer et classer un variant
 
-Ce manuel décrit les entrées et les résultats de **Tandem Running 0.3.0**, moteur d’aide à la classification ACGS 2026 des substitutions constitutionnelles d’un nucléotide (SNV), codantes ou touchant l’épissage, sur les chromosomes nucléaires primaires de GRCh38.
+Ce manuel décrit les entrées et les résultats de **Tandem Running 0.4.0**, moteur d’aide à la classification ACGS 2026 des substitutions constitutionnelles d’un nucléotide (SNV), codantes ou touchant l’épissage, sur les chromosomes nucléaires primaires de GRCh38.
+
+La saisie de coordonnées GRCh38 suffit pour consulter les données embarquées et obtenir les évaluations par indication. Les fichiers ci-dessous permettent de compléter un dossier. [Mode variant seul et ressources hors ligne](variant-seul-hors-ligne.md)
 
 Pour un variant, l’**annotation** décrit l’allèle et ses conséquences sur chaque transcrit. Le fichier JSON de **contexte** est facultatif. Il sert à préciser l’indication clinique et à fournir les observations propres au patient ou à sa famille. Si un même allèle est évalué pour deux maladies, effectuer deux évaluations et conserver deux rapports.
 
