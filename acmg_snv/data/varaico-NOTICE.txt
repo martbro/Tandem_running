@@ -1,0 +1,13 @@
+varaico-hg38.sqlite contains a local index derived from the GRCh38 variant
+backlinks published by Varaico (Johannes Birgmeier).
+Source: https://varaico.com/downloads
+Terms: https://varaico.com/terms
+
+Varaico's terms for variants extracted from papers and text snippets:
+"Some rights reserved. This work permits non-commercial use, distribution
+and reproduction in any medium, provided the original author and source
+are credited."
+
+The backlinks lead to Varaico and the original research publications.
+Tandem Running's separate primary-evidence records credit the original authors.
+Snapshot metadata and rebuilding instructions: docs/litterature-varaico.md.

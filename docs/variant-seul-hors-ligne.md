@@ -12,6 +12,8 @@ Cet exemple réel donne `GP1BB`, `NM_000407.5:c.244C>T`. Ouvrir les résultats p
 
 Autre exemple reproductible : `X-18647303-C-A`. Pour la rétinoschisis liée à l’X, `RS1 NM_000330.4:c.214G>T` est un variant non-sens dans la plage définie par `GN126@1.0`. Le moteur propose PVS1 très fort, +8, et une VUS provisoire en attente de revue. Les règles propres à une indication sont évaluées séparément.
 
+Le rapport inclut aussi le signalement Varaico et les références primaires utilisées pour la cotation. [Littérature et mise à jour de l’export](litterature-varaico.md)
+
 ## Ressources distribuées
 
 | Ressource | Contenu et utilisation |

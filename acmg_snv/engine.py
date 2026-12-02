@@ -28,6 +28,7 @@ from .selection import (
     annotation_context, brief_annotation, catalog_transcripts, choose_annotation, combine_annotations, prepare_context,
     select_consequence,
 )
+from .varaico import DEFAULT_DB, LiteratureIndex, annotate_report
 from .vcep import Catalog, apply_profile, catalog_specification, vcep_level
 
 
@@ -40,6 +41,8 @@ class Classifier:
     ):
         self.resources = read_resources(resources)
         self.evidence = Evidence(self.resources.get("evidence_db"))
+        self.literature = LiteratureIndex(self.resources.get("varaico_db", DEFAULT_DB))
+        self.reviewed_papers = Evidence.from_jsonl(Path(__file__).with_name("data") / "literature-reviewed.jsonl")
         clinvar = self.resources.get("clinvar_db")
         self.clinvar = readonly_db(clinvar) if clinvar else None
         self.experts = readonly_db(self.resources.get("experts_db") or Path(__file__).with_name("data") / "clingen-evidence.sqlite")
@@ -62,6 +65,8 @@ class Classifier:
         self.ps3 = load_ps3(ps3)
 
     def close(self):
+        self.literature.close()
+        self.reviewed_papers.close()
         self.evidence.close()
         self.experts.close()
         if self.clinvar:
@@ -97,6 +102,7 @@ class Classifier:
             self.resources or not annotation)
         hypotheses = clinical_scopes(rows, self.evidence) if automatic else []
         contexts = [context | scope for scope in hypotheses] or [context]
+        literature = self.literature.lookup(variant)
         reports = []
         for clinical in contexts:
             report = base_report(variant, clinical)
@@ -115,11 +121,12 @@ class Classifier:
                 aliases = report.get("gene_catalog", {}).get("disease_aliases", ())
                 refs = expert_records(self.experts, report["annotation"], report["context"], aliases)
                 add_expert_observations(report, refs)
+            annotate_report(report, literature)
             reports.append(report)
         if len(reports) == 1:
             return reports[0]
         summary = base_report(variant, context)
-        summary.update(reference_checked=bool(self.reference or bundled), disease_reports=reports,
+        summary.update(varaico=literature, reference_checked=bool(self.reference or bundled), disease_reports=reports,
                        status="multiple_contexts", resource_release=reports[0].get("resource_release"))
         summary["alerts"].append("Plusieurs indications possibles. Chaque hypothèse a sa propre évaluation.")
         return summary
@@ -166,7 +173,10 @@ class Classifier:
             return report
         if not report["context"]["inheritance"]:
             return stop(report, "needs_context", "La transmission du variant reste à préciser.")
-        records = self.evidence.records(selected, report["context"], report["gene_catalog"].get("disease_aliases", ()))
+        aliases = report["gene_catalog"].get("disease_aliases", ())
+        records = self.evidence.records(selected, report["context"], aliases)
+        bundled = self.reviewed_papers.records(selected, report["context"], aliases)
+        records.extend(record for record in bundled if record not in records)
         if records:
             report["local_evidence"] = records
         leads = clinvar_records(self.clinvar, selected)
@@ -330,6 +340,10 @@ def clinical_scopes(rows, evidence):
 
 def curated_decisions(report, rows, records, allowed):
     scope = report["context"].get("vcep_specification") if report["vcep"]["matches"] else "ACGS 2026"
+    if not scope:
+        exact = {m["key"] for m in report["vcep"]["matches"] if m["exact"]}
+        if len(exact) == 1:
+            scope = next(iter(exact))
     by_code = {}
     if report["vcep"]["matches"] and not any(
             m["exact"] and m["key"] == scope for m in report["vcep"]["matches"]):

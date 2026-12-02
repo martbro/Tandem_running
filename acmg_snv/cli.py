@@ -22,6 +22,7 @@ from .model import CHROMOSOMES, INHERITANCES, Variant
 from .expert_repo import build_expert_repo
 from .offline_evidence import build_clinvar, build_evidence
 from .offline_sources import read_resources
+from .varaico import DEFAULT_DB, update_varaico
 from .vcep import Catalog
 from .vcf import Batch, BgzfWriter, annotate_vcf
 
@@ -190,7 +191,7 @@ def _check_paths(args, report):
     config = read_resources(args.resources)
     external = [config.get(k) for k in ("reference", "annotation_db", "evidence_db", "mane_db", "clinvar_db", "ps3")]
     external.extend(Path(__file__).with_name("data").glob("*.sqlite"))
-    external.append(config.get("experts_db"))
+    external.extend([config.get("experts_db"), config.get("varaico_db")])
     for ref in (config.get("reference"), args.reference):
         if ref:
             external.append(f"{ref}.fai")
@@ -307,7 +308,17 @@ def _index_fasta(args):
     build_fasta_index(args.input)
 
 
+def _update_varaico(args):
+    print(json.dumps(update_varaico(args.input, args.output, args.release), ensure_ascii=False, indent=2))
+
+
 def _index_parsers(commands):
+    command = commands.add_parser("update-varaico", help="Actualiser l’index de littérature Varaico hors ligne")
+    command.add_argument("input", help="VCF Varaico hg38 officiel, compressé ou brut")
+    command.add_argument("--output", default=str(DEFAULT_DB), help="Index SQLite de destination")
+    command.add_argument("--release", help="Version ou date du fichier source (par défaut : empreinte)")
+    command.set_defaults(run=_update_varaico)
+
     for name, builder, description in (
         ("index-evidence", build_evidence, "Indexer les fiches et preuves revues JSONL"),
         ("index-experts", build_expert_repo, "Indexer le TSV public ClinGen Evidence Repository"),
@@ -353,7 +364,7 @@ def main(argv=None):
         return 1
     except KeyboardInterrupt:
         return 130
-    except (ValueError, OSError, sqlite3.Error) as exc:
+    except (ValueError, OSError, EOFError, sqlite3.Error) as exc:
         print(f"Erreur ACMG — {exc}", file=sys.stderr)
         return 2
     return 0
