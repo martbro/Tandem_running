@@ -3,6 +3,7 @@
 import csv
 import json
 import re
+import sqlite3
 from collections import defaultdict
 
 from .annotations import load_json, new_db, readonly_db, text_input
@@ -60,7 +61,7 @@ COMMON = {
 EXTRA = {
     "card": {"exon", "consequence", "lof", "policy", "critical_residues", "polya_site_validated"},
     "observation": {
-        "variant",
+        "variant", "pmid", "consequence",
         "lof",
         "splice_event",
         "family",
@@ -143,6 +144,8 @@ def index_key(row):
         or not nonempty(row, "mechanism")
     ):
         raise ValueError("Essai protéique validé et mécanisme requis.")
+    if "pmid" in row and not re.fullmatch(r"[1-9][0-9]{0,8}", str(row["pmid"])):
+        raise ValueError("PMID invalide.")
     if "evaluation" in row:
         e = row["evaluation"]
         if (
@@ -151,7 +154,7 @@ def index_key(row):
             or not nonempty(e, "reason")
             or not nonempty(e, "specification")
             or not nonempty(e, "strength")
-            or not nonempty(row, "mechanism")
+            or (not nonempty(row, "mechanism") and not (e.get("code") == "PS4" and row.get("pmid")))
         ):
             raise ValueError("Évaluation experte incomplète.")
     if kind == "card":
@@ -167,36 +170,48 @@ def index_key(row):
 
 def build_evidence(path, output):
     with new_db(output) as db, text_input(path) as src:
-        db.execute(
-            "CREATE TABLE evidence(gene,tx,kind,locus,id,disease,mode,payload,"
-            "PRIMARY KEY(gene,tx,kind,locus,id,disease,mode)) WITHOUT ROWID"
-        )
-        for line_num, line in enumerate(src, 1):
-            if not line.strip():
-                continue
-            try:
-                row = load_json(line)
-                locus = index_key(row)
-                db.execute(
-                    "INSERT INTO evidence VALUES (?,?,?,?,?,?,?,?)",
-                    (
-                        row["gene"].upper(),
-                        row["transcript"],
-                        row["kind"],
-                        locus,
-                        row["evidence_id"],
-                        row["disease"],
-                        row["inheritance"],
-                        json.dumps(row),
-                    ),
-                )
-            except (ValueError, KeyError, TypeError, AttributeError) as exc:
-                raise ValueError(f"Fiche ligne {line_num} : {exc}") from exc
+        load_evidence(db, src)
+
+
+def load_evidence(db, src):
+    db.execute(
+        "CREATE TABLE evidence(gene,tx,kind,locus,id,disease,mode,payload,"
+        "PRIMARY KEY(gene,tx,kind,locus,id,disease,mode)) WITHOUT ROWID"
+    )
+    for line_num, line in enumerate(src, 1):
+        if not line.strip():
+            continue
+        try:
+            row = load_json(line)
+            locus = index_key(row)
+            db.execute(
+                "INSERT INTO evidence VALUES (?,?,?,?,?,?,?,?)",
+                (
+                    row["gene"].upper(),
+                    row["transcript"],
+                    row["kind"],
+                    locus,
+                    row["evidence_id"],
+                    row["disease"],
+                    row["inheritance"],
+                    json.dumps(row),
+                ),
+            )
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise ValueError(f"Fiche ligne {line_num} : {exc}") from exc
 
 
 class Evidence:
     def __init__(self, path=None):
         self.db = readonly_db(path) if path else None
+
+    @classmethod
+    def from_jsonl(cls, path):
+        store = cls()
+        store.db = sqlite3.connect(":memory:", check_same_thread=False)
+        with store.db, text_input(path) as src:
+            load_evidence(store.db, src)
+        return store
 
     def close(self):
         if self.db:

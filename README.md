@@ -14,6 +14,8 @@ Dans le navigateur local, saisir les coordonnées GRCh38 au format `CHROM-POS-RE
 python3 -m acmg_snv classify --variant 22-19724087-C-T
 ```
 
+La version 0.4.1 inclut l’index de littérature Varaico. Le rapport signale les allèles référencés, relie les articles relus aux critères et indique les observations utilisées pour leur force. [Exemple PS4 et mise à jour Varaico](docs/litterature-varaico.md)
+
 Le guide décrit la couverture exacte, le calcul PVS1 et le raccordement des fichiers facultatifs de grande taille. [Guide du mode hors ligne](docs/variant-seul-hors-ligne.md)
 
 Pour préparer un dossier, consulter le [manuel des fichiers d’annotation et de contexte](docs/manuel-annotation-contexte.md). Il détaille chaque champ et montre comment reproduire une classification, interpréter son score et vérifier son statut de revue.

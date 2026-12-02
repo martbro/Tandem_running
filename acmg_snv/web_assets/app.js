@@ -495,6 +495,30 @@ function editFromReport(item) {
   row.querySelector('[data-key="reason"]').focus();
 }
 
+function literatureLink(url, label) {
+  const link = element("a", label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function renderCriterionLiterature(cell, item) {
+  if (item.varaico) {
+    const line = element("p", "Variant signalé dans la littérature · ");
+    line.append(literatureLink(item.varaico.urls[0], "Fiche Varaico"));
+    if (item.varaico.observation_to_check && !item.reviewed_publications?.some((p) => p.used)) {
+      line.append(document.createTextNode(" · À vérifier dans les articles : " + item.varaico.observation_to_check));
+    }
+    cell.append(line);
+  }
+  for (const paper of item.reviewed_publications || []) {
+    const line = element("p", paper.used ? "Publication utilisée pour la cotation · " : "Publication examinée · ");
+    line.append(literatureLink("https://pubmed.ncbi.nlm.nih.gov/" + paper.pmid + "/", "PMID " + paper.pmid));
+    cell.append(line);
+  }
+}
+
 function renderCriteria(container, criteria, editable = true) {
   if (!criteria || !criteria.length) return;
   const table = reportTable([
@@ -511,6 +535,7 @@ function renderCriteria(container, criteria, editable = true) {
           [r.panel, r.date, r.code, r.assessment === "reported_met" ? "retenu par le panel" : "écarté par le panel"].join(" · ")),
       ].filter(Boolean),
     ]);
+    renderCriterionLiterature(row.cells[4], item);
     const cell = row.insertCell();
     if (editable && criterionCodes.includes(item.code)) {
       const edit = element("button", "Modifier", "secondary report-edit");
@@ -698,6 +723,20 @@ function renderReport(report) {
   container.replaceChildren(element("p", summary, "result-summary"));
   if (report.score_reason) container.append(element("p", report.score_reason));
   renderContext(container, report);
+  if (report.varaico) {
+    const panel = element("div");
+    panel.append(element("h3", "Littérature · Varaico"));
+    const snapshot = report.varaico.snapshot.release;
+    panel.append(element("p", report.varaico.indexed
+      ? "Variant signalé dans la littérature pour cet allèle GRCh38 · export " + snapshot
+      : "Aucune entrée pour cet allèle dans l’export " + snapshot));
+    for (const entry of report.varaico.links) {
+      const line = element("p");
+      line.append(literatureLink(entry.url, "Consulter Varaico en ligne · " + (entry.gene || report.varaico.variant)));
+      panel.append(line);
+    }
+    container.append(panel);
+  }
   for (const sub of report.disease_reports || []) {
     const panel = element("details");
     const disease = sub.gene_catalog?.records?.[0]?.disease || sub.context.disease;

@@ -41,6 +41,7 @@ def read_resources(path=None):
         "gnomad",
         "clinvar_db",
         "experts_db",
+        "varaico_db",
         "predictions",
     }
     if cfg.keys() - keys or not isinstance(cfg.get("release"), str) or not cfg["release"].strip():
@@ -54,6 +55,7 @@ def read_resources(path=None):
         "ps3",
         "clinvar_db",
         "experts_db",
+        "varaico_db",
     ):
         if key in cfg:
             cfg[key] = str(local_path(manifest.parent, cfg[key]))
