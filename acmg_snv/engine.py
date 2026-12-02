@@ -14,14 +14,16 @@ from .criteria import (
     note, signed_rows,
 )
 from .family import assess_family
+from .gene_catalog import align_evidence_diseases, get_gene_catalog
 from .functional import functional_evidence, load_ps3
+from .model import STRENGTHS
 from .rules import assess
 from .rule_prediction import splice_effect_predicted
 from .selection import (
-    brief_annotation, choose_annotation, combine_annotations, prepare_context,
+    brief_annotation, catalog_transcripts, choose_annotation, combine_annotations, prepare_context,
     select_consequence,
 )
-from .vcep import Catalog, apply_profile, vcep_level
+from .vcep import Catalog, apply_profile, catalog_specification, vcep_level
 
 
 class Classifier:
@@ -48,23 +50,39 @@ class Classifier:
     ):
         context = prepare_context(context)
         report = base_report(variant, context)
-        if not context["inheritance"]:
-            return stop(report, "needs_context", "Renseignez la transmission.")
         if self.reference:
             self.reference.check(variant)
             report["reference_checked"] = True
         rows = self.annotations(variant, annotation)
+        catalogue = get_gene_catalog()
         if not rows:
+            self.prefill(report, catalogue, [])
+            if not report["context"]["inheritance"]:
+                return stop(report, "needs_context", "Renseignez la transmission.")
             return stop(report, "not_evaluable", "Annotation GRCh38 absente.")
+        rows, transcripts = catalog_transcripts(rows, context, catalogue)
         report["candidates"] = [brief_annotation(row) for row in rows]
         selected, message = choose_annotation(rows, context)
         if message:
+            if transcripts:
+                report["gene_catalog"] = {"transcripts": transcripts}
             return stop(report, "needs_context", message)
         selected.setdefault("key", variant.key)
         selected.setdefault("variant_id", variant.key)
-        if not apply_annotation(report, selected):
+        evaluable_annotation = apply_annotation(report, selected)
+        self.prefill(report, catalogue, transcripts)
+        if not evaluable_annotation:
             return report
+        if not report["context"]["inheritance"]:
+            return stop(report, "needs_context", "La transmission du variant reste à préciser.")
         return self.evaluate(report, selected, overrides, (ps3, self.ps3))
+
+    @staticmethod
+    def prefill(report, catalogue, transcripts):
+        context = report["context"]
+        values, details = catalogue.prefill(context, context.get("gene"))
+        details["transcripts"] = transcripts
+        report.update(context=values, gene_catalog=details)
 
     def annotations(self, variant, annotation):
         database = self.store.lookup(variant)
@@ -75,18 +93,24 @@ class Classifier:
 
     def evaluate(self, report, annotation, overrides, laboratory_tables):
         context = report["context"]
-        resolution = self.catalog.resolve(
-            context.get("gene"), context.get("disease"), context["inheritance"],
-        )
+        card = report["gene_catalog"]
+        disease = card["canonical_disease"] or context.get("disease")
+        resolution = self.catalog.resolve(context.get("gene"), disease, context["inheritance"])
+        profile = catalog_specification(resolution, card["profiles"])
+        if profile and not context.get("vcep_specification"):
+            context["vcep_specification"] = profile
+            card["applied"]["vcep_specification"] = profile
         report["vcep"] = resolution
         report["alerts"].extend(resolution["alerts"])
         if self.vcep_exclusion_needed(report, resolution):
             return report
         generic = not resolution["matches"]
-        rows = self.criteria(annotation, context, resolution)
+        aliases = card.get("disease_aliases", ())
+        clinical_annotation = align_evidence_diseases(annotation, context, aliases)
+        rows = self.criteria(clinical_annotation, context, resolution)
         allowed = strength_check(resolution, context, annotation, rows)
         functional = functional_evidence(
-            annotation, context, report["variant"]["key"], laboratory_tables,
+            annotation, context, report["variant"]["key"], laboratory_tables, aliases,
         )
         if functional:
             add_functional(rows, functional, allowed)
@@ -102,7 +126,7 @@ class Classifier:
             return False
         gene = context["gene"]
         resolution["other_scopes"] = self.catalog.for_gene(gene)
-        disease = context["disease"]
+        disease = report["gene_catalog"]["canonical_disease"] or context["disease"]
         if self.catalog.for_disease(gene, disease):
             stop(report, "needs_context",
                  "Transmission incompatible avec le VCEP de cette maladie.")
@@ -124,6 +148,17 @@ class Classifier:
             if row["code"] not in INACTIVE:
                 row["reason"] = "Évaluer selon la spécification VCEP affichée."
                 row["source"] = "ClinGen CSpec"
+        selected_key = context.get("vcep_specification")
+        if selected_key and any(m["exact"] and m["key"] == selected_key for m in resolution["matches"]):
+            for code, row in rows.items():
+                if code in INACTIVE:
+                    continue
+                levels = ("standalone",) if code == "BA1" else STRENGTHS
+                policy = {level: vcep_level(resolution, code, level, selected_key) for level in levels}
+                row["vcep_allowed_strengths"] = [level for level, ok in policy.items() if ok]
+                row["source"] = f"ClinGen CSpec {selected_key}"
+                if all(ok is False for ok in policy.values()):
+                    row.update(status="not_applicable", reason="Ce VCEP exclut toutes les forces de ce critère.")
         profile = resolution.get("profile")
         if profile:
             for code, assessment in apply_profile(

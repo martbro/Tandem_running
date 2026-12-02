@@ -1,10 +1,26 @@
 # Manuel Tandem Running — préparer et classer un variant
 
-Ce manuel décrit les entrées et les résultats de **Tandem Running 0.2.0**, moteur d’aide à la classification ACGS 2026 des substitutions constitutionnelles d’un nucléotide (SNV), codantes ou touchant l’épissage, sur les chromosomes nucléaires primaires de GRCh38.
+Ce manuel décrit les entrées et les résultats de **Tandem Running 0.3.0**, moteur d’aide à la classification ACGS 2026 des substitutions constitutionnelles d’un nucléotide (SNV), codantes ou touchant l’épissage, sur les chromosomes nucléaires primaires de GRCh38.
 
-Pour un variant, préparer **deux fichiers JSON UTF-8**. L’**annotation** décrit l’allèle et ses conséquences sur chaque transcrit. Le **contexte** indique la maladie et la transmission pour lesquelles on souhaite l’interpréter et contient les observations propres au patient ou à sa famille. Si un même allèle est évalué pour deux maladies, effectuer deux évaluations et conserver deux rapports.
+Pour un variant, l’**annotation** décrit l’allèle et ses conséquences sur chaque transcrit. Le fichier JSON de **contexte** est facultatif. Il sert à préciser l’indication clinique et à fournir les observations propres au patient ou à sa famille. Si un même allèle est évalué pour deux maladies, effectuer deux évaluations et conserver deux rapports.
 
 [Prise en main](#demarrer) · [Formats et traitement VCF](#formats) · [Dictionnaire de l’annotation](#annotation) · [Dictionnaire du contexte](#contexte) · [Preuves manuelles](#preuves) · [Lire le rapport](#rapport)
+
+<a id="prefill"></a>
+
+## Préremplissage à partir des fiches gène–maladie
+
+L’interface locale, `classify` et `vcf` consultent le catalogue embarqué pour chaque allèle. Le rapport JSON détaille dans `gene_catalog` les valeurs appliquées (`applied`), les propositions à examiner (`suggested`), les fiches candidates et les références. Les valeurs explicitement fournies gardent la priorité. Une association ambiguë peut nécessiter un choix de maladie. Un mode uniquement décrit au niveau de la maladie par Orphanet reste documentaire.
+
+Parmi les niveaux gradués de « limited » à « definitive », le moteur retient le plus faible publié pour le contexte. Si GenCC indique uniquement « supportive », le rapport conserve ce terme et le mécanisme reste à vérifier. Un mécanisme G2P documenté peut compléter le contexte. Un mécanisme uniquement inféré y entre si une évaluation Orphanet concordante le corrobore dans le contexte univoque. Le moteur tient compte des avis opposés et des restrictions de variants ou de génotypes. Les correspondances OMIM/ORPHA utilisent les équivalences exactes de MONDO (version du 3 novembre 2026, Monarch Initiative, CC BY 4.0). La correspondance MANE s’appuie sur l’accession observée sur l’annotation. Une version incertaine reste à vérifier.
+
+**Exemple simulé sous Linux**, depuis la racine du dépôt. La fiche ADK permet de retrouver le déficit en adénosine kinase, sa transmission AR, le mécanisme LOF et une validité forte.
+
+```sh
+echo '{"gene":"ADK","transcript":"NM_006721.4","consequence":"stop_gained"}' | python3 -m acmg_snv classify --variant chr10:123:A:G --annotation -
+```
+
+Dans cet exemple, PVS1 reste non évaluable car les données sur le transcrit pertinent, le sauvetage et la dégradation de l’ARN sont absentes. Pour une maladie explicitement choisie, un périmètre VCEP peut fournir la transmission et présélectionner une spécification de version concordante. La revue de la spécification, les essais fonctionnels, les fréquences, le phénotype et les observations familiales gardent leurs propres exigences. [Catalogue et méthode](../catalogue/genes-maladies/README.md)
 
 <a id="demarrer"></a>
 
@@ -213,11 +229,11 @@ Le contexte décrit **l’hypothèse clinique pour laquelle on classe l’allèl
 
 | Clé | Type et valeurs | Utilisation |
 | --- | --- | --- |
-| `inheritance` | Texte. `AD`, `AR`, `XL`, `XLD`, `XLR`, `YL`, `OTHER` | Obligatoire pour commencer l’évaluation. Transmission autosomique dominante ou récessive, liée à l’X non précisée, dominante ou récessive liée à l’X, liée à l’Y, ou autre. Le moteur convertit la valeur en majuscules. |
+| `inheritance` | Texte. `AD`, `AR`, `XL`, `XLD`, `XLR`, `YL`, `OTHER` | Requis pour la cotation. Le catalogue peut le fournir automatiquement. Transmission autosomique dominante ou récessive, liée à l’X non précisée, dominante ou récessive liée à l’X, liée à l’Y, ou autre. Le moteur convertit la valeur en majuscules. |
 | `gene` | Texte, symbole du gène | Filtre les annotations et participe à la sélection du VCEP et des preuves comparables. Le moteur le reprend de l’annotation si elle désigne un seul gène pertinent. |
 | `target_genes` | Liste de symboles ou chaîne séparée par des espaces ou des virgules | Restreint les candidats aux gènes étudiés. Si plusieurs gènes restent éligibles, fixer `gene`. |
 | `transcript` | Texte, accession clinique, de préférence versionnée | Filtre les annotations. Deux accessions avec version doivent correspondre exactement. Fournir la version pour la relecture du HGVS d’ADNc. L’annotation sélectionnée peut aussi apporter cette version. |
-| `disease` | Texte, de préférence un identifiant `MONDO:…` | Affection évaluée, nécessaire à l’approbation. Le moteur peut la reprendre de l’annotation. Pour le catalogue VCEP, la résolution utilise l’identifiant MONDO ou le libellé exact connu du catalogue. Employer la même désignation dans les preuves qui exigent une concordance de maladie. |
+| `disease` | Texte, de préférence un identifiant `MONDO:…` | Affection évaluée, nécessaire à l’approbation. Le moteur peut la reprendre de l’annotation ou d’une fiche univoque. Une équivalence exacte permet de rapprocher les identifiants MONDO, OMIM et ORPHA du contexte et des preuves comparables. Le rapport conserve la désignation saisie. |
 | `mechanism` | Texte. Le formulaire propose `LOF`, `GOF`, `DN`, `OTHER` | Perte de fonction, gain de fonction, effet dominant négatif ou autre mécanisme. Oriente les règles PVS1, PM4, PM5, le choix de REVEL et la concordance PS3. Les règles reconnaissent des synonymes différents. Privilégier les codes du formulaire. Par exemple, `activating` ouvre la vérification spécifique de PM5, et les synonymes français reconnus pour PS3 ne se généralisent pas aux autres règles. Pour PS3, seuls les mécanismes reconnus comme LOF, GOF ou DN permettent une concordance automatique. |
 | `gene_disease_validity` | Texte. `moderate`, `strong`, `definitive` | Niveaux recevables pour la validité du lien gène–maladie dans l’arbre PVS1 générique, en présence d’un mécanisme de perte de fonction documenté. |
 | `zygosity` | Texte exact. `heterozygous`, `homozygous`, `hemizygous`, `mosaic` | Zygosité du patient, requise pour le statut `approved`. En traitement VCF, la préciser dans le contexte du patient et de l’allèle, car le moteur ne la déduit pas du génotype `GT`. |

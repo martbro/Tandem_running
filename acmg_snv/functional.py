@@ -5,6 +5,7 @@ import io
 import re
 from pathlib import Path
 
+from .gene_catalog import disease_token
 from .model import STRENGTHS, Variant
 
 
@@ -99,7 +100,7 @@ def annotation_assay(annotation, variant_key):
     }
 
 
-def functional_evidence(annotation, context, variant_key, laboratory_tables):
+def functional_evidence(annotation, context, variant_key, laboratory_tables, disease_aliases=()):
     """Prefer a matching imported lab assay, then configured lab and literature."""
     wanted = assay_scope(context)
     candidates = []
@@ -110,8 +111,13 @@ def functional_evidence(annotation, context, variant_key, laboratory_tables):
     curated = annotation_assay(annotation, variant_key)
     if curated:
         candidates.append(curated)
+    aliases = {disease_token(value) for value in disease_aliases}
     for row in candidates:
-        if all(wanted) and assay_scope(row.get("scope", {})) == wanted:
+        gene, disease, mechanism = assay_scope(row.get("scope", {}))
+        same_disease = disease == wanted[1] or (
+            disease_token(disease) in aliases and disease_token(wanted[1]) in aliases
+        )
+        if all(wanted) and same_disease and (gene, mechanism) == (wanted[0], wanted[2]):
             return {**row, "status": "applied"}
     if candidates:
         return {
