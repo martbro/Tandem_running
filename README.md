@@ -8,7 +8,7 @@ nécessaires à l’exécution.
 
 Pour préparer un dossier, consulter le [manuel des fichiers d’annotation et de contexte](docs/manuel-annotation-contexte.md). Il détaille chaque champ et montre comment reproduire une classification, interpréter son score et vérifier son statut de revue.
 
-Le [catalogue public gène–maladie](catalogue/genes-maladies/README.md) réunit les entrées HGNC, les évaluations du lien gène–maladie, les mécanismes rapportés, les transcrits MANE et les spécifications PVS1 des VCEP. Le classeur se filtre par gène, maladie et transmission.
+Depuis la version 0.3.0, le navigateur, `classify` et le traitement VCF consultent automatiquement les fiches gène–maladie incluses. À partir du gène annoté et du contexte déjà renseigné, le moteur complète les champs utilisables pour les critères ACMG. Le rapport indique les valeurs retenues et les suggestions à examiner. [Exemple de préremplissage](docs/manuel-annotation-contexte.md#prefill) · [Catalogue et sources](catalogue/genes-maladies/README.md)
 
 ## Démarrer
 
@@ -39,8 +39,8 @@ uniquement les requêtes locales et n’est pas destiné à un déploiement part
 
 ## Configurer les données du laboratoire
 
-Seuls le catalogue ClinGen et les jeux de démonstration sont inclus. Préparer les
-autres ressources dans un dossier accessible en lecture. Utiliser la même
+Les fiches publiques gène–maladie, le catalogue ClinGen et les jeux de démonstration sont inclus. Préparer les
+ressources du laboratoire dans un dossier accessible en lecture. Utiliser la même
 version de GRCh38 pour la référence, l’annotation et les variants.
 
 ```sh
@@ -103,7 +103,7 @@ les données manquantes, la force, les points et les alertes. Un flux explicite
 sur entrée ou sortie standard utilise `-`. Avec la sortie standard, fournir
 `--report` vers un autre fichier. Les modes de transmission AD, AR, XL, XLD,
 XLR, YL et OTHER sont acceptés. La classe est suspendue si la transmission
-manque. Pour des maladies différentes selon l’allèle, fournir `--contexts`
+reste indéterminée après consultation des fiches. Pour des maladies différentes selon l’allèle, fournir `--contexts`
 avec un objet JSON dont les clés sont les coordonnées normalisées.
 
 ```sh
@@ -183,8 +183,9 @@ Adapter les ressources de la tâche à la taille du VCF et au stockage du cluste
   fichiers restent lisibles. Pour réutiliser leurs essais, documenter leur
   contexte ou justifier explicitement une cotation manuelle. Les essais
   d’épissage ARN relèvent de l’évaluation PVS1(RNA) ou BP7(RNA) selon S4.
-- Pour un gène associé à plusieurs maladies, renseigner la maladie et le
-  mécanisme pertinents. Quand plusieurs gènes ou transcrits sont candidats,
+- Pour un gène associé à plusieurs maladies compatibles avec les données fournies,
+  préciser l’affection étudiée. Le moteur peut alors reprendre le mécanisme de
+  la fiche correspondante si son niveau d’appui le permet. Quand plusieurs gènes ou transcrits sont candidats,
   sélectionner le contexte clinique. MANE Select est prioritaire par défaut,
   avec MANE Plus Clinical et autres transcrits disponibles selon les données.
 - `provisional` signifie proposition non validée. Les cas `needs_context`,
@@ -202,7 +203,7 @@ Adapter les ressources de la tâche à la taille du VCF et au stockage du cluste
 ## ClinGen VCEP
 
 L’instantané du CSpec contient les documents détaillés des 127 entrées
-`Released` récupérées le 24 novembre 2026. Les versions explicitement
+`Released` récupérées le 1er décembre 2026. Les versions explicitement
 remplacées sont exclues de la sélection active. Les spécifications sont
 identifiées par gène, maladie et transmission. Utiliser si possible
 l’identifiant MONDO du contexte et confirmer la spécification dans la

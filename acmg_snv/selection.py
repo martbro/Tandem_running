@@ -1,5 +1,6 @@
 """Pick a clinically relevant annotation without guessing between genes."""
 
+from .ann_reference import primary_chromosome
 from .model import INHERITANCES
 
 
@@ -41,6 +42,75 @@ def transcript_matches(first, second):
     if "." in first and "." in second:
         return first == second
     return first.split(".")[0] == second.split(".")[0]
+
+
+def _mane_accessions(card):
+    """Return MANE transcript accessions, status and assembly placement."""
+    locations = dict(pair.split(" / ", 1) for pair in
+                     card.get("mane_sequence_grch38", "").split(" | ")
+                     if " / " in pair)
+    pairs = [("MANE Select", card.get("mane_select_refseq", ""),
+              card.get("mane_select_ensembl", ""))]
+    for pair in card.get("mane_plus_clinical", "").split(" | "):
+        if " / " in pair:
+            refseq, ensembl = pair.split(" / ", 1)
+            pairs.append(("MANE Plus Clinical", refseq, ensembl))
+    return {tx: (tag, locations.get(refseq, ""))
+            for tag, refseq, ensembl in pairs for tx in (refseq, ensembl) if tx}
+
+
+def catalog_transcripts(rows, context, catalogue):
+    """Label an observed, versioned MANE accession before transcript selection."""
+    enriched = [dict(row) for row in rows]
+    audit = []
+    accessions_by_gene = {}
+    for row in enriched:
+        gene = row.get("gene")
+        transcript = row.get("transcript") or ""
+        hgvsc = row.get("hgvsc") or ""
+        prefix, _, change = hgvsc.partition(":") if isinstance(hgvsc, str) else ("", "", "")
+        hgvs_tx = prefix if change.startswith("c.") else ""
+        observed = transcript or hgvs_tx
+        if not gene or not observed or not annotation_context(
+            [dict(row, transcript=observed)], context
+        ):
+            continue
+        if gene not in accessions_by_gene:
+            cards = catalogue.lookup(gene)
+            # MANE columns are gene-level and identical across its disease cards.
+            accessions_by_gene[gene] = _mane_accessions(cards[0]) if cards else {}
+        accessions = accessions_by_gene[gene]
+        if hgvs_tx and transcript_matches(observed, hgvs_tx) and "." in hgvs_tx:
+            observed = hgvs_tx
+        for expected, (tag, location) in accessions.items():
+            if expected.partition(".")[0] != observed.partition(".")[0]:
+                continue
+            info = {"gene": gene, "transcript": expected, "mane": tag,
+                    "observed": observed, "source": "MANE GRCh38 v1.5"}
+            if hgvs_tx and not transcript_matches(observed, hgvs_tx):
+                info.update(status="conflict", reason="Transcrit et HGVS discordants.")
+            elif observed != expected:
+                status = "conflict" if "." in observed else "suggested"
+                info.update(status=status, reason="Version MANE à vérifier.")
+            elif location and (not primary_chromosome(location) or
+                  (row.get("chrom") and primary_chromosome(str(row["chrom"]))
+                   != primary_chromosome(location))):
+                info.update(status="conflict", reason="Placement MANE hors du chromosome annoté.")
+            elif row.get("mane") and row["mane"] != tag:
+                info.update(status="conflict", reason="Statut MANE explicite conservé.")
+            else:
+                fields = {}
+                if not row.get("mane"):
+                    fields["mane"] = tag
+                if transcript != observed:
+                    fields["transcript"] = observed  # Explicit HGVS on this annotation.
+                if not fields:
+                    break
+                row.update(fields)
+                info.update(status="applied", applied=fields)
+            audit.append(info)
+            break
+    return enriched, audit
 
 
 def same_context(first, second):

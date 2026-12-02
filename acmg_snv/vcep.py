@@ -299,8 +299,21 @@ class Catalog:
         guidance = [_guidance(match, self.guides) for match in matches]
         _check_automatic_levels(profile, guidance)
         return {"matches": matches, "profile": profile, "guidance": guidance,
+                "requested_inheritance": mode,
                 "alerts": _scope_alerts(matches, profile),
                 "requires_review": bool(matches), "catalog": self.catalog}
+
+
+def catalog_specification(resolution, profile_keys):
+    """Preselect one dated specification shared by both exact clinical scopes."""
+    mode = resolution["requested_inheritance"]
+    if not mode or mode == "OTHER":
+        return None
+    exact = [entry for entry in resolution["matches"]
+             if entry["exact"] and entry["inheritance"] == mode]
+    if len(exact) == 1 and set(profile_keys) == {exact[0]["key"]}:
+        return exact[0]["key"]
+    return None
 
 
 def _reviewed_guidance(resolution, reviewed):

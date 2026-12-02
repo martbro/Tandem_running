@@ -63,6 +63,9 @@ const contextFields = [
 const contextLabels = {
   gene: "Gène", transcript: "Transcrit", disease: "Affection",
   inheritance: "Transmission", zygosity: "Zygosité", mechanism: "Mécanisme",
+  gene_disease_validity: "Validité du lien gène–maladie",
+  vcep_specification: "Spécification VCEP",
+  "segregation_evidence.definitive_gene_disease": "Lien gène–maladie définitif pour PP1",
   phenotype: "Phénotype", phase: "Phase",
   segregation: "Ségrégation", target_genes: "Gènes étudiés",
   conflict_resolution: "Résolution des conflits",
@@ -264,7 +267,8 @@ function segregationFamily() {
 
 function buildSegregationPanel() {
   const panel = clinicalPanel("Coségrégation · PP1", "pp1-evidence");
-  addCheck(panel, "Lien gène-maladie définitif", "definitive_gene_disease");
+  addField(panel, "Lien gène–maladie définitif", "definitive_gene_disease",
+    select({yes: "Oui", no: "Non"}, "Déduire du catalogue si possible"));
   addCheck(panel, "Coségrégation documentée", "cosegregation");
   addCheck(panel, "Familles indépendantes", "independent_families");
   addText(panel, "Justification PP1", "reason");
@@ -298,8 +302,11 @@ function buildDenovoPanel() {
 
 function clinicalValues() {
   const phenotype = fieldValues(byId("pp4-evidence"));
-  const directControls = ":scope > label > input";
+  const directControls = ":scope > label > [data-key]";
   const segregation = fieldValues(byId("pp1-evidence"), directControls);
+  if ("definitive_gene_disease" in segregation) {
+    segregation.definitive_gene_disease = segregation.definitive_gene_disease === "yes";
+  }
   const independent = byId("denovo-evidence").querySelector("input").checked;
   segregation.families = rowValues(".segregation-family");
   const denovo = rowValues(".denovo-case");
@@ -431,7 +438,8 @@ function clearFunctional() {
 function updateContextPrompt(report) {
   const prompt = byId("context-prompt");
   const inheritanceMissing = !report.context?.inheritance;
-  prompt.hidden = report.status !== "needs_context" || !inheritanceMissing;
+  const choices = report.gene_catalog?.status === "ambiguous" && report.gene_catalog.candidates?.length;
+  prompt.hidden = report.status !== "needs_context" || !inheritanceMissing || choices;
   if (!prompt.hidden) {
     prompt.textContent = "Sélectionnez le mode de transmission pour évaluer.";
     byId("inheritance").focus();
@@ -555,7 +563,7 @@ function updateVcepOptions(matches) {
 }
 
 function renderCandidates(container, report) {
-  if (report.status !== "needs_context" || !report.candidates?.length) return;
+  if (report.status !== "needs_context" || report.annotation || !report.candidates?.length) return;
   const table = reportTable(["Gène", "Transcrit", "MANE", "Conséquence", ""]);
   for (const item of report.candidates) {
     const row = addValues(table, [
@@ -574,6 +582,78 @@ function renderCandidates(container, report) {
   container.append(element("h3", "Annotations candidates"), table.wrapper);
 }
 
+function renderDiseaseChoices(container, catalog) {
+  const modes = new Set(Array.from(byId("inheritance").options, (o) => o.value));
+  const candidates = (catalog.candidates || []).filter((item) =>
+    (item.disease_id || item.disease) && modes.has(item.inheritance || ""),
+  );
+  if (catalog.status !== "ambiguous" || !candidates.length) return;
+  const panel = element("div", undefined, "report-edit");
+  const label = element("label", "Fiche gène–maladie à utiliser");
+  const choice = element("select");
+  choice.add(new Option("Choisir une fiche", ""));
+  for (const [index, item] of candidates.entries()) {
+    const text = [catalog.gene, item.disease, item.disease_id, item.inheritance]
+      .filter(Boolean).join(" · ");
+    choice.add(new Option(text, String(index)));
+  }
+  const use = element("button", "Évaluer avec cette fiche", "secondary");
+  use.type = "button";
+  use.disabled = true;
+  choice.addEventListener("change", () => { use.disabled = !choice.value; });
+  use.addEventListener("click", () => {
+    const item = candidates[choice.value];
+    if (!item || pending || !byId("outdated").hidden) return;
+    byId("disease").value = item.disease_id || item.disease;
+    if (item.inheritance) byId("inheritance").value = item.inheritance;
+    invalidateReview();
+    form.requestSubmit();
+  });
+  label.append(choice);
+  panel.id = "catalog-choices";
+  panel.append(label, use);
+  container.append(panel);
+}
+
+function renderGeneCatalog(container, catalog) {
+  if (!catalog) return;
+  const suggestions = Object.entries(catalog.suggested || {}).map(([key, value]) =>
+    [contextLabels[key] || key, readable(value)].join(" · "),
+  );
+  appendList(container, "Données proposées à confirmer", suggestions);
+  appendList(container, "Observations du catalogue", catalog.notes);
+  appendList(container, "Sources de la fiche gène–maladie", catalog.sources);
+  if (catalog.references?.length) {
+    const details = element("details");
+    details.append(element("summary", "Références de la fiche"));
+    const list = element("ul");
+    for (const ref of catalog.references) {
+      const item = element("li");
+      const title = [ref.organisme, ref.record_id, ref.niveau, ref.preuve_mecanisme]
+        .filter(Boolean).join(" · ");
+      if (ref.url?.startsWith("https://")) {
+        const link = element("a", title);
+        link.href = ref.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        item.append(link);
+      } else {
+        item.textContent = title;
+      }
+      list.append(item);
+    }
+    details.append(list);
+    container.append(details);
+  }
+  const transcripts = (catalog.transcripts || []).map((item) => [
+    item.gene, item.observed, item.mane, item.source,
+    item.status === "applied" ? "Retenu" : item.reason,
+    item.transcript !== item.observed ? item.transcript : "",
+  ].filter(Boolean).join(" · "));
+  appendList(container, "Correspondances MANE du catalogue", transcripts);
+  renderDiseaseChoices(container, catalog);
+}
+
 function renderContext(container, report) {
   const table = reportTable(["Élément", "Valeur"]);
   const variant = report.variant;
@@ -584,11 +664,13 @@ function renderContext(container, report) {
     addValues(table, ["Variant GRCh38", coords]);
   }
   for (const [key, label] of Object.entries(contextLabels)) {
-    const value = report.context?.[key];
-    if (value?.length || (value && typeof value !== "string")) {
+    const value = key.split(".").reduce((data, field) => data?.[field], report.context);
+    if (value !== undefined && value !== null && value !== "") {
       const zygosity = byId("zygosity").options;
       const displayed = key === "zygosity" ? Array.from(zygosity).find((o) => o.value === value)?.text : value;
-      addValues(table, [label, displayed || value]);
+      const auto = Object.hasOwn(report.gene_catalog?.applied || {}, key);
+      const name = auto ? label + " · catalogue" : label;
+      addValues(table, [name, typeof value === "boolean" ? (value ? "Oui" : "Non") : displayed || value]);
     }
   }
   if (report.annotation?.hgvsc) addValues(table, ["HGVS d’ADNc", report.annotation.hgvsc]);
@@ -611,6 +693,7 @@ function renderReport(report) {
   container.replaceChildren(element("p", summary, "result-summary"));
   if (report.score_reason) container.append(element("p", report.score_reason));
   renderContext(container, report);
+  renderGeneCatalog(container, report.gene_catalog);
   appendList(container, "Points à vérifier", report.alerts);
   appendList(container, "Conflits", report.conflicts);
   renderCandidates(container, report);
@@ -634,6 +717,11 @@ function renderAnnotation(container, annotation) {
 function markOutdated() {
   editVersion += 1;
   if (!currentReport) return;
+  if (byId("catalog-choices")) byId("catalog-choices").hidden = true;
+  byId("context-prompt").hidden = true;
+  byId("disease-prompt").hidden = true;
+  byId("gene").placeholder = "Symbole HGNC";
+  byId("transcript").placeholder = "NM_… avec version";
   byId("outdated").hidden = false;
   byId("download").disabled = true;
   byId("print").disabled = true;
