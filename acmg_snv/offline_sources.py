@@ -20,7 +20,7 @@ def local_path(root, value):
 def read_resources(path=None):
     path = path or os.environ.get("TANDEM_RESOURCES")
     if not path:
-        default = Path("tandem-resources.json")
+        default = Path(os.environ.get("TANDEM_PORTABLE_ROOT", ".")) / "tandem-resources.json"
         if not default.is_file():
             return {}
         path = default

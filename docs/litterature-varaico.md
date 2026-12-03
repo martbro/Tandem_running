@@ -20,6 +20,8 @@ Pour `GJB2`, `NM_004004.6:c.101T>C`, p.Met34Thr, ouvrir l’indication de surdit
 
 ## Actualiser l’index hors ligne
 
+**Kit portable.** Utiliser un index dans `ressources/` et le déclarer dans le manifeste pour préserver la vérification des fichiers livrés. [Instructions pour le kit](kit-portable.md#étendre-le-kit-pour-un-laboratoire)
+
 1. Sur un poste connecté, télécharger **GRCh38 / hg38 → Variants (bgzipped VCF)**. Copier le fichier sur le poste Tandem. Le seul fichier nécessaire est `varaico_backlinks.hg38.vcf.gz`. [Téléchargements officiels](https://varaico.com/downloads)
 2. Fermer le serveur Tandem, puis exécuter la commande ci-dessous depuis le dépôt. Elle remplace l’index livré avec le logiciel. Sous Windows, employer `launch_windows.cmd update-varaico varaico_backlinks.hg38.vcf.gz`.
 3. Relancer Tandem. Le rapport conserve la version de l’index utilisé et son empreinte SHA-256. Sans libellé de version, la commande utilise le début de l’empreinte du fichier. Les anciens rapports restent lisibles.
