@@ -535,6 +535,22 @@ function renderCriteria(container, criteria, editable = true) {
           [r.panel, r.date, r.code, r.assessment === "reported_met" ? "retenu par le panel" : "écarté par le panel"].join(" · ")),
       ].filter(Boolean),
     ]);
+    if (item.review_inputs) {
+      const details = element("details");
+      details.append(element("summary", "Données à vérifier"),
+                     element("p", item.review_inputs.variables), element("p", item.review_inputs.preparation));
+      row.cells[4].append(details);
+    }
+    for (const candidate of item.comparator_candidates || []) {
+      const line = element("p", "Comparateur au même résidu à vérifier · ");
+      const label = candidate.allele + " (" + candidate.classification + ")";
+      if (/^https:\/\/(erepo\.genome\.network|erepo\.clinicalgenome\.org)\//.test(candidate.url)) {
+        line.append(literatureLink(candidate.url, label));
+      } else {
+        line.append(label);
+      }
+      row.cells[4].append(line);
+    }
     renderCriterionLiterature(row.cells[4], item);
     const cell = row.insertCell();
     if (editable && criterionCodes.includes(item.code)) {
@@ -773,6 +789,13 @@ function renderSources(container, report) {
       addValues(table, [row.panel, row.date, row.classification, row.reported_met.filter(Boolean).join(", ")]);
     }
     container.append(element("h3", "Interprétations publiées pour cette indication"), table.wrapper);
+    for (const row of report.expert_observations) {
+      if (!row.summary) continue;
+      const details = element("details");
+      details.append(element("summary", "Justification originale du panel · " + row.panel),
+                     element("p", row.summary));
+      container.append(details);
+    }
   }
   for (const [title, rows] of [
     ["Fiches et observations utilisées ou examinées", report.local_evidence],

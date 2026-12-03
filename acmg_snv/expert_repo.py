@@ -7,6 +7,7 @@ import re
 from .annotations import new_db, text_input
 from .gene_catalog import disease_token
 from .model import Variant
+from .precompute import complete_index, create_tables, index_residue
 
 MODES = {
     "Autosomal dominant inheritance": "AD",
@@ -39,6 +40,7 @@ def build_expert_repo(path, output):
         if not required <= set(reader.fieldnames or ()):
             raise ValueError("En-tête de l’export ClinGen Evidence Repository incomplet.")
         db.execute("CREATE TABLE expert(allele,gene,disease,mode,payload)")
+        create_tables(db)
         for r in reader:
             if r["Retracted"].lower() != "false" or not r["Published Date"]:
                 continue
@@ -55,7 +57,12 @@ def build_expert_repo(path, output):
             mode = MODES.get(r["Mode of Inheritance"])
             if not mode or not r["Mondo Id"]:
                 continue
+            allele = keys.pop()
+            disease = disease_token(r["Mondo Id"])
+            index_residue(db, r, allele, disease, mode)
             entry = {
+                "summary": r.get("Summary of interpretation", ""),
+                "guideline_url": r.get("Guideline", ""),
                 "panel": r["Expert Panel"],
                 "date": r["Published Date"],
                 "id": r["Uuid"],
@@ -68,13 +75,14 @@ def build_expert_repo(path, output):
             db.execute(
                 "INSERT INTO expert VALUES (?,?,?,?,?)",
                 (
-                    keys.pop(),
+                    allele,
                     r["HGNC Gene Symbol"],
-                    disease_token(r["Mondo Id"]),
+                    disease,
                     mode,
                     json.dumps(entry),
                 ),
             )
+        complete_index(db, path)
         db.execute("CREATE INDEX expert_variant ON expert(allele,gene,mode)")
 
 

@@ -53,7 +53,7 @@ def verify_tracks(template, executable):
 def verify_resources(config):
     tables_by_resource = {
         "annotation_db": {"annotation"}, "clinvar_db": {"clinvar"}, "evidence_db": {"evidence"},
-        "experts_db": {"expert"}, "mane_db": {"transcript", "bin"}, "varaico_db": {"blocks", "metadata"},
+        "tracks_db": {"track", "prediction", "track_release"}, "experts_db": {"expert"}, "mane_db": {"transcript", "bin"}, "varaico_db": {"blocks", "metadata"},
     }
     for key, expected in tables_by_resource.items():
         if key in config:
@@ -98,9 +98,19 @@ def verify_main(root, argv):
                 ):
                     raise ValueError("Échec du témoin GRCh38 GP1BB / ClinGen.")
                 print("Classification témoin réussie : GP1BB, 22-19724087-C-T (GRCh38).")
+                report = engine.classify(Variant.parse("13-20189481-A-G"), {})
+                if not any(
+                    r["context"].get("disease") == "MONDO:0019497" and r["context"].get("inheritance") == "AR"
+                    and {c["code"]: c["points"] for c in r["criteria"] if c["status"] == "applied"}
+                    == {"PS4": 4, "PM3": 2, "PP1": 4, "PP3": 1}
+                    for r in report.get("disease_reports", [])
+                ):
+                    raise ValueError("Échec du témoin GJB2 / surdité récessive.")
+                print("GJB2, 13-20189481-A-G : PS4, PM3, PP1 et PP3 vérifiés.")
+            print(f"Index des mesures ouvert : {engine.track_release}.")
         print("Socle inclus : exons MANE et flancs, gènes–maladies, ClinGen, Varaico et articles relus.")
-        for label, key in [("FASTA complet", "reference"), ("VEP", "vep"), ("gnomAD", "gnomad"),
-                           ("scores prédictifs", "predictions"), ("ClinVar local", "clinvar_db")]:
+        for label, key in [("FASTA complet", "reference"), ("VEP", "vep"), ("VCF gnomAD supplémentaire", "gnomad"),
+                           ("VCF prédictifs supplémentaires", "predictions"), ("ClinVar local", "clinvar_db")]:
             print(f"{label} : {'configuré' if config.get(key) else 'non configuré'}.")
     except (ValueError, KeyError, TypeError, OSError, EOFError, sqlite3.Error) as exc:
         print(f"Échec du contrôle : {exc}", file=sys.stderr)

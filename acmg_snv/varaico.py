@@ -274,6 +274,11 @@ def annotate_report(report, literature):
                     "used": used,
                 }
             )
+        facts = report.get("precomputed_variables", {})
+        if criterion.get("origin") == "precomputed" and facts.get("study_url") in (criterion.get("source") or "").split(" | "):
+            for identifier in criterion["evidence_ids"]:
+                refs.append({"pmid": facts["study"].split(":")[1], "source": facts["study_url"],
+                             "evidence_id": identifier, "used": criterion["status"] == "applied"})
         if refs:
             criterion["reviewed_publications"] = refs
         if not matched or criterion["status"] == "not_applicable":

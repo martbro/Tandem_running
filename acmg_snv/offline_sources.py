@@ -41,6 +41,7 @@ def read_resources(path=None):
         "gnomad",
         "clinvar_db",
         "experts_db",
+        "tracks_db",
         "varaico_db",
         "predictions",
     }
@@ -55,6 +56,7 @@ def read_resources(path=None):
         "ps3",
         "clinvar_db",
         "experts_db",
+        "tracks_db",
         "varaico_db",
     ):
         if key in cfg:

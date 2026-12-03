@@ -1,0 +1,114 @@
+{
+  "PVS1": {
+    "variables": "transcrit pertinent, mécanisme LoF, exon, NMD, sauvetage et données ARN",
+    "preparation": "MANE + FASTA et fiches exon/transcrit/indication revues ; importer les expériences ARN par allèle."
+  },
+  "PS1": {
+    "variables": "substitution identique, autre allèle P indépendant, concordance d’épissage",
+    "preparation": "Présélection au même résidu ClinGen/ClinVar ; valider le comparateur et les effets ADN/ARN."
+  },
+  "PS2": {
+    "variables": "cas de novo, filiation confirmée, phénotype, indépendance",
+    "preparation": "Indexer les observations cliniques publiées par cas et famille ; ajouter les données du trio si disponibles."
+  },
+  "PS3": {
+    "variables": "essai délétère concordant, témoins, calibration et mécanisme",
+    "preparation": "Indexer les essais fonctionnels validés par gène, maladie, allèle, méthode et version."
+  },
+  "PS4": {
+    "variables": "effectifs cas/témoins, ascendance, OR/IC ou cas indépendants",
+    "preparation": "Conserver les contingences et l’identité des cohortes ; sélectionner le contraste accepté par la spécification."
+  },
+  "PM1": {
+    "variables": "domaine/résidu critique, enrichissement et variabilité bénigne",
+    "preparation": "Préparer des régions par transcrit, mécanisme et VCEP ; documenter les exceptions et valider avant cotation."
+  },
+  "PM2": {
+    "variables": "AC, AN, fréquence, couverture, groupe admissible, seuil de rareté",
+    "preparation": "Indexer gnomAD et la couverture de site ; une ligne de sites absente exige une preuve de couverture."
+  },
+  "PM3": {
+    "variables": "second allèle P/LP, phase, indépendance des proposants, groupe et plafonds",
+    "preparation": "Indexer les cas en trans avec la certitude de phase, les familles et la classification indépendante du second allèle."
+  },
+  "PM4": {
+    "variables": "variation de longueur, répétitions, alternative et transcript pertinent",
+    "preparation": "Combiner conséquence VEP, séquence MANE et fiches des répétitions ou de fin de traduction."
+  },
+  "PM5": {
+    "variables": "autre faux-sens au même résidu, classe indépendante, mécanisme et épissage",
+    "preparation": "Présélection ClinGen/ClinVar par transcrit et résidu ; comparer les substitutions selon la spécification."
+  },
+  "PM6": {
+    "variables": "de novo présumé, examens parentaux, concordance phénotypique",
+    "preparation": "Indexer les observations par famille, qualifier la filiation et dédupliquer avec PS2."
+  },
+  "PP1": {
+    "variables": "apparentés informatifs, génotypes, transmission, pénétrance et ségrégations",
+    "preparation": "Indexer les pedigrees publiés et les méioses informatives ; distinguer apparentés et proposants."
+  },
+  "PP2": {
+    "variables": "mécanisme faux-sens et contrainte pertinente pour la maladie",
+    "preparation": "Préparer des fiches de contrainte régionale, versionnées par mécanisme et transcrit."
+  },
+  "PP3": {
+    "variables": "score calibré par le référentiel, transcrit, seuil et effet protéique ou ARN",
+    "preparation": "Indexer les prédictions par allèle et transcrit ou fournir les champs VEP du prédicteur accepté."
+  },
+  "PP4": {
+    "variables": "phénotype discriminant, tests et diagnostics alternatifs chez le patient",
+    "preparation": "Préparer les exigences HPO/test du VCEP ; renseigner le phénotype et les examens individuels."
+  },
+  "PP5": {
+    "variables": "critère désactivé",
+    "preparation": "Les assertions expertes sont présentées avec leur source."
+  },
+  "BA1": {
+    "variables": "fréquence, effectif, population admissible, seuil et exceptions",
+    "preparation": "Indexer gnomAD et une liste d’exceptions revue par indication ; documenter la pénétrance."
+  },
+  "BS1": {
+    "variables": "fréquence, effectif, seuil maximal crédible et pénétrance",
+    "preparation": "Indexer gnomAD et les seuils validés par indication ; contrôler les éléments contradictoires."
+  },
+  "BS2": {
+    "variables": "témoins génotypés et phénotypés, âge, pénétrance attendue",
+    "preparation": "Indexer les témoins publiés documentés ; le seul génotype gnomAD ne renseigne pas ce phénotype."
+  },
+  "BS3": {
+    "variables": "essai normal validé, mécanisme exploré et effets d’épissage",
+    "preparation": "Indexer les contrôles, la sensibilité et les limites de l’essai fonctionnel."
+  },
+  "BS4": {
+    "variables": "non-ségrégation informative, génotype, pénétrance et phénocopies",
+    "preparation": "Indexer les pedigrees revus, puis documenter les membres et les diagnostics concurrents."
+  },
+  "BP1": {
+    "variables": "spectre des variants pathogènes et mécanisme de maladie",
+    "preparation": "Préparer une fiche gène–maladie–mécanisme indiquant les conséquences et régions concernées."
+  },
+  "BP2": {
+    "variables": "phase avec un autre allèle, génotype, pénétrance et phénotype",
+    "preparation": "Indexer les observations publiées en cis/trans ; vérifier le second allèle et le mode de transmission."
+  },
+  "BP3": {
+    "variables": "indel en région répétée",
+    "preparation": "Hors périmètre des substitutions simples traitées."
+  },
+  "BP4": {
+    "variables": "prédicteur bénin calibré et épissage",
+    "preparation": "Indexer les scores versionnés ; contrôler les limites du prédicteur et les branches alternatives."
+  },
+  "BP5": {
+    "variables": "diagnostic moléculaire alternatif expliquant le phénotype",
+    "preparation": "Renseigner le diagnostic propre au patient et sa concordance clinique."
+  },
+  "BP6": {
+    "variables": "critère désactivé",
+    "preparation": "Les assertions expertes sont présentées avec leur source."
+  },
+  "BP7": {
+    "variables": "conséquence, conservation, position dans l’exon, épissage ou ARN",
+    "preparation": "Combiner VEP/MANE, piste de conservation et prédictions ou expériences ARN validées."
+  }
+}

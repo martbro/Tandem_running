@@ -18,6 +18,8 @@ python3 -m acmg_snv classify --variant 13-20189481-A-G
 
 Pour `GJB2`, `NM_004004.6:c.101T>C`, p.Met34Thr, ouvrir l’indication de surdité non syndromique récessive `MONDO:0019497`. Le tableau 2 de Shen et al. rapporte 14 homozygotes parmi 7 962 cas européens et 69 parmi 382 842 individus de population. L’odds ratio publié est de 9,8 (IC 95 % 5,5–17). Cette observation justifie **PS4 fort, +4** sous la spécification `GN005@2.0`. Le tableau 3 étaye également PS4 pour `13-20189473-C-T`, p.Val37Ile, dans cette indication. Ces deux observations ont été vérifiées dans l’article primaire, indépendamment du lien livré dans le VCF Varaico. Elles sont fournies avec le logiciel. Elles décrivent l’enrichissement des homozygotes et gardent un identifiant par comparaison. La revue clinique de la spécification reste visible. [Étude originale, PMID 31160754](https://pubmed.ncbi.nlm.nih.gov/31160754/) · [Texte et tableaux](https://pmc.ncbi.nlm.nih.gov/articles/PMC7235630/) · [Spécification ClinGen](https://cspec.genome.network/cspec/ui/svi/doc/GN005?version=2.0)
 
+Depuis la version 0.5.0, les mesures publiées pour PM3, PP1 et REVEL complètent PS4 dans l’indication récessive exacte. [Effectifs, forces et contrôle des recoupements](precalcul-acmg.md)
+
 ## Actualiser l’index hors ligne
 
 **Kit portable.** Utiliser un index dans `ressources/` et le déclarer dans le manifeste pour préserver la vérification des fichiers livrés. [Instructions pour le kit](kit-portable.md#étendre-le-kit-pour-un-laboratoire)
