@@ -6,6 +6,10 @@ commande VCF utilisent le même moteur Python. Les fichiers sont lus sur le post
 de travail. Aucune connexion Internet ni installation de dépendances ne sont
 nécessaires à l’exécution.
 
+## Installer sans droits administrateur
+
+Les kits portables Windows x64 et Linux x86-64 embarquent Python, le moteur et ses données. Extraire le kit dans un dossier personnel, exécuter le contrôle puis ouvrir le lanceur. [Installation, vérification et ressources facultatives](docs/kit-portable.md)
+
 ## Classer un variant sans connexion
 
 Dans le navigateur local, saisir les coordonnées GRCh38 au format `CHROM-POS-REF-ALT` et cliquer sur **Évaluer le variant**. La version 0.4.0 embarque les séquences des exons MANE et de leurs huit bases flanquantes, les fiches gène–maladie et les évaluations publiques ClinGen correspondantes. Le rapport présente chaque indication plausible et le détail des 28 critères. En ligne de commande, le même exemple fonctionne directement depuis le dépôt.
