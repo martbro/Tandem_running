@@ -4,6 +4,11 @@ on:
     paths:
       - "acmg_snv/**"
       - "catalogue/**"
+      - "docs/**"
+      - "README.md"
+      - "examples/**"
+      - "runtime/**"
+      - "License.txt"
       - "packaging/**"
       - ".github/workflows/kits-portables.yml"
   workflow_dispatch:
