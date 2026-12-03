@@ -1,0 +1,55 @@
+name: Kits portables
+on:
+  pull_request:
+    paths:
+      - "acmg_snv/**"
+      - "catalogue/**"
+      - "packaging/**"
+      - ".github/workflows/kits-portables.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kit:
+    strategy:
+      matrix:
+        include:
+          - runner: windows-2022
+            platform: windows-x64
+          - runner: ubuntu-24.04
+            platform: linux-x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Construire le kit
+        run: python packaging/build_kit.py ${{ matrix.platform }} --output dist
+      - name: Tester sur Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $zip = Get-Item dist/*.zip
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath "poste test"
+          $kit = Get-Item "poste test/Tandem-*"
+          & "$($kit.FullName)/Tandem.cmd" verifier
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$($kit.FullName)/Tandem.cmd" classify --variant 22-19724087-C-T > rapport.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Get-Content rapport.json -Raw | ConvertFrom-Json).reference_checked) { exit 1 }
+      - name: Tester sur Linux
+        if: runner.os == 'Linux'
+        run: |
+          mkdir "poste test"
+          tar -xzf dist/*.tar.gz -C "poste test"
+          "poste test"/Tandem-*/tandem verifier
+          "poste test"/Tandem-*/tandem classify --variant 22-19724087-C-T > rapport.json
+          python -c "import json; assert json.load(open('rapport.json'))['reference_checked']"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kit-${{ matrix.platform }}
+          path: dist/
+          if-no-files-found: error
