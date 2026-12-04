@@ -42,8 +42,10 @@ def read_resources(path=None):
         "clinvar_db",
         "experts_db",
         "tracks_db",
+        "screening_regions",
         "varaico_db",
         "predictions",
+        "screening_counts",
     }
     if cfg.keys() - keys or not isinstance(cfg.get("release"), str) or not cfg["release"].strip():
         raise ValueError("Version absente ou clé de manifeste inconnue.")
@@ -57,6 +59,7 @@ def read_resources(path=None):
         "clinvar_db",
         "experts_db",
         "tracks_db",
+        "screening_regions",
         "varaico_db",
     ):
         if key in cfg:

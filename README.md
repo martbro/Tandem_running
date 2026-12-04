@@ -6,6 +6,10 @@ commande VCF utilisent le même moteur Python. Les fichiers sont lus sur le post
 de travail. Aucune connexion Internet ni installation de dépendances ne sont
 nécessaires à l’exécution.
 
+## Prioriser les variants d’un exome ou d’un génome
+
+La version 0.7.0 ajoute un score régional de dépistage. La commande `rank` produit une liste de revue par patient à partir du rapport VCF. La commande `calibrate` compare le rappel et le nombre de revues supplémentaires sur des dossiers résolus. [Utiliser et calibrer le tri régional hors ligne](docs/tri-regional.md)
+
 ## Installer sans droits administrateur
 
 Les kits portables Windows x64 et Linux x86-64 embarquent Python, le moteur et ses données. Extraire le kit dans un dossier personnel, exécuter le contrôle puis ouvrir le lanceur. [Installation, vérification et ressources facultatives](docs/kit-portable.md)
