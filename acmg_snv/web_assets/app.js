@@ -782,7 +782,34 @@ function renderReport(report) {
   byId("print").disabled = false;
 }
 
+function renderAtlas(container, atlas) {
+  if (!atlas) return;
+  const features = atlas.features || [];
+  const paralogs = atlas.paralog_candidates || [];
+  const regulatory = atlas.regulatory_candidates || [];
+  const noncoding = atlas.noncoding_clinvar || [];
+  if (!(features.length || paralogs.length || regulatory.length || noncoding.length)) return;
+  const panel = element("details");
+  panel.append(element("summary", ["Atlas PM1", atlas.gene, atlas.transcript,
+    atlas.position && (atlas.ref + atlas.position + atlas.alt)].filter(Boolean).join(" · ")));
+  if (features.length) {
+    panel.append(element("p", "Observations ClinVar dans chaque région UniProt, toutes indications confondues. L’allèle interrogé est retiré des effectifs."));
+    const table = reportTable(["UniProt", "Annotation", "Résidus", "P ou LP", "B ou LB", "Preuve UniProt"]);
+    for (const f of features) {
+      addValues(table, [f.uniprot, [f.kind, f.note].filter(Boolean).join(" · "),
+        f.start === f.end ? String(f.start) : f.start + "–" + f.end,
+        String(f.clinvar.region_plp), String(f.clinvar.region_blb), f.evidence || "—"]);
+    }
+    panel.append(table.wrapper);
+  }
+  for (const r of regulatory) panel.append(element("p", [r.spec, r.note, r.start + " à " + r.end].join(" · ")));
+  for (const p of paralogs) panel.append(element("p", "Paralogue à examiner · " + p.gene + " · " + p.tx + " · résidu " + p.pos + " · ClinVar " + p.variation_id));
+  for (const n of noncoding) panel.append(element("p", "Observation non codante · " + n.hgvs + " · ClinVar " + n.variation_id + " · " + (n.clinical_group === "P" ? "P ou LP" : "B ou LB")));
+  container.append(panel);
+}
+
 function renderSources(container, report) {
+  renderAtlas(container, report.pm1_atlas);
   if (report.expert_observations?.length) {
     const table = reportTable(["Groupe expert", "Date", "Classe publiée", "Critères retenus"]);
     for (const row of report.expert_observations) {

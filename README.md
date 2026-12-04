@@ -10,6 +10,8 @@ nécessaires à l’exécution.
 
 Les kits portables Windows x64 et Linux x86-64 embarquent Python, le moteur et ses données. Extraire le kit dans un dossier personnel, exécuter le contrôle puis ouvrir le lanceur. [Installation, vérification et ressources facultatives](docs/kit-portable.md)
 
+La version 0.6.0 inclut un atlas PM1 hors ligne pour tous les loci HGNC du catalogue. On peut consulter la couverture par gène et télécharger les substitutions GRCh38 associées aux règles régionales des panels. [Atlas PM1 et téléchargements](catalogue/pm1/README.md)
+
 La version 0.5.0 embarque des variables réutilisables par allèle et par indication. Pour GJB2 p.Met34Thr, le rapport de surdité récessive explique les quatre critères cotés et l’exception de fréquence. [Variables distribuées et préparation d’un panel hors ligne](docs/precalcul-acmg.md)
 
 ## Classer un variant sans connexion
