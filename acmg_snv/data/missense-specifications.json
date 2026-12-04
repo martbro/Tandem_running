@@ -1,0 +1,134 @@
+{
+  "GN005@2.0": {
+    "sha256": "10bb75a3a9e0c151c18076c84d64f664ac71c849445b5710661059cccabcd873",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN005?version=2.0",
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": [
+      {
+        "operator": "<=",
+        "threshold": 0.15,
+        "strength": "supporting"
+      }
+    ]
+  },
+  "GN003@3.2": {
+    "sha256": "f3bd8567e1babaab939655a29ba46df6d4530517ec43166e25a19438e176bfaf",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN003?version=3.2",
+    "PP3": [
+      {
+        "operator": ">",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": [
+      {
+        "operator": "<",
+        "threshold": 0.5,
+        "strength": "supporting"
+      }
+    ]
+  },
+  "GN011@2.1": {
+    "sha256": "3fdf446d069e6fb2c9a22b7d98646242acba68216cc4f942da893f14dd5cb815",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN011?version=2.1",
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": [
+      {
+        "operator": "<",
+        "threshold": 0.25,
+        "strength": "supporting"
+      }
+    ]
+  },
+  "GN013@1.2": {
+    "sha256": "a2440462096db2763b027efda9e630f959f8e001b2a0ab0cd1482b1fac0def4f",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN013?version=1.2",
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.75,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": [
+      {
+        "operator": "<=",
+        "threshold": 0.5,
+        "strength": "supporting"
+      }
+    ]
+  },
+  "GN127@1.3": {
+    "sha256": "dbda785f7906249616681df11208658874d3bec7d23c95c152ead7a2cd4b14e3",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN127?version=1.3",
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": [
+      {
+        "operator": "<=",
+        "threshold": 0.3,
+        "strength": "supporting"
+      }
+    ]
+  },
+  "GN128@1.3": {
+    "sha256": "9432f3223b429796ebc347aeb76ba5b516eb3916bd649c03b0f8694f350f09de",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN128?version=1.3",
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": [
+      {
+        "operator": "<=",
+        "threshold": 0.3,
+        "strength": "supporting"
+      }
+    ]
+  },
+  "GN082@1.1": {
+    "sha256": "5bedc6e7616ff3beee1c90cdec6eb4637eb73a24f715e57155d51300987aeb73",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN082?version=1.1",
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.773,
+        "strength": "moderate"
+      },
+      {
+        "operator": ">=",
+        "threshold": 0.644,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": [
+      {
+        "operator": "<=",
+        "threshold": 0.29,
+        "strength": "supporting",
+        "spliceai_max": 0
+      }
+    ]
+  }
+}

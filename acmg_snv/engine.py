@@ -1,6 +1,7 @@
 """Shared classification workflow for the browser and the batch command."""
 
 import re
+import json
 from pathlib import Path
 
 from . import __version__
@@ -15,6 +16,8 @@ from .criteria import (
     note, signed_rows,
 )
 from .family import assess_family
+from .precomputed_rules import evaluate_precomputed
+from .precompute import residue_candidates
 from .gene_catalog import VCEP, align_evidence_diseases, eligible, get_gene_catalog, safe_identity
 from .expert_repo import add_expert_observations, expert_records
 from .functional import functional_evidence, load_ps3
@@ -28,6 +31,7 @@ from .selection import (
     annotation_context, brief_annotation, catalog_transcripts, choose_annotation, combine_annotations, prepare_context,
     select_consequence,
 )
+from .track_cache import apply_tracks
 from .varaico import DEFAULT_DB, LiteratureIndex, annotate_report
 from .vcep import Catalog, apply_profile, catalog_specification, vcep_level
 
@@ -40,12 +44,22 @@ class Classifier:
         mane_db=None, resources=None,
     ):
         self.resources = read_resources(resources)
+        data_dir = Path(__file__).with_name("data")
+        self.criterion_inputs = json.loads((data_dir / "criterion-inputs.fr.json").read_text(encoding="utf-8"))
+        self.missense_specs = json.loads((data_dir / "missense-specifications.json").read_text(encoding="utf-8"))
         self.evidence = Evidence(self.resources.get("evidence_db"))
         self.literature = LiteratureIndex(self.resources.get("varaico_db", DEFAULT_DB))
         self.reviewed_papers = Evidence.from_jsonl(Path(__file__).with_name("data") / "literature-reviewed.jsonl")
         clinvar = self.resources.get("clinvar_db")
         self.clinvar = readonly_db(clinvar) if clinvar else None
         self.experts = readonly_db(self.resources.get("experts_db") or Path(__file__).with_name("data") / "clingen-evidence.sqlite")
+        tables = {r[0] for r in self.experts.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        self.precalc = None
+        if "precalc_source" in tables:
+            self.precalc = self.experts.execute("SELECT sha256 FROM precalc_source").fetchone()[0]
+        tracks = self.resources.get("tracks_db") or Path(__file__).with_name("data") / "gnomad-exomes-sites.sqlite"
+        self.tracks = readonly_db(tracks)
+        self.track_release = self.tracks.execute("SELECT release FROM track_release").fetchone()[0]
         reference = reference or self.resources.get("reference")
         annotation_db = annotation_db or self.resources.get("annotation_db")
         mane_db = mane_db or self.resources.get("mane_db")
@@ -69,6 +83,7 @@ class Classifier:
         self.reviewed_papers.close()
         self.evidence.close()
         self.experts.close()
+        self.tracks.close()
         if self.clinvar:
             self.clinvar.close()
         if self.panel:
@@ -97,9 +112,13 @@ class Classifier:
             rows = [row if any(k.startswith(("population_", "popmax_")) for k in row)
                     else site | row for row in rows]
             notes.append(message)
+        if rows:
+            notes.extend(apply_tracks(self.tracks, self.track_release, variant, rows, self.resources))
         # Keep patient observations and manual overrides within their original indication.
+        pasted = [annotation] if isinstance(annotation, dict) else annotation or []
+        vep_only = bool(pasted) and all(row.get("source") == "VEP INFO/CSQ" for row in pasted)
         automatic = not any(context.values()) and not overrides and not ps3 and (
-            self.resources or not annotation)
+            self.resources or not annotation or vep_only)
         hypotheses = clinical_scopes(rows, self.evidence) if automatic else []
         contexts = [context | scope for scope in hypotheses] or [context]
         literature = self.literature.lookup(variant)
@@ -121,6 +140,19 @@ class Classifier:
                 aliases = report.get("gene_catalog", {}).get("disease_aliases", ())
                 refs = expert_records(self.experts, report["annotation"], report["context"], aliases)
                 add_expert_observations(report, refs)
+                if self.precalc:
+                    report["precalculation_sha256"] = self.precalc
+                    ctx = report["context"]
+                    if ctx.get("transcript") and ctx.get("inheritance"):
+                        candidates = residue_candidates(self.experts, report["annotation"], ctx,
+                                                        {ctx["disease"], *aliases})
+                        for criterion in report["criteria"]:
+                            related = [c for c in candidates if c["code"] == criterion["code"]]
+                            if related:
+                                criterion["comparator_candidates"] = related
+            for criterion in report["criteria"]:
+                if criterion["status"] == "not_evaluable":
+                    criterion["review_inputs"] = self.criterion_inputs[criterion["code"]]
             annotate_report(report, literature)
             reports.append(report)
         if len(reports) == 1:
@@ -209,6 +241,10 @@ class Classifier:
                     additional.append(row)
                 else:
                     match["vep"] = tags
+                    for predictor in ("revel", "spliceai", "alphamissense"):
+                        if predictor in row:
+                            match[predictor] = row[predictor]
+                            match[predictor + "_source"] = row[predictor + "_source"]
             database = combine_annotations(additional, database)
         pasted = [annotation] if isinstance(annotation, dict) else annotation
         pasted = pasted or []
@@ -238,6 +274,8 @@ class Classifier:
         if functional:
             add_functional(rows, functional, allowed)
         curated_decisions(report, rows, decisions, allowed)
+        evaluate_precomputed(report, clinical_annotation, rows, allowed,
+                             self.experts if self.precalc else None, self.missense_specs)
         apply_overrides(rows, overrides, allowed)
         hard_alerts = combination_alerts(rows, annotation, generic)
         report["alerts"].extend(hard_alerts)
@@ -272,7 +310,8 @@ class Classifier:
             if row["code"] not in INACTIVE:
                 row["reason"] = "Évaluer selon la spécification VCEP affichée."
                 row["source"] = "ClinGen CSpec"
-        selected_key = context.get("vcep_specification")
+        exact_keys = {m["key"] for m in resolution["matches"] if m["exact"]}
+        selected_key = context.get("vcep_specification") or (next(iter(exact_keys)) if len(exact_keys) == 1 else None)
         if selected_key and any(m["exact"] and m["key"] == selected_key for m in resolution["matches"]):
             for code, row in rows.items():
                 if code in INACTIVE:

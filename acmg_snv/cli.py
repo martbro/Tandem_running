@@ -23,6 +23,7 @@ from .expert_repo import build_expert_repo
 from .offline_evidence import build_clinvar, build_evidence
 from .offline_sources import read_resources
 from .varaico import DEFAULT_DB, update_varaico
+from .track_cache import build_tracks, index_exome_sites
 from .vcep import Catalog
 from .vcf import Batch, BgzfWriter, annotate_vcf
 
@@ -318,6 +319,17 @@ def _index_parsers(commands):
     command.add_argument("--output", default=str(DEFAULT_DB), help="Index SQLite de destination")
     command.add_argument("--release", help="Version ou date du fichier source (par défaut : empreinte)")
     command.set_defaults(run=_update_varaico)
+
+    command = commands.add_parser("index-gnomad-exomes", help="Indexer des sites ou extraits gnomAD exomes v4.1 GRCh38")
+    command.add_argument("output", help="Nouvel index SQLite")
+    command.add_argument("inputs", nargs="+", help="VCF de sites v4.1 avec en-tête")
+    command.set_defaults(run=lambda args: print(index_exome_sites(args.inputs, args.output), "allèle(s) indexé(s)"))
+
+    command = commands.add_parser("prepare-panel", help="Précalculer les mesures gnomAD et prédictives d’un panel GRCh38")
+    command.add_argument("variants", help="Un variant par ligne, éventuellement suivi du gène et du transcrit en TSV")
+    command.add_argument("output", help="Nouvel index SQLite")
+    command.add_argument("--resources", required=True, help="Manifeste des ressources locales à interroger")
+    command.set_defaults(run=lambda args: print(build_tracks(args.variants, args.output, args.resources), "allèle(s) indexé(s)"))
 
     for name, builder, description in (
         ("index-evidence", build_evidence, "Indexer les fiches et preuves revues JSONL"),

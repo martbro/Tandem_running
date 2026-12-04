@@ -14,15 +14,17 @@ Autre exemple reproductible : `X-18647303-C-A`. Pour la rétinoschisis liée �
 
 Le rapport inclut aussi le signalement Varaico et les références primaires utilisées pour la cotation. [Littérature et mise à jour de l’export](litterature-varaico.md)
 
+La version 0.5.0 fournit également des observations primaires et des variables de population et de prédiction précalculées. [Couverture, reconstruction et plan par critère](precalcul-acmg.md)
+
 ## Ressources distribuées
 
 | Ressource | Contenu et utilisation |
 |---|---|
 | Référence et modèles MANE | 19 303 modèles RefSeq MANE 1.5 sur les chromosomes primaires. Les séquences génomiques GRCh38 des exons et des huit bases flanquantes couvrent 73 736 362 bases distinctes. Les bases sont contrôlées sur le brin génomique, y compris pour un transcrit du brin négatif. Hors couverture, le rapport signale l’absence d’annotation locale. |
 | Catalogue gène–maladie et ClinGen CSpec | Maladie, transmission, mécanisme et validité selon les données disponibles. Le moteur conserve chaque indication plausible et la version de sa spécification. |
-| ClinGen Evidence Repository | Instantané préparé le 2 décembre 2026 à partir de l’export public. L’index retient 10 173 évaluations publiées, explicitement non rétractées et rattachées à un SNV GRCh38 univoque, une maladie et un mode de transmission reconnus. Le rapport rattache les codes publiés, leur statut, les PMID et le lien du panel à l’indication correspondante. Cet export ne fournit pas systématiquement la version du référentiel ni les preuves primaires par critère. Ses codes restent des observations documentaires. |
+| ClinGen Evidence Repository | Instantané préparé le 3 décembre 2026 à partir de l’export public. L’index retient 10 198 évaluations publiées, explicitement non rétractées et rattachées à un SNV GRCh38 univoque, une maladie et un mode de transmission reconnus. Le rapport rattache les codes publiés, leur statut, les PMID et le lien du panel à l’indication correspondante. Cet export ne fournit pas systématiquement la version du référentiel ni les preuves primaires par critère. Ses codes restent des observations documentaires. |
 
-Les trois nouveaux fichiers SQLite occupent environ 68 Mio au total. Ils s’utilisent immédiatement. Sources et formats : [NCBI MANE 1.5](https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.5/) · [séquence UCSC hg38](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit) · [export ClinGen Evidence Repository](https://erepo.clinicalgenome.org/evrepo/api/summary/classifications/download) · [catalogue embarqué](../catalogue/genes-maladies/README.md).
+Les trois nouveaux fichiers SQLite occupent environ 84 Mio au total. Ils s’utilisent immédiatement. Sources et formats : [NCBI MANE 1.5](https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.5/) · [séquence UCSC hg38](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit) · [export ClinGen Evidence Repository](https://erepo.clinicalgenome.org/evrepo/api/summary/classifications/download) · [catalogue embarqué](../catalogue/genes-maladies/README.md).
 
 Pour reproduire le jeu distribué, les SHA-256 des fichiers sources sont les suivants.
 
@@ -30,7 +32,7 @@ Pour reproduire le jeu distribué, les SHA-256 des fichiers sources sont les sui
 |---|---|
 | MANE.GRCh38.v1.5.refseq_genomic.gff.gz | `040f0d4056de2e9a416cd52bc20ff07ef403baadf5f5968faf188907893f6002` |
 | hg38.2bit (UCSC, 835 393 456 octets) | `1f67aaa17a77b327738fe750ab37430a85dddf73c7d9189385ad1839259acec0` |
-| Export ClinGen Evidence Repository TSV | `64e8decb80ebfbf4ffda20943b35be06ad1938c3e8d8730ea95eea581fe964cb` |
+| Export ClinGen Evidence Repository TSV | `a5c5ae461ca18a52a23a416a3805846db62f7770099b8c97e045d37778c88162` |
 
 ## Ajouter des ressources sur le poste déconnecté
 

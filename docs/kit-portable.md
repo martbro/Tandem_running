@@ -8,7 +8,7 @@ Choisir l’archive **windows-x64.zip** ou **linux-x86_64.tar.gz** correspondant
 
 1. Sur un poste connecté, ouvrir une exécution réussie de **Kits portables** dans l’onglet Actions du dépôt. Dans **Artifacts**, télécharger `kit-windows-x64` ou `kit-linux-x86_64` avec un compte GitHub connecté. Ouvrir le ZIP de transport fourni par GitHub pour récupérer l’archive du logiciel et le fichier de même nom terminé par `.sha256`. Un laboratoire peut aussi distribuer directement ces deux fichiers. Les transférer ensemble sur le poste d’analyse, par exemple sur un support USB. Les archives « Source code » de GitHub contiennent le dépôt source. La fabrication des deux kits est décrite en bas de page.
 2. Sur Windows 10/11 x64, comparer la valeur de `Get-FileHash .\nom-du-kit.zip -Algorithm SHA256` dans PowerShell au fichier d’empreinte, puis utiliser **Extraire tout** dans Documents. Sur Linux x86-64 avec glibc, exécuter `sha256sum -c nom-du-kit.tar.gz.sha256`, puis `tar -xzf nom-du-kit.tar.gz` dans le dossier personnel. Conserver les liens symboliques et choisir un volume qui autorise l’exécution.
-3. Depuis le dossier extrait, exécuter `.\Tandem.cmd verifier` (PowerShell) ou `./tandem verifier` (Linux). Le contrôle relit les fichiers du kit, exécute une classification témoin GP1BB sur le socle standard et liste les ressources facultatives configurées. Un contrôle réussi renvoie le code de sortie 0.
+3. Depuis le dossier extrait, exécuter `.\Tandem.cmd verifier` (PowerShell) ou `./tandem verifier` (Linux). Le contrôle relit les fichiers du kit, exécute les témoins GP1BB et GJB2 sur le socle standard et liste les ressources facultatives configurées. Un contrôle réussi renvoie le code de sortie 0.
 4. Sous Windows, double-cliquer sur **Tandem.cmd**. Sous Linux, exécuter **`./tandem`**. Garder la console ouverte et saisir `22-19724087-C-T` dans le navigateur. Le serveur écoute sur `127.0.0.1` et utilise le port 8765 par défaut. Fermer avec Ctrl+C. Si le navigateur ne s’ouvre pas, ouvrir l’adresse indiquée dans la console. L’ouverture des articles externes requiert une connexion. Le signalement Varaico et les observations relues sont déjà consultables hors ligne.
 
 Pour obtenir un rapport JSON sans navigateur, utiliser l’une de ces commandes.
@@ -22,6 +22,8 @@ Pour obtenir un rapport JSON sans navigateur, utiliser l’une de ces commandes.
 ```
 
 Toutes les sous-commandes du manuel sont accessibles en remplaçant `python3 -m acmg_snv` par le lanceur. Les chemins d’entrée et de sortie sur la ligne de commande sont relatifs au dossier courant. L’exécution utilise le Python privé du kit, sans installation de paquets, service système ni droits administrateur. Les plateformes ARM, macOS et Linux avec musl demandent une autre distribution de l’interpréteur.
+
+Les deux kits incluent les variables et sources précompilées. Pour préparer une fois un index plus large et transférer uniquement le résultat sur le poste, suivre le [guide du précalcul ACMG](precalcul-acmg.md).
 
 ## Étendre le kit pour un laboratoire
 

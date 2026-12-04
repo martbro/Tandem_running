@@ -1,0 +1,62 @@
+[
+  {
+    "variant": "13-20189481-A-G",
+    "assembly": "GRCh38",
+    "gene": "GJB2",
+    "transcript": "NM_004004.6",
+    "hgvsc": "c.101T>C",
+    "hgvsp": "p.Met34Thr",
+    "disease": "MONDO:0019497",
+    "inheritance": "AR",
+    "specification": "GN005@2.0",
+    "study": "PMID:31160754",
+    "study_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7235630/",
+    "revel": 0.702,
+    "affected_siblings_min": 16,
+    "compound_heterozygotes": 138,
+    "phase": "presumed_or_confirmed",
+    "study_pm3_cap": "moderate",
+    "ps4_sample": "homozygous_probands",
+    "relatives_excluded_from_ps4": true,
+    "population": {
+      "ac": 510,
+      "an": 25108,
+      "faf": 0.0146,
+      "group": "européen non finlandais",
+      "ba1_exception": true,
+      "source": "https://erepo.genome.network/evrepo/ui/classification/e8b1ce82-bc97-4baf-b442-294c2a6849cd"
+    },
+    "functional_review": "Résultats de transfert de colorant et de couplage électrique discordants, certains essais conservant une activité partielle.",
+    "ps4_evidence_id": "PMID:31160754:table2:homozygotes"
+  },
+  {
+    "variant": "13-20189473-C-T",
+    "assembly": "GRCh38",
+    "gene": "GJB2",
+    "transcript": "NM_004004.6",
+    "hgvsc": "c.109G>A",
+    "hgvsp": "p.Val37Ile",
+    "disease": "MONDO:0019497",
+    "inheritance": "AR",
+    "specification": "GN005@2.0",
+    "study": "PMID:31160754",
+    "study_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7235630/",
+    "revel": 0.657,
+    "affected_siblings_min": 21,
+    "compound_heterozygotes": 141,
+    "phase": "presumed_or_confirmed",
+    "study_pm3_cap": "moderate",
+    "ps4_sample": "homozygous_probands",
+    "relatives_excluded_from_ps4": true,
+    "population": {
+      "ac": 143,
+      "an": 1558,
+      "faf": 0.079,
+      "group": "est-asiatique",
+      "ba1_exception": true,
+      "source": "https://erepo.genome.network/evrepo/ui/classification/69193dd4-e172-4874-984a-28596f644cae"
+    },
+    "functional_review": "Validation insuffisante des essais et substitution murine non équivalente à celle étudiée chez l’humain.",
+    "ps4_evidence_id": "PMID:31160754:table3:homozygotes"
+  }
+]
