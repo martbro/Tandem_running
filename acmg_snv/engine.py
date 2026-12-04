@@ -16,6 +16,7 @@ from .criteria import (
     note, signed_rows,
 )
 from .family import assess_family
+from .pm1_atlas import PM1Atlas
 from .precomputed_rules import evaluate_precomputed
 from .precompute import residue_candidates
 from .gene_catalog import VCEP, align_evidence_diseases, eligible, get_gene_catalog, safe_identity
@@ -44,6 +45,7 @@ class Classifier:
         mane_db=None, resources=None,
     ):
         self.resources = read_resources(resources)
+        self.pm1_atlas = PM1Atlas()
         data_dir = Path(__file__).with_name("data")
         self.criterion_inputs = json.loads((data_dir / "criterion-inputs.fr.json").read_text(encoding="utf-8"))
         self.missense_specs = json.loads((data_dir / "missense-specifications.json").read_text(encoding="utf-8"))
@@ -79,6 +81,7 @@ class Classifier:
         self.ps3 = load_ps3(ps3)
 
     def close(self):
+        self.pm1_atlas.close()
         self.literature.close()
         self.reviewed_papers.close()
         self.evidence.close()
@@ -153,6 +156,8 @@ class Classifier:
             for criterion in report["criteria"]:
                 if criterion["status"] == "not_evaluable":
                     criterion["review_inputs"] = self.criterion_inputs[criterion["code"]]
+            if "pm1_atlas" not in report:
+                report["pm1_atlas"] = self.pm1_atlas.observations(report.get("annotation") or {}, report["context"], variant.key)
             annotate_report(report, literature)
             reports.append(report)
         if len(reports) == 1:
@@ -276,7 +281,11 @@ class Classifier:
         curated_decisions(report, rows, decisions, allowed)
         evaluate_precomputed(report, clinical_annotation, rows, allowed,
                              self.experts if self.precalc else None, self.missense_specs)
+        self.pm1_atlas.evaluate(report, clinical_annotation, rows, allowed)
         apply_overrides(rows, overrides, allowed)
+        if (rows["PM1"].get("origin") == "pm1_atlas" and rows["PM1"]["status"] == "applied"
+                and any(rows[c]["status"] == "applied" for c in ("PM5", "PP2", "PVS1"))):
+            note(rows["PM1"], "Cotation automatique suspendue pour vérifier l’indépendance des critères.")
         hard_alerts = combination_alerts(rows, annotation, generic)
         report["alerts"].extend(hard_alerts)
         report["criteria"] = list(rows.values())

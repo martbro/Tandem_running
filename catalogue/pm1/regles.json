@@ -1,0 +1,316 @@
+[
+  {
+    "gene": "PTEN",
+    "spec": "GN003@3.2",
+    "sha256": "f3bd8567e1babaab939655a29ba46df6d4530517ec43166e25a19438e176bfaf",
+    "rule_set": "135640513",
+    "mode": "AD",
+    "transcript": "NM_000314.8",
+    "protein": "NP_000305.3",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "90-94",
+        "123-130",
+        "166-168"
+      ]
+    }
+  },
+  {
+    "gene": "KCNQ4",
+    "spec": "GN005@2.0",
+    "sha256": "10bb75a3a9e0c151c18076c84d64f664ac71c849445b5710661059cccabcd873",
+    "rule_set": "135640633",
+    "mode": "AD",
+    "transcript": "NM_004700.4",
+    "protein": "NP_004691.2",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "271-292"
+      ]
+    }
+  },
+  {
+    "gene": "GP1BB",
+    "spec": "GN082@1.1",
+    "sha256": "5bedc6e7616ff3beee1c90cdec6eb4637eb73a24f715e57155d51300987aeb73",
+    "rule_set": "1528071540",
+    "mode": "AR",
+    "transcript": "NM_000407.5",
+    "protein": "NP_000398.1",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "C93",
+        "C95",
+        "C118",
+        "C141",
+        "C147"
+      ]
+    }
+  },
+  {
+    "gene": "RUNX1",
+    "spec": "GN008@3.1",
+    "sha256": "52a141c9591c734fbc2c95a953592fae26967041d6cd88b7765026ebd0fb3d9e",
+    "rule_set": "135640813",
+    "mode": "AD",
+    "transcript": "NM_001754.5",
+    "protein": "NP_001745.2",
+    "complete_missense": true,
+    "ranges": {
+      "strong": [
+        "R107",
+        "K110",
+        "A134",
+        "R162",
+        "R166",
+        "S167",
+        "R169",
+        "G170",
+        "K194",
+        "T196",
+        "D198",
+        "R201",
+        "R204"
+      ],
+      "supporting": [
+        "89-204"
+      ]
+    }
+  },
+  {
+    "gene": "DICER1",
+    "spec": "GN024@1.5",
+    "sha256": "4647a07846999c188dcf3e1f90383b52573e8903ab32118598ff4d36cb9ec4a8",
+    "rule_set": "643243101",
+    "mode": "AD",
+    "transcript": "NM_177438.3",
+    "protein": "NP_803187.1",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "S1344",
+        "E1705",
+        "D1709",
+        "D1713",
+        "G1809",
+        "D1810",
+        "E1813"
+      ],
+      "supporting": [
+        "1682-1846"
+      ]
+    }
+  },
+  {
+    "gene": "HNF1A",
+    "spec": "GN017@3.1",
+    "sha256": "90d90f7724511caa84953761afa8a202464fadaad060fa2e412f65a3b567f3b4",
+    "rule_set": "467903870",
+    "mode": "AD",
+    "transcript": "NM_000545.8",
+    "protein": "NP_000536.6",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "Q130",
+        "R131",
+        "E132",
+        "H143",
+        "L144",
+        "S145",
+        "Q146",
+        "H147",
+        "L148",
+        "N149",
+        "K155",
+        "T156",
+        "Q157",
+        "K158",
+        "R203",
+        "F204",
+        "K205",
+        "W206",
+        "R263",
+        "V264",
+        "Y265",
+        "N270",
+        "R271",
+        "R272",
+        "K273"
+      ],
+      "supporting": [
+        "1-32",
+        "107-174",
+        "201-280"
+      ]
+    }
+  },
+  {
+    "gene": "GAA",
+    "spec": "GN010@2.0",
+    "sha256": "8cbf007981d0cadde3a0f11810e9f307426532f3f4146f8fef5b252c1a8e8e07",
+    "rule_set": "135640933",
+    "mode": "AR",
+    "transcript": "NM_000152.5",
+    "protein": "NP_000143.2",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "D282",
+        "W376",
+        "D404",
+        "L405",
+        "I441",
+        "W481",
+        "W516",
+        "D518",
+        "M519",
+        "R600",
+        "W613",
+        "D616",
+        "W618",
+        "F649",
+        "L650",
+        "H674"
+      ]
+    }
+  },
+  {
+    "gene": "CYP1B1",
+    "spec": "GN104@2.0",
+    "sha256": "054f03aee2b4c34b584ae36d23044d083b278693a2b12c5c38344f861ca3518d",
+    "rule_set": "1536422175",
+    "mode": "AR",
+    "transcript": "NM_000104.4",
+    "protein": "NP_000095.2",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "51-61",
+        "460-493"
+      ],
+      "supporting": [
+        "253-282",
+        "339-365"
+      ]
+    }
+  },
+  {
+    "gene": "GCK",
+    "spec": "GN086@3.1",
+    "sha256": "f92735a541aeb2ce52611c755ef06fbf874f728331089e3814380090f763ede8",
+    "rule_set": "1528339124",
+    "mode": "AD",
+    "transcript": "NM_000162.5",
+    "protein": "NP_000153.1",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "151-153",
+        "168-169",
+        "204-206",
+        "225-231",
+        "254-258",
+        "Q287",
+        "E290",
+        "78-85",
+        "S151",
+        "K169",
+        "D205",
+        "225-229",
+        "295-296",
+        "331-333",
+        "S336",
+        "410-416"
+      ]
+    }
+  },
+  {
+    "gene": "SERPINC1",
+    "spec": "GN084@1.1",
+    "sha256": "9c052fbc5b424d83bf637f98ee4066650ff0cbddaf120c0ad7714d60ea2bef52",
+    "rule_set": "1528074035",
+    "mode": "AD",
+    "transcript": "NM_000488.4",
+    "protein": "NP_000479.1",
+    "complete_missense": false,
+    "ranges": {
+      "moderate": [
+        "C40",
+        "C53",
+        "C127",
+        "C160",
+        "C279",
+        "C462"
+      ]
+    }
+  },
+  {
+    "gene": "RYR1",
+    "spec": "GN150@2.0",
+    "sha256": "a6acb830491e30ff7be573593fcf090996f77b4138e655f19ab4bf08b6849fd0",
+    "rule_set": "1616389166",
+    "mode": "AD",
+    "transcript": "NM_000540.3",
+    "protein": "NP_000531.2",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "4800-4950"
+      ]
+    }
+  },
+  {
+    "gene": "RYR1",
+    "spec": "GN179@2.0",
+    "sha256": "bb8e9028ccd43748ff4ac7da3b1dc03f50589383d4824f269ac12e839f4e4023",
+    "rule_set": "1795775094",
+    "mode": "AR",
+    "transcript": "NM_000540.3",
+    "protein": "NP_000531.2",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "4800-4950"
+      ]
+    }
+  },
+  {
+    "gene": "GALT",
+    "spec": "GN158@1.1",
+    "sha256": "1932487a462aaaf32b8f967beaf80034d9c1e4ce04b53cbf8e6015de60ea1ad3",
+    "rule_set": "1624749093",
+    "mode": "AR",
+    "transcript": "NM_000155.4",
+    "protein": "NP_000146.2",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "171-188"
+      ]
+    },
+    "anchors": {
+      "171": "F",
+      "188": "Q"
+    }
+  },
+  {
+    "gene": "ABCD1",
+    "spec": "GN105@1.0",
+    "sha256": "1a18f901fdf8b43693f8371f102eb177570cc7777f579febae548b80de246b37",
+    "rule_set": "1537428530",
+    "mode": "XL",
+    "transcript": "NM_000033.4",
+    "protein": "NP_000024.2",
+    "complete_missense": true,
+    "ranges": {
+      "moderate": [
+        "507-520",
+        "617-641"
+      ]
+    }
+  }
+]

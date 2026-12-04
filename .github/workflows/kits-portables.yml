@@ -45,6 +45,11 @@ jobs:
           & "$($kit.FullName)/Tandem.cmd" classify --variant 22-19724087-C-T > rapport.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Get-Content rapport.json -Raw | ConvertFrom-Json).reference_checked) { exit 1 }
+          & "$($kit.FullName)/Tandem.cmd" classify --variant 22-19724120-T-A > pm1.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $ar = (Get-Content pm1.json -Raw | ConvertFrom-Json).disease_reports | Where-Object { $_.context.disease -eq 'MONDO:0009276' -and $_.context.inheritance -eq 'AR' }
+          $pm1 = $ar.criteria | Where-Object { $_.code -eq 'PM1' }
+          if ($pm1.origin -ne 'pm1_atlas' -or $pm1.points -ne 2) { exit 1 }
       - name: Tester sur Linux
         if: runner.os == 'Linux'
         run: |
@@ -53,6 +58,8 @@ jobs:
           "poste test"/Tandem-*/tandem verifier
           "poste test"/Tandem-*/tandem classify --variant 22-19724087-C-T > rapport.json
           python -c "import json; assert json.load(open('rapport.json'))['reference_checked']"
+          "poste test"/Tandem-*/tandem classify --variant 22-19724120-T-A > pm1.json
+          python -c "import json; assert any(c.get('origin') == 'pm1_atlas' and c['points'] == 2 for r in json.load(open('pm1.json'))['disease_reports'] if r['context']['disease'] == 'MONDO:0009276' and r['context']['inheritance'] == 'AR' for c in r['criteria'] if c['code'] == 'PM1')"
       - uses: actions/upload-artifact@v4
         with:
           name: kit-${{ matrix.platform }}
