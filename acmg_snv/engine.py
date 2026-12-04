@@ -17,6 +17,7 @@ from .criteria import (
 )
 from .family import assess_family
 from .pm1_atlas import PM1Atlas
+from .screening import counts_mode, load_replications, screening
 from .precomputed_rules import evaluate_precomputed
 from .precompute import residue_candidates
 from .gene_catalog import VCEP, align_evidence_diseases, eligible, get_gene_catalog, safe_identity
@@ -46,6 +47,8 @@ class Classifier:
     ):
         self.resources = read_resources(resources)
         self.pm1_atlas = PM1Atlas()
+        self.counts_mode = counts_mode(self.resources.get("screening_counts", "tie"))
+        self.screening_regions = load_replications(self.resources.get("screening_regions"), self.pm1_atlas)
         data_dir = Path(__file__).with_name("data")
         self.criterion_inputs = json.loads((data_dir / "criterion-inputs.fr.json").read_text(encoding="utf-8"))
         self.missense_specs = json.loads((data_dir / "missense-specifications.json").read_text(encoding="utf-8"))
@@ -158,6 +161,7 @@ class Classifier:
                     criterion["review_inputs"] = self.criterion_inputs[criterion["code"]]
             if "pm1_atlas" not in report:
                 report["pm1_atlas"] = self.pm1_atlas.observations(report.get("annotation") or {}, report["context"], variant.key)
+            report["screening"] = screening(report, self.screening_regions, self.counts_mode)
             annotate_report(report, literature)
             reports.append(report)
         if len(reports) == 1:
@@ -166,6 +170,13 @@ class Classifier:
         summary.update(varaico=literature, reference_checked=bool(self.reference or bundled), disease_reports=reports,
                        status="multiple_contexts", resource_release=reports[0].get("resource_release"))
         summary["alerts"].append("Plusieurs indications possibles. Chaque hypothèse a sa propre évaluation.")
+        eligible_reports = [r for r in reports if r["screening"]["eligible"]]
+        if eligible_reports:
+            best = min(eligible_reports, key=lambda r: (
+                -r["screening"]["rank_score"], -r["screening"]["tie_break"], -(r["score"] or 0),
+                *(r["context"].get(k) or "" for k in ("gene", "disease", "inheritance", "transcript")),
+            ))
+            summary["screening_best"] = dict(best["screening"], context=best["context"])
         return summary
 
     def _classify(self, variant, context, rows, report, overrides, ps3):

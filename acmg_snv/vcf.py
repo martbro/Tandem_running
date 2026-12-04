@@ -15,8 +15,10 @@ _INFO = {
     "ACMG_CLASS": ("String", "ACMG class code"),
     "ACMG_SCORE": ("Integer", "Bayesian point total"),
     "ACMG_STATUS": ("String", "ACMG review status"),
+    "TANDEM_TRIAGE": ("Integer", "Experimental review score in the highest ranked eligible indication"),
+    "TANDEM_TIE": ("Integer", "Regional tie break for review priority in that indication (0 or 1)"),
 }
-_REPORT_FIELDS = ("classification", "score", "status")
+_REPORT_FIELDS = ("classification", "score", "status", "rank_score", "tie_break")
 _HEADER_ID = re.compile(r"^##INFO=<ID=([^,>]+)")
 _META_PAIR = re.compile(r'(?:^|,)(\w+)=("(?:[^"\\]|\\.)*"|[^,]*)')
 _FILE_FORMAT = re.compile(r"##fileformat=VCFv4\.[0-9]+")
@@ -61,6 +63,7 @@ class Batch:
     classifier: object
     context: dict
     contexts: dict
+    sample: str | None = None
 
     def classify(self, variant, row, columns):
         """Evaluate one ALT with its applicable context and annotations."""
@@ -122,7 +125,7 @@ def _header(numbered, output):
         for key in _INFO:
             output.write(_definition(key) + "\n")
         output.write(line + "\n")
-        return columns, csq
+        return columns, csq, line.split("\t")[9:]
     raise ValueError("VCF sans en-tête #CHROM.")
 
 
@@ -170,6 +173,9 @@ def _info_fields(existing):
 
 
 def _entry(result, key):
+    if key in ("rank_score", "tie_break"):
+        screening = result.get("screening") or result.get("screening_best") or {}
+        return str(int(screening[key])) if screening.get("eligible") else "."
     value = result.get(key)
     return "." if value is None else str(value)
 
@@ -182,19 +188,20 @@ def _update_info(record, results):
     record[7] = ";".join(info)
 
 
-def _write_details(details, result, number, index, identifier):
-    report = {**result, "vcf": {"line": number, "alt_index": index,
-                               "id": identifier}}
+def _write_details(details, result, number, index, identifier, sample_info):
+    report = {
+        **result,
+        "vcf": {"line": number, "alt_index": index, "id": identifier, **sample_info},
+    }
     if "vcep" in report:
         report["vcep"] = {
-            key: value for key, value in report["vcep"].items()
-            if key != "guidance"
+            key: value for key, value in report["vcep"].items() if key != "guidance"
         }
     details.write(json.dumps(report, ensure_ascii=False, allow_nan=False))
     details.write("\n")
 
 
-def _record(line, columns, csq, batch, number, details):
+def _record(line, columns, csq, batch, number, details, samples, sample_index):
     record = _fields(line, columns, number)
     if record[4] == ".":
         record[7] = ";".join(_info_fields(record[7])) or "."
@@ -207,7 +214,20 @@ def _record(line, columns, csq, batch, number, details):
             result = _evaluate(record, alt, line, batch, csq)
         except ValueError as exc:
             raise _line_error(number, str(exc)) from exc
-        _write_details(details, result, number, index, record[2])
+        sample_info = {"sample_count": len(samples)}
+        if sample_index is not None:
+            fmt = record[8].split(":")
+            fields = record[9 + sample_index].split(":")
+            gt = (
+                fields[fmt.index("GT")]
+                if "GT" in fmt and fmt.index("GT") < len(fields)
+                else "."
+            )
+            sample_info.update(
+                sample=samples[sample_index],
+                carries_alt=str(index) in re.split(r"[/|]", gt),
+            )
+        _write_details(details, result, number, index, record[2], sample_info)
         results.append(result)
     _update_info(record, results)
     return record
@@ -216,7 +236,14 @@ def _record(line, columns, csq, batch, number, details):
 def annotate_vcf(source, output, details, batch):
     """Write a VCF with ACMG INFO values and stream detailed JSONL results."""
     numbered = enumerate(source, 1)
-    columns, csq = _header(numbered, output)
+    columns, csq, samples = _header(numbered, output)
+    if batch.sample is not None and batch.sample not in samples:
+        raise ValueError(f"Échantillon absent du VCF : {batch.sample}.")
+    selected = (
+        samples.index(batch.sample)
+        if batch.sample is not None
+        else (0 if len(samples) == 1 else None)
+    )
     for number, line in numbered:
-        record = _record(line, columns, csq, batch, number, details)
+        record = _record(line, columns, csq, batch, number, details, samples, selected)
         output.write("\t".join(record) + "\n")
