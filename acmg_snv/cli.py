@@ -18,6 +18,7 @@ from .annotations import (
 )
 from .ann_mane import build_mane_db
 from .engine import Classifier
+from .exome_cli import commands as exome_commands
 from .review_queue import ranked, write_queue, calibrate
 from .screening import COUNT_MODES
 from .model import CHROMOSOMES, INHERITANCES, Variant
@@ -437,6 +438,7 @@ def _parser():
         description="Aide à la classification des SNV GRCh38, ACGS 2026.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    exome_commands(commands, _resources, _nonnegative)
     _classify_parser(commands)
     _vcf_parser(commands)
     _screening_parsers(commands)

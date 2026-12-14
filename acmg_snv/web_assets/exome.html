@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Revue d’exome · Tandem Running</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/exome.css">
+  <script defer src="/exome.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <a href="/">Évaluer un SNV</a>
+  <p class="eyebrow">Tandem Running · GRCh38 · Analyse locale</p>
+  <h1>Revue d’exome</h1>
+</header>
+<form id="case" class="card" autocomplete="off">
+  <div class="field-grid">
+    <label>Exome VCF ou VCF.gz<input id="file" type="file" required></label>
+    <label>Proposant<input name="sample"
+        placeholder="Automatique si seul"></label>
+    <label>Termes HPO<input name="hpo"
+        placeholder="HP:0001250, HP:0004322"></label>
+  </div>
+  <details>
+    <summary>Famille, panel et contrôle qualité</summary>
+    <div class="field-grid">
+      <label>Père<input name="father"></label>
+      <label>Mère<input name="mother"></label>
+      <label>Gènes prioritaires<input name="panel"></label>
+      <label>Gènes secondaires<input name="secondary"></label>
+      <label>DP minimal<input name="min_dp"
+        type="number" min="0" value="10"></label>
+      <label>GQ minimal<input name="min_gq"
+        type="number" min="0" value="20"></label>
+      <label>Seuil de fraction allélique<input name="mosaic"
+        type="number"
+        min="0" max="1" step=".01" value=".2"></label>
+    </div>
+    <label class="checkbox"><input type="checkbox" name="internal">
+      Consulter interne.tsv dans le dossier des ressources</label>
+  </details>
+  <button id="submit">Analyser l’exome</button>
+  <span id="status" role="status"></span>
+</form>
+<section class="card" id="results" hidden>
+  <h2>Hypothèses à vérifier</h2>
+  <p id="stats"></p>
+  <p>Le rang est propre à chaque liste. La sélection des 50 premiers
+    ne permet pas d’exclure un diagnostic.
+        Consulter aussi les autres listes.</p>
+  <div class="field-grid">
+    <label>Liste<select id="category">
+      <option value="top">Revue initiale · 1 à 20</option>
+      <option value="extra">Revue complémentaire · 21 à 50</option>
+      <option value="primary">Principale complète</option>
+      <option value="secondary">Découvertes secondaires</option>
+      <option value="research">Recherche</option>
+      <option value="technical">À annoter ou à vérifier</option>
+      <option value="low">Bénins ou probablement bénins</option>
+      <option value="all">Toutes</option>
+    </select></label>
+    <label>Recherche<input id="query"
+        placeholder="Gène, allèle, MONDO"></label>
+    <label>Trier par<select id="sort">
+      <option value="priority">Priorité</option>
+      <option value="score">Score ACMG</option>
+      <option value="gene">Gène</option>
+    </select></label>
+    <label>Par page<select id="limit">
+      <option>20</option><option>50</option><option>100</option>
+    </select></label>
+  </div>
+  <div class="toolbar">
+    <button id="previous">Précédents</button><span id="count"></span>
+    <button id="next">Suivants</button>
+    <button id="export">Exporter la liste TSV</button>
+  </div>
+  <div class="wide"><table>
+    <thead><tr><th>Rang</th><th>Liste</th><th>Gène</th>
+      <th>Allèle et partenaire</th>
+      <th>Conséquence</th><th>GT</th><th>Transmission</th><th>ACMG</th>
+      <th>Tri</th><th>Qualité</th><th>Détail</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+<dialog id="detail"><button id="close">Fermer</button>
+  <div id="body"></div>
+</dialog>
+</main>
+</body></html>

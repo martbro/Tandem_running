@@ -1,0 +1,196 @@
+"use strict";
+const el = id => document.getElementById(id);
+let token, offset = 0, version = 0;
+const labels = {
+  primary: "Principale", secondary: "Secondaire", research: "Recherche",
+  technical: "À vérifier", low: "B / LB",
+  applied: "Retenu", not_met: "Non rempli", not_applied: "Écarté",
+  not_evaluable: "Non évaluable", not_applicable: "Non applicable",
+  supporting: "Soutien", moderate: "Modérée", strong: "Forte",
+  very_strong: "Très forte", standalone: "Autonome",
+};
+
+function node(tag, value) {
+  const item = document.createElement(tag);
+  item.textContent = value ?? "—";
+  return item;
+}
+
+async function request(path, data, headers = {}) {
+  const response = await fetch("/exome/" + path, {
+    method: "POST", credentials: "omit", headers,
+    body: data instanceof File ? data : JSON.stringify({token, ...data})
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+  return result;
+}
+
+function post(path, data) {
+  return request(path, data, {"Content-Type": "application/json"});
+}
+
+function reportError(error) {
+  el("status").textContent = error.message;
+}
+
+function fill(parent, values) {
+  const row = document.createElement("tr");
+  for (const value of values) row.append(node("td", value));
+  parent.append(row);
+  return row;
+}
+
+function classification(r) {
+  if (r.status === "screening_only") return "Tri seul";
+  const draft = r.provisional ? r.provisional + " provisoire" : "—";
+  return [r.classification || draft,r.score ?? "—"].join(" · ");
+}
+
+function explain(r,body = el("body")) {
+  const title = [r.gene,r.transcript,r.allele].filter(Boolean).join(" · ");
+  body.append(node("h2", title), node("p",
+    [r.effect,r.protein,r.disease,r.mode,r.origin]
+      .filter(Boolean).join(" · ")));
+  body.append(node("p", "ACMG " + classification(r) +
+    " · Tri individuel " + r.priority + " · " + JSON.stringify(r.weights)));
+  body.append(node("p", "GT " + (r.call.gt ?? "—") +
+    " · DP " + (r.call.dp ?? "—") + " · GQ " + (r.call.gq ?? "—") +
+    " · Fraction allélique " + (r.call.vaf?.toFixed(3) ?? "—")));
+  if (r.hpo.length) body.append(node("p", "HPO · " + r.hpo.join(", ")));
+  for (const message of [...r.quality,...r.alerts])
+    body.append(node("p",message));
+  if (r.region) body.append(node("p",r.region.reason));
+  const evidence = node("details","");
+  evidence.append(node("summary","Sources et mesures locales"),
+    node("p",JSON.stringify(r.observations)),
+    node("p","Génotypes par source · " + JSON.stringify(r.call.callers || {})),
+    node("p","Parents · " + JSON.stringify(r.parents)),
+    node("p","REF vérifié · " + (r.reference_checked ? "oui" : "non")));
+  if (r.literature.length) evidence.append(node("p",
+    "Varaico · " + r.literature.map(link=>link.url).join(" ")));
+  body.append(evidence);
+  criteria(body,r.criteria);
+}
+
+function criteria(body, rows) {
+  const table = node("table","");
+  const head = node("tr","");
+  for (const name of ["Code","Évaluation","Force","Points","Justification"]) {
+    head.append(node("th",name));
+  }
+  table.append(head);
+  for (const c of rows) {
+    const reason = [c.reason,c.lead && "Tri · " + c.lead,
+      c.varaico && "Varaico · " + (c.varaico.observation_to_check || "signalé"),
+      c.review_inputs?.variables,c.source].filter(Boolean).join(" · ");
+    fill(table,[c.code,labels[c.status] || c.status,
+      labels[c.strength] || c.strength,c.points,reason]);
+  }
+  body.append(table);
+}
+
+async function detail(r) {
+  const data = await post("row",{id:r.id});
+  el("body").replaceChildren();
+  if (r.partner) el("body").append(node("p",
+    "Paire candidate · phase " + r.phase + " · tri " + r.priority));
+  for (const v of data.variants) explain(v);
+  if (data.others.length) {
+    const more = node("details","");
+    more.append(node("summary","Autres indications · " + data.others.length));
+    el("body").append(more);
+    for (const other of data.others) explain(other,more);
+  }
+  el("detail").showModal();
+  el("detail").scrollTop = 0;
+}
+
+function renderRow(r) {
+  const tr = fill(el("rows"), [r.rank,labels[r.category],r.gene || "—",
+    [r.allele,r.partner].filter(Boolean).join(" + "),
+    r.protein || r.effect || "—",r.gt,r.mode || "—",
+    classification(r),
+    r.priority,r.quality.join(" · ") || "—"]);
+  const cell = node("td","");
+  const button = node("button","Examiner");
+  button.onclick = () => detail(r).catch(reportError);
+  cell.append(button);
+  tr.append(cell);
+}
+
+function filters() {
+  const data = {offset};
+  for (const id of ["category","sort","limit","query"]) data[id]=el(id).value;
+  return data;
+}
+
+async function page(start) {
+  const revision = ++version;
+  offset = Math.max(0,start);
+  const data = await post("page",filters());
+  if (revision !== version) return;
+  el("rows").replaceChildren();
+  data.rows.forEach(renderRow);
+  const end = offset + data.rows.length;
+  el("count").textContent = data.total
+    ? (offset+1) + "–" + end + " sur " + data.total : "Aucune hypothèse";
+  el("previous").disabled = offset === 0;
+  el("next").disabled = end >= data.total;
+}
+
+async function download() {
+  const data = await post("page",{...filters(),export:true});
+  const blob = new Blob(["\ufeff", data.tsv],
+    {type:"text/tab-separated-values"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "revue-exome.tsv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+}
+
+async function analyze() {
+  const settings = Object.fromEntries(new FormData(el("case")));
+  const data = await request("run",el("file").files[0],{
+    "Content-Type":"application/octet-stream",
+    "X-Tandem-Options":encodeURIComponent(JSON.stringify(settings))
+  });
+  token = data.token;
+  const s = data.stats;
+  el("stats").textContent = [s.alternatives + " ALT dans le VCF",
+    (s.quality_flags || 0) + " avec alerte qualité",
+    (s.missing_gt || 0) + " génotypes manquants",
+    s.public_index ? "ClinVar et HPO chargés" : "Index complémentaire absent",
+    s.alpha_index ? "AlphaMissense chargé" : "Sans index AlphaMissense",
+    "Tri expérimental"].join(" · ");
+  el("query").value = "";
+  el("category").value = "top";
+  el("sort").value = "priority";
+  await page(0);
+  if (!el("rows").children.length) {
+    el("category").value = "all";
+    await page(0);
+  }
+  el("results").hidden = false;
+  el("status").textContent = "Analyse terminée";
+}
+
+el("case").onsubmit = async event => {
+  event.preventDefault();
+  el("results").hidden = true;
+  el("submit").disabled = true;
+  el("status").textContent = "Analyse locale en cours…";
+  try { await analyze(); }
+  catch (error) { reportError(error); }
+  finally { el("submit").disabled = false; }
+};
+for (const id of ["category","query","sort","limit"]) {
+  el(id).oninput = () => page(0).catch(reportError);
+}
+el("next").onclick = () => page(offset+Number(el("limit").value))
+  .catch(reportError);
+el("previous").onclick = () => page(offset-Number(el("limit").value))
+  .catch(reportError);
+el("close").onclick = () => el("detail").close();
+el("export").onclick = () => download().catch(reportError);

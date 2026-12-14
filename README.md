@@ -8,6 +8,12 @@ nécessaires à l’exécution.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
+La version 0.8.0 propose une revue d’exome locale à partir du VCF. Les
+rangs de recherche et les points ACMG sont séparés. Les 50 premières
+hypothèses ne suffisent pas à exclure un diagnostic.
+[Installer les ressources et analyser un exome](docs/exome.md) ·
+[Essais publics et limites](catalogue/exome/README.md)
+
 La version 0.7.0 ajoute un score régional de dépistage. La commande `rank` produit une liste de revue par patient à partir du rapport VCF. La commande `calibrate` compare le rappel et le nombre de revues supplémentaires sur des dossiers résolus. [Utiliser et calibrer le tri régional hors ligne](docs/tri-regional.md)
 
 ## Installer sans droits administrateur

@@ -39,11 +39,21 @@ def _csq_value(info):
     return ""
 
 
-def _csq_match(row, variant, allele_index):
+def _vep_alt(ref, alt):
+    if len(ref) != len(alt) and ref[0] == alt[0]:
+        return alt[1:] or "-"
+    return alt
+
+
+def _csq_match(row, variant, allele_index, alts):
     number = row.get("ALLELE_NUM")
     if number:
         return int(number) == allele_index
-    return row["Allele"].upper() == variant.alt
+    value = row["Allele"].upper()
+    matches = [
+        alt for alt in alts if value in {alt, _vep_alt(variant.ref, alt)}
+    ]
+    return matches == [variant.alt]
 
 
 def _probability(value, label):
@@ -130,6 +140,6 @@ def parse_vcf_annotation(variant, record_line, csq_fields):
             raise ValueError("Nombre de valeurs CSQ supérieur à l'en-tête.")
         row = {name: "" for name in csq_fields}
         row.update(zip(csq_fields, values))
-        if _csq_match(row, variant, allele_index):
+        if _csq_match(row, variant, allele_index, fields[4].upper().split(",")):
             result.append(_to_annotation(row))
     return result
