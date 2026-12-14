@@ -7,7 +7,7 @@ import os
 import sqlite3
 import sys
 import tempfile
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from itertools import combinations
 from pathlib import Path
 
@@ -18,6 +18,8 @@ from .annotations import (
 )
 from .ann_mane import build_mane_db
 from .engine import Classifier
+from .review_queue import ranked, write_queue, calibrate
+from .screening import COUNT_MODES
 from .model import CHROMOSOMES, INHERITANCES, Variant
 from .expert_repo import build_expert_repo
 from .offline_evidence import build_clinvar, build_evidence
@@ -192,7 +194,7 @@ def _check_paths(args, report):
     config = read_resources(args.resources)
     external = [config.get(k) for k in ("reference", "annotation_db", "evidence_db", "mane_db", "clinvar_db", "ps3")]
     external.extend(Path(__file__).with_name("data").glob("*.sqlite"))
-    external.extend([config.get("experts_db"), config.get("varaico_db")])
+    external.extend([config.get("experts_db"), config.get("varaico_db"), config.get("screening_regions")])
     for ref in (config.get("reference"), args.reference):
         if ref:
             external.append(f"{ref}.fai")
@@ -234,7 +236,7 @@ def _vcf(args):
         _input(args.input) as source,
         _outputs(args.output, report) as (output, details),
     ):
-        batch = Batch(classifier, context, contexts)
+        batch = Batch(classifier, context, contexts, args.sample)
         annotate_vcf(source, output, details, batch)
 
 
@@ -269,6 +271,7 @@ def _vcf_parser(commands):
     command.add_argument("input", help="VCF, VCF.gz ou - pour stdin")
     command.add_argument("-o", "--output", default="-", help="VCF, VCF.gz ou -")
     command.add_argument("--report", help="Rapport détaillé JSONL ou JSONL.gz")
+    command.add_argument("--sample", help="Échantillon à classer pour le tri régional des ALT portés")
     command.add_argument("--contexts", help="Contextes par variant, objet JSON")
     command.set_defaults(run=_vcf)
 
@@ -353,6 +356,81 @@ def _index_parsers(commands):
     command.set_defaults(run=_index_fasta)
 
 
+def _nonnegative(text):
+    value = int(text)
+    if value < 0:
+        raise argparse.ArgumentTypeError("Nombre positif ou nul requis.")
+    return value
+
+
+def _rank(args):
+    if (args.extra is None) != (args.baseline_size is None):
+        raise ValueError("--extra et --baseline-size doivent être utilisés ensemble.")
+    if (
+        args.input != "-"
+        and args.output != "-"
+        and _same_path(Path(args.input), Path(args.output))
+    ):
+        raise ValueError("Le rapport et la sortie doivent être distincts.")
+    with (
+        _input(args.input) as src,
+        closing(ranked(src, args.counts_mode)) as rows,
+        _staged(args.output) as staged,
+    ):
+        with _output(staged, args.output) as out:
+            write_queue(rows, out, args.top, args.baseline_size, args.extra)
+        if args.output != "-":
+            staged.replace(args.output)
+
+
+def _calibrate(args):
+    result = calibrate(
+        args.manifest,
+        _input,
+        sorted(set(args.budgets)),
+        args.baseline_size,
+        args.counts_mode,
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+def _screening_parsers(commands):
+    rank = commands.add_parser(
+        "rank", help="Classer les allèles d’un dossier depuis le rapport JSONL du VCF"
+    )
+    rank.add_argument("input", help="Rapport JSONL, JSONL.gz ou -")
+    rank.add_argument(
+        "-o", "--output", default="-", help="Tableau TSV, éventuellement compressé"
+    )
+    group = rank.add_mutually_exclusive_group()
+    group.add_argument(
+        "--top", type=_nonnegative, help="Premiers allèles du classement régional"
+    )
+    group.add_argument(
+        "--extra", type=_nonnegative, help="Budget d’ajouts avec signal régional"
+    )
+    rank.add_argument(
+        "--baseline-size",
+        type=_nonnegative,
+        help="Taille de la liste initiale à conserver",
+    )
+    rank.add_argument(
+        "--counts-mode",
+        choices=COUNT_MODES,
+        help="Rejouer les concentrations exploratoires avec un autre poids",
+    )
+    rank.set_defaults(run=_rank)
+    cal = commands.add_parser(
+        "calibrate",
+        help="Comparer rappel et charge sur une cohorte de dossiers résolus",
+    )
+    cal.add_argument("manifest", help="Manifeste JSON des dossiers et allèles causaux")
+    cal.add_argument("--budgets", nargs="+", type=_nonnegative, default=[1, 3, 5, 10])
+    cal.add_argument("--baseline-size", type=_nonnegative, required=True)
+    cal.add_argument("--counts-mode", choices=COUNT_MODES, default="tie")
+    cal.set_defaults(run=_calibrate)
+
+
 def _parser():
     parser = argparse.ArgumentParser(
         prog="acmg_snv",
@@ -361,6 +439,7 @@ def _parser():
     commands = parser.add_subparsers(dest="command", required=True)
     _classify_parser(commands)
     _vcf_parser(commands)
+    _screening_parsers(commands)
     _web_parser(commands)
     _vcep_parser(commands)
     _index_parsers(commands)

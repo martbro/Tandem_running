@@ -739,6 +739,11 @@ function renderReport(report) {
   container.replaceChildren(element("p", summary, "result-summary"));
   if (report.score_reason) container.append(element("p", report.score_reason));
   renderContext(container, report);
+  if (report.screening_best) {
+    const s = report.screening_best;
+    container.append(element("p", "Priorité de revue la plus élevée : " + s.rank_score +
+      " · " + [s.context.gene, s.context.disease, s.context.inheritance].filter(Boolean).join(" · ")));
+  }
   if (report.varaico) {
     const panel = element("div");
     panel.append(element("h3", "Littérature · Varaico"));
@@ -809,6 +814,17 @@ function renderAtlas(container, atlas) {
 }
 
 function renderSources(container, report) {
+  if (report.screening) {
+    const s = report.screening;
+    const label = s.tie_break ? "Départage à score égal" : "+" + s.points + " point(s) de tri";
+    const panel = element("details");
+    panel.append(element("summary", "Priorité régionale · " + (s.eligible ? label : "hors liste")),
+      element("p", s.reason));
+    if (s.source) panel.append(element("p", s.source));
+    if (s.eligible) panel.append(element("p", "Score de classement : " + s.rank_score +
+      " · bonus ajouté au score initial : " + s.additional + " · barème expérimental " + s.policy));
+    container.append(panel);
+  }
   renderAtlas(container, report.pm1_atlas);
   if (report.expert_observations?.length) {
     const table = reportTable(["Groupe expert", "Date", "Classe publiée", "Critères retenus"]);
