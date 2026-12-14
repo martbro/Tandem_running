@@ -1,9 +1,9 @@
-# Prioriser un exome GRCh38 avec Tandem 0.8.0
+# Prioriser un exome GRCh38 avec Tandem 0.9.0
 
 **Usage de recherche.** La liste initiale organise la revue. Un rang bas ou
-une liste vide ne permettent pas d’écarter un diagnostic. Le premier essai
-public manque 9 des 32 cibles dans les 50 premières hypothèses, même avec
-AlphaMissense. [Méthode et résultats](../catalogue/exome/README.md).
+une liste vide ne permettent pas d’écarter un diagnostic. Dans l’essai
+masqué, 598 cibles sur 3 357 restent hors des 50 premiers rangs avec HPO.
+[Méthode et résultats](../catalogue/exome/calibration-0.9.0.md).
 
 ## Démarrer sous Windows
 
@@ -56,32 +56,90 @@ avec l’accession UniProt de l’atlas. Un échec laisse la mesure inconnue.
 Les deux index occupent environ 1,3 Gio. Prévoir aussi de la place pour les
 sources, les mises à jour temporaires, les résultats et les sauvegardes.
 
-### Ajouter les fréquences et les annotations
+### Préparer les fréquences gnomAD pour les exomes
 
-Le kit couvre les exons MANE et huit bases flanquantes, avec des extraits de
-gnomAD limités à deux régions. Pour élargir les mesures, récupérer directement
-les [VCF gnomAD exomes v4.1 GRCh38](https://gnomad.broadinstitute.org/downloads)
-de chaque chromosome souhaité. Ces fichiers dépassent 1 Go. Pour maîtriser
-l’espace du SSD, préparer des extraits codants disjoints et conserver leurs
-en-têtes. L’indexeur accepte aussi les VCF complets.
+Le kit couvre les exons MANE et huit bases flanquantes. Il contient deux
+petits extraits historiques de gnomAD. Pour la couverture étendue, récupérer
+les fichiers officiels de [gnomAD exomes v4.1 GRCh38](https://gnomad.broadinstitute.org/downloads).
+Le [tableau des 24 fichiers](../acmg_snv/data/gnomad-v4.1.tsv) donne
+les URL directes, les tailles en octets et les empreintes MD5 du fournisseur.
+Le total est de **198,44 Go compressés**. Prévoir aussi l’espace des index et
+des fichiers temporaires. Aucun téléchargement automatique de ces VCF.
+
+Sous Windows, enregistrer les fichiers choisis dans `D:\sources\gnomAD`.
+Conserver leurs noms et leur compression. Le SSD peut être alimenté un
+chromosome à la fois. Fermer le serveur pendant les mises à jour.
 
 ```powershell
-.\Tandem.cmd index-gnomad-exomes D:\Tandem\ressources\mesures.sqlite D:\sources\chr1.vcf.bgz D:\sources\chr2.vcf.bgz
+.\Tandem.cmd index-population D:\sources\gnomAD --resume
 ```
 
-Dans cet exemple limité aux deux premiers chromosomes, créer à côté du
-lanceur `tandem-resources.json` avec le contenu suivant. Cette base remplace
-l’extrait livré. Inclure tous les chromosomes à analyser lors de la construction.
+La commande vérifie la taille et l’empreinte officielle, lit les données en
+flux et crée un fichier par chromosome dans `D:\Tandem\ressources`, par exemple
+`gnomad-22.sqlite`. Les fichiers ainsi préparés sont détectés au lancement
+d’une analyse d’exome, sans manifeste supplémentaire ni tabix. Avec
+`--resume`, la commande vérifie aussi le SHA-256 de la source et la cohérence
+SQLite avant de sauter un index déjà construit. Pour renouveler un chromosome,
+fournir son fichier avec `--replace`. Le remplacement a lieu après validation
+du nouvel index. Une erreur laisse les autres chromosomes en place.
 
-```json
-{
-  "assembly": "GRCh38",
-  "release": "gnomAD exomes v4.1 local",
-  "tracks_db": "D:/Tandem/ressources/mesures.sqlite"
-}
+Pour tester un extrait volontaire, conserver les en-têtes et le nom du
+chromosome et employer `--extract`, idéalement dans un dossier de test.
+Cette option désactive le contrôle de taille et MD5 du VCF complet.
+L’interface distingue les chromosomes complets des extraits. Dans les deux
+cas, elle donne le nombre d’allèles retrouvés et le bilan conserve les sources.
+Un chromosome complet ne garantit pas la couverture de chaque position.
+
+Seuls les allèles bialléliques PASS de séquence explicite sont indexés.
+L’appariement est exact, y compris pour les indels. Le détail et le TSV
+distinguent AC/AN global, AC/AN du groupe de fréquence maximale, FAF95 et
+son propre groupe avec son AN, ainsi que le nombre d’homozygotes disponible.
+Les fréquences alimentent le tri. L’index seul n’établit ni l’admissibilité
+clinique d’un groupe ni un seuil propre à la maladie. Aucune absence n’active
+PM2. Les données cliniques déjà qualifiées restent prioritaires pour la
+classification. L’ancien [index de mesures SNV et REVEL](precalcul-acmg.md)
+reste disponible pour les manifestes personnalisés.
+
+### Préparer l’épissage
+
+Tandem lit directement les deltas SpliceAI dans INFO/SpliceAI ou VEP CSQ.
+Un index externe local est facultatif. Vérifier les
+[conditions de SpliceAI et l’accès aux scores](https://github.com/Illumina/SpliceAI)
+pour le projet avant utilisation. Le logiciel ne fournit pas ces données.
+Sur le poste de préparation, réunir les VCF de scores autorisés, avec GRCh38
+déclaré dans l’en-tête et une entrée par couple allèle–gène.
+
+```powershell
+.\Tandem.cmd index-splice D:\sources\snv.vcf.gz D:\sources\indel.vcf.gz
 ```
 
-[Préparation, couverture et limites de gnomAD](precalcul-acmg.md) ·
+L’import remplace `splice.sqlite` par l’ensemble fourni. Rassembler toutes
+les sources à conserver dans une même commande. Le format INFO attendu est
+`SpliceAI=ALT|SYMBOL|DS_AG|DS_AL|DS_DG|DS_DL|DP_AG|DP_AL|DP_DG|DP_DL`.
+Les quatre deltas sont requis pour ce format. Les sources sont appariées à
+l’allèle et au gène. Les scores déjà annotés ont priorité, puis viennent
+INFO/SpliceAI du cas et l’index. Pour le donneur +2T>C, c’est DS_DL qui
+renseigne la perte du donneur, même si une autre composante est plus élevée.
+
+### Examiner PVS1 et les variants courts
+
+Pour les décalages de cadre et les MNV avec arrêt prématuré projetables,
+Tandem reconstruit le transcrit modifié, recherche le premier codon stop,
+ajuste les positions des jonctions et évalue la dégradation de l’ARN (NMD).
+Le rapport donne le numéro d’exon, le début du stop, la distance à la
+dernière jonction et, si calculable, la fraction de longueur perdue. Cette
+fraction ne quantifie pas la fonction d’une protéine décalée. La géométrie
+peut rester indéterminée, par exemple si le nouveau stop est introuvable.
+
+Pour une atteinte des deux bases canoniques, le saut d’exon est un scénario
+à vérifier avec les sites cryptiques et les données ARN. Les alternatives
+d’initiation, le sauvetage et la pertinence du transcrit doivent être revus.
+Un mécanisme de gain de fonction ou dominant négatif identifié écarte le
+bonus de perte de fonction. Une discordance de conséquence MANE/VEP sur le
+même transcrit versionné d’un indel ou MNV déclenche une alerte et suspend
+ce bonus. Ces propositions ne constituent pas une attribution clinique de
+PVS1. Le tri d’un indel ou MNV reste exploratoire.
+
 [FASTA, VEP hors ligne et prédictions](variant-seul-hors-ligne.md).
 Vérifier les conditions de chaque fournisseur, dont
 [HPO](https://hpo.jax.org/app/license), [NCBI](https://www.ncbi.nlm.nih.gov/home/about/policies/)
@@ -182,14 +240,14 @@ qu’il explique le phénotype, notamment en transmission récessive.
 
 | Indice de tri | Poids expérimental |
 |---|---|
-| Conséquence compatible avec perte de fonction, PVS1 non retenu | +3 si mécanisme LOF renseigné, +1 sinon |
-| Longueur, comparateur, signal régional ou AlphaMissense ≥ 0,792 | Jusqu’à +1 par signal admissible, sous les exclusions du moteur de tri |
+| Conséquence compatible avec perte de fonction, PVS1 non retenu | +3 si NMD prédit avec LOF et validité au moins modérée, +2 si effet indéterminé dans ce contexte, +1 pour les autres pistes admissibles, zéro si exclusion |
+| Longueur, comparateur, signal régional, SpliceAI ≥ 0,2 ou AlphaMissense ≥ 0,792 | Jusqu’à +1 par signal admissible, sous les exclusions du moteur de tri |
 | Parents sans ALT appelé avec DP et GQ suffisants dans le trio | +2, de novo à confirmer |
 | Correspondance HPO exacte au niveau du gène | +0,5 maximum au total, sans PP4 automatique ni pénalité pour absence |
 | Panel sélectionné, homozygote AR hors conséquence purement synonyme | +1 chacun |
 | Paire AR candidate | +1 si phase inconnue, +2 si trans compatible ou deux ALT d’un même GT |
 | Assertions concordantes ClinVar ou internes pour un score nul ou absent | +2 si P/LP, −3 si B/LB, zéro si conflit |
-| Fréquent sans signal positif de classe ou score | −4 si dbSNP commun, fréquence interne ≥ 1 % ou AC/AN ≥ 1 % avec PASS et AN ≥ 10 000 |
+| Fréquent sans signal positif de classe ou score | −4 si dbSNP commun, fréquence interne ≥ 1 % ou AC/AN ≥ 1 % avec PASS et AN ≥ 10 000 dans le groupe ou ≥ 50 000 au global |
 | Au moins une alerte qualité | −2 au total |
 
 Une paire exige la même indication AR et le même transcrit, deux allèles

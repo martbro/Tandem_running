@@ -14,6 +14,7 @@ from contextlib import closing
 from pathlib import Path
 
 from .annotations import readonly_db
+from .exome_population import Population
 
 SOURCES = {
     "hpo": "https://purl.obolibrary.org/obo/hp/hpoa/genes_to_phenotype.txt",
@@ -131,9 +132,12 @@ def internal_rows(path):
 
 class Research:
     def __init__(self, folder, terms, internal=None):
+        self.population = Population(folder)
         self.local = internal_rows(internal)
         path = Path(folder) / "research.sqlite"
         self.db = readonly_db(path) if path.is_file() else None
+        splice = Path(folder) / "splice.sqlite"
+        self.splice = readonly_db(splice) if splice.is_file() else None
         alpha = Path(folder) / "alpha.sqlite"
         self.alpha = readonly_db(alpha) if alpha.is_file() else None
         bundle = Path(__file__).with_name("data") / "common-grch38.txt.gz"
@@ -148,6 +152,9 @@ class Research:
                 self.hits.setdefault(gene, []).append(term)
 
     def close(self):
+        self.population.close()
+        if self.splice:
+            self.splice.close()
         if self.db:
             self.db.close()
         if self.alpha:

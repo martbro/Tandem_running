@@ -4,6 +4,11 @@ Les scripts n’exigent aucune donnée du laboratoire. Le dépôt ne contient
 ni les dossiers publics individuels ni les génomes simulés. Utiliser un
 répertoire de travail distinct du dépôt pour les sources et les résultats.
 
+## Évaluation multi-fonds
+
+[Protocole, résultats et limites de la version 0.9.0](calibration-0.9.0.md).
+Cette expérience masque les assertions cliniques sur quatre fonds GIAB.
+
 ## Résultats de développement sur 32 cibles
 
 Chaque cellule des six premières colonnes de résultats indique un nombre de

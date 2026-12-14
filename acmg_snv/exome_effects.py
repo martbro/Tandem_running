@@ -4,6 +4,9 @@ from .ann_mane import _CODE, _coding_index, _intronic_sites, _orient
 from .ann_vcf import parse_vcf_annotation
 from .criteria import fill_records
 from .engine import clinical_scopes
+from .exome_lof import projection
+from .exome_population import annotation as population_fields
+from .exome_splice import apply as apply_splice
 from .gene_catalog import get_gene_catalog
 from .model import Variant
 
@@ -66,17 +69,22 @@ def project(engine, allele):
             return []
     if ref.sequence(allele.chrom, allele.pos, last) != allele.ref:
         raise ValueError("Allèle REF discordant avec GRCh38.")
+    return project_models(store, ref, allele)
+
+
+def project_models(store, ref, allele):
     rows = []
     for model in store._records(allele):
         edit = coding_edit(model, ref, allele)
-        if edit:
+        effect = projection(model, ref, allele, edit, consequence)
+        if effect:
             rows.append(
-                {
-                    "gene": model["gene"],
-                    "transcript": model["transcript"],
-                    "consequence": consequence(*edit),
-                    "source": "MANE GRCh38",
-                }
+                dict(
+                    effect,
+                    gene=model["gene"],
+                    transcript=model["transcript"],
+                    source="MANE GRCh38",
+                )
             )
     return rows
 
@@ -104,16 +112,36 @@ def extended_report(engine, ann, ctx):
     }
 
 
+def merge_effects(rows, native):
+    valid = [r for r in rows if r.get("gene") and r.get("consequence")]
+    for model in native:
+        matches = [
+            row
+            for row in valid
+            if row["gene"] == model["gene"]
+            and row.get("transcript") == model["transcript"]
+        ]
+        if not matches:
+            valid.append(model)
+        for row in matches:
+            if model["consequence"] in row["consequence"].split("&"):
+                row.update({k: v for k, v in model.items() if k not in row})
+            else:
+                row["projection_conflict"] = True
+    return valid
+
+
 def extended(engine, allele, line, csq):
     rows = parse_vcf_annotation(allele, line, csq) if csq else []
     native = project(engine, allele)
-    rows = [r for r in rows if r.get("gene") and r.get("consequence")] or native
-    for ann in rows:
+    for ann in merge_effects(rows, native):
         ctx = {"gene": ann.get("gene"), "inheritance": ""}
         # Enumerate associations even for consequences outside the SNV engine.
         scopes = clinical_scopes([ann], engine.evidence, include_all=True)
         for scope in scopes or [ctx]:
             r = extended_report(engine, ann, ctx | scope)
+            if ann.get("projection_conflict"):
+                r["alerts"].append("Désaccord MANE et VEP, vérifier l’effet.")
             r["reference_checked"] = bool(native)
             yield r
 
@@ -143,16 +171,26 @@ def intronic(engine, allele):
         yield r
 
 
-def reports(engine, allele, line, csq):
+def reports(engine, allele, line, csq, site=None, splice=None):
     if allele.kind == "SNV":
         v = Variant(allele.chrom, allele.pos, allele.ref, allele.alt)
         ann = parse_vcf_annotation(v, line, csq) if csq else []
-        report = engine.classify(v, {}, ann or None)
+        report = engine.classify(
+            v,
+            {},
+            ann or None,
+            local_population=population_fields(site),
+            local_splice=splice,
+        )
         if not report.get("annotation") and not report.get("disease_reports"):
             geometry = list(intronic(engine, allele))
             if geometry:
-                yield from geometry
+                for r in geometry:
+                    apply_splice(r["annotation"], splice or {})
+                    yield r
                 return
         yield from report.get("disease_reports", [report])
     elif allele.kind != "other":
-        yield from extended(engine, allele, line, csq)
+        for r in extended(engine, allele, line, csq):
+            apply_splice(r["annotation"], splice or {})
+            yield r

@@ -85,6 +85,15 @@ def lost_stop(data):
     return recorded(data, why, strength)
 
 
+def donor_loss(data, annotation):
+    """Distinguish donor loss from the maximum of the four splice deltas."""
+    if annotation.get("spliceai_applicable") is False:
+        return None
+    field = "spliceai_donor_loss"
+    loss = data.get(field, annotation.get(field))
+    return number(loss, 0, 1)
+
+
 def splice_lof(data, annotation):
     """Apply the loss-of-function tree after assessing splice exceptions."""
     change = splice_change(data, annotation)
@@ -92,7 +101,7 @@ def splice_lof(data, annotation):
         why = "Substitution +2C>T sans motif de perte du site canonique."
         return result(why, applicable=False)
     if change == "+2T>C" and data.get("rna_confirmed") is not True:
-        loss = number(data.get("spliceai_donor_loss"), 0, 1)
+        loss = donor_loss(data, annotation)
         if loss is None or loss < 0.8:
             return result("Site +2T>C à examiner pour un donneur GC résiduel.")
     if data.get("splice_cautions_reviewed") is not True:

@@ -10,6 +10,7 @@ from .exome_effects import reports
 from .exome_input import alleles, parse_options
 from .exome_predict import lookup
 from .exome_score import assessment, origin
+from .exome_splice import lookup as splice_scores
 
 
 def create(db):
@@ -74,9 +75,14 @@ def prepare_item(engine, resources, item, options, stats):
     a, calls, warnings, line, csq = item
     state = "inconnu" if warnings else origin(calls, options)
     data = resources.lookup(a.key)
+    site = resources.population.lookup(a)
+    data["gnomad"] = site
+    if site:
+        stats["gnomad_hits"] += 1
     if warnings:
         stats["quality_flags"] += 1
-    results = list(reports(engine, a, line, csq))
+    splice = splice_scores(resources.splice, a, line)
+    results = list(reports(engine, a, line, csq, site, splice))
     if not results:
         stats["unprojected"] += 1
         results = [
@@ -113,16 +119,21 @@ def evaluate(db, engine, resources, item, options, stats):
     stats[a.kind] += 1
 
 
-def analyze(db, engine, stream, settings, progress=None):
+def analyze(db, engine, stream, settings, progress=None, provider=Research):
     options = parse_options(settings)
     stats = Counter()
     create(db)
     folder = settings.get("directory") or default_folder()
     internal = settings.get("internal")
-    with closing(Research(folder, options["hpo"], internal)) as resources:
+    with closing(provider(folder, options["hpo"], internal)) as resources:
         stats["public_index"] = bool(resources.db)
         stats["alpha_index"] = bool(resources.alpha)
         stats["internal"] = bool(internal)
+        stats["gnomad"] = resources.population.status
+        if resources.splice:
+            stats["spliceai"] = list(
+                resources.splice.execute("SELECT * FROM source")
+            )
         if resources.db:
             stats["sources"] = list(
                 resources.db.execute("SELECT * FROM source")

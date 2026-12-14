@@ -9,8 +9,10 @@ from pathlib import Path
 
 from .exome import analyze
 from .exome_data import default_folder, setup
+from .exome_population import build as build_population
 from .exome_predict import install as install_alpha
 from .exome_rank import details, ranked_cases, summary, tabular, unpack
+from .exome_splice import install as install_splice
 
 
 def annotated(db, rows):
@@ -71,7 +73,27 @@ def run(args):
     print(json.dumps(stats, ensure_ascii=False))
 
 
+def population_installers(sub):
+    splice = sub.add_parser("index-splice", help="Importer SpliceAI GRCh38")
+    splice.add_argument("inputs", nargs="+", help="VCF de scores")
+    splice.add_argument("--directory", default=default_folder())
+    splice.set_defaults(run=install_splice)
+    pop = sub.add_parser(
+        "index-population", help="Indexer les VCF locaux gnomAD"
+    )
+    pop.add_argument("inputs", nargs="+", help="VCF v4.1 ou répertoire")
+    pop.add_argument("--directory", default=default_folder())
+    choice = pop.add_mutually_exclusive_group()
+    choice.add_argument("--replace", action="store_true")
+    choice.add_argument(
+        "--resume", action="store_true", help="Reprendre l’import"
+    )
+    pop.add_argument("--extract", action="store_true", help="Extraits partiels")
+    pop.set_defaults(run=build_population)
+
+
 def installers(sub):
+    population_installers(sub)
     install = sub.add_parser("setup-exome", help="Préparer ClinVar et HPO")
     install.add_argument("--directory", default=default_folder())
     install.add_argument("--hpo", help="genes_to_phenotype.txt local")

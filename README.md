@@ -8,7 +8,11 @@ nécessaires à l’exécution.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
-La version 0.8.0 propose une revue d’exome locale à partir du VCF. Les
+La version 0.9.0 ajoute les index locaux gnomAD exomes et SpliceAI,
+les projections de décalage du cadre et la revue des jonctions.
+[Résultats de 3 357 simulations masquées](catalogue/exome/calibration-0.9.0.md)
+
+Tandem propose une revue d’exome locale à partir du VCF. Les
 rangs de recherche et les points ACMG sont séparés. Les 50 premières
 hypothèses ne suffisent pas à exclure un diagnostic.
 [Installer les ressources et analyser un exome](docs/exome.md) ·

@@ -37,6 +37,24 @@ COLUMNS = (
     "partner_score",
     "partner_classification",
     "tie",
+    "gnomad_ac",
+    "gnomad_an",
+    "gnomad_group",
+    "gnomad_group_ac",
+    "gnomad_group_an",
+    "gnomad_faf",
+    "gnomad_faf_group",
+    "gnomad_faf_an",
+    "gnomad_hom",
+    "exon",
+    "stop_residue",
+    "junction_distance",
+    "nmd",
+    "protein_fraction_lost",
+    "exon_skip",
+    "spliceai",
+    "spliceai_donor_loss",
+    "spliceai_source",
 )
 
 
@@ -97,9 +115,9 @@ def recessive_groups(db):
     return groups
 
 
-def pairs(db):
+def grouped_pairs(groups):
     result = {}
-    for group in recessive_groups(db).values():
+    for group in groups:
         pair = pair_options(group)
         if pair:
             _, a, b, state, bonus = pair
@@ -139,7 +157,7 @@ def order(row):
 
 
 def ranked_cases(db):
-    grouped = pairs(db)
+    grouped = grouped_pairs(recessive_groups(db).values())
     sql = """SELECT allele,gene,disease,mode,priority,tie,base,category
              FROM candidates"""
     rows = []
@@ -147,9 +165,13 @@ def ranked_cases(db):
         rows.append(make_row(item, grouped))
         if rows[-1]["partner"]:
             rows.append(make_row(item, {}))
+    yield from distinct(sorted(rows, key=order))
+
+
+def distinct(rows):
     seen = set()
     counts = defaultdict(int)
-    for r in sorted(rows, key=order):
+    for r in rows:
         key = r["category"], r["allele"]
         if key in seen or (r["category"], r["partner"]) in seen:
             continue
@@ -181,9 +203,31 @@ def details(db, row):
     return variants
 
 
+def projection_fields(first):
+    ann = first.get("annotation", {})
+    meta = ann.get("transcript_geometry", {})
+    fields = meta.get("computed_lof", {})
+    return {
+        "exon": meta.get("exon_number"),
+        "stop_residue": meta.get(
+            "stop_residue", meta.get("first_lost_residue")
+        ),
+        "junction_distance": meta.get("last_junction_distance"),
+        "nmd": fields.get("nmd_region"),
+        "protein_fraction_lost": fields.get("protein_fraction_lost"),
+        "exon_skip": meta.get("exon_skip_prediction"),
+        "spliceai": ann.get("spliceai"),
+        "spliceai_donor_loss": ann.get("spliceai_donor_loss"),
+        "spliceai_source": ann.get("spliceai_source"),
+    }
+
+
 def summary(db, row):
     first = record(db, row, row["allele"])
     entry = {**first, **first["call"], **row}
+    entry.update(projection_fields(first))
+    site = first["observations"].get("gnomad") or {}
+    entry.update({"gnomad_" + k: v for k, v in site.items()})
     if row["bonus"]:
         entry["weights"]["paire"] = row["bonus"]
         other = record(db, row, row["partner"])
