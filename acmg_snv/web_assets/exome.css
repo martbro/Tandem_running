@@ -1,0 +1,17 @@
+main { max-width: 90rem; }
+header a, #close { float: right; }
+a { color: var(--accent); }
+#submit { margin-top: 1rem; }
+#status { padding-left: 1rem; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+#export { margin-left: auto; }
+.wide { overflow: auto; margin: 1rem 0; }
+table { width: 100%; }
+td { font-size: .9rem; }
+th { white-space: nowrap; }
+td:nth-child(3) { min-width: 11rem; }
+dialog { width: min(74rem,94vw); border: 0; border-radius: .7rem;
+  padding: 1.5rem; color: inherit; }
+dialog::backdrop { background: #102b27aa; }
+dialog p, td { overflow-wrap: anywhere; }
+#rows tr:hover { background: #eff8f5; }

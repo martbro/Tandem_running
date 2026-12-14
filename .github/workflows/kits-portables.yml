@@ -33,6 +33,8 @@ jobs:
           python-version: "3.12"
       - name: Vérifier la priorité régionale et le budget de revue
         run: python -B -m unittest discover -s tests -p test_screening.py
+      - name: Vérifier la revue d’exome
+        run: python -B -m unittest discover -s tests -p test_exome.py
       - name: Construire le kit
         run: python packaging/build_kit.py ${{ matrix.platform }} --output dist
       - name: Tester sur Windows
@@ -42,6 +44,9 @@ jobs:
           $zip = Get-Item dist/*.zip
           Expand-Archive -LiteralPath $zip.FullName -DestinationPath "poste test"
           $kit = Get-Item "poste test/Tandem-*"
+          & "$($kit.FullName)/Tandem.cmd" exome examples/exome.vcf -o revue
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Select-String GJB2 revue/revue.tsv)) { exit 1 }
           & "$($kit.FullName)/Tandem.cmd" verifier
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & "$($kit.FullName)/Tandem.cmd" classify --variant 22-19724087-C-T > rapport.json
@@ -61,6 +66,8 @@ jobs:
         run: |
           mkdir "poste test"
           tar -xzf dist/*.tar.gz -C "poste test"
+          "poste test"/Tandem-*/tandem exome examples/exome.vcf -o revue
+          grep -q GJB2 revue/revue.tsv
           "poste test"/Tandem-*/tandem verifier
           "poste test"/Tandem-*/tandem classify --variant 22-19724087-C-T > rapport.json
           python -c "import json; assert json.load(open('rapport.json'))['reference_checked']"

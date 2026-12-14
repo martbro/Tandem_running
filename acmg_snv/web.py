@@ -1,6 +1,8 @@
 """Interface web locale, servie avec la bibliothèque standard de Python."""
 
 import json
+import sqlite3
+import tempfile
 import webbrowser
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -8,11 +10,15 @@ from pathlib import Path
 from threading import Lock
 
 from .annotations import parse_annotation
+from .exome_web import dispatch
 from .functional import load_ps3
 from .model import Variant
 
 ASSETS = Path(__file__).with_name("web_assets")
 ROUTES = {
+    "/exome": ("exome.html", "text/html"),
+    "/exome.css": ("exome.css", "text/css"),
+    "/exome.js": ("exome.js", "text/javascript"),
     "/": ("index.html", "text/html"),
     "/style.css": ("style.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
@@ -71,10 +77,17 @@ class LocalServer(ThreadingHTTPServer):
 
     def __init__(self, port, classifier):
         super().__init__(("127.0.0.1", port), LocalHandler)
+        self.exome_tmp = tempfile.TemporaryDirectory()
+        self.case_token = None
         self.classifier = classifier
         self.classifier_lock = Lock()
         self.authority = f"127.0.0.1:{self.server_port}"
         self.url = f"http://{self.authority}"
+
+    def server_close(self):
+        super().server_close()
+        if hasattr(self, "exome_tmp"):
+            self.exome_tmp.cleanup()
 
 
 class LocalHandler(BaseHTTPRequestHandler):
@@ -125,6 +138,8 @@ class LocalHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._local_request():
             return
+        if self.path in {"/exome/run", "/exome/row", "/exome/page"}:
+            return self._exome()
         if self.path != "/classify":
             self._json(HTTPStatus.NOT_FOUND, {"error": "Page introuvable."})
             return
@@ -136,6 +151,16 @@ class LocalHandler(BaseHTTPRequestHandler):
             self._json(HTTPStatus.BAD_REQUEST, {"error": str(error)})
             return
         self._json(HTTPStatus.OK, result)
+
+    def _exome(self):
+        if self.headers.get("Origin") != self.server.url:
+            return self._json(403, {"error": "Origine locale requise."})
+        try:
+            with self.server.classifier_lock:
+                result = dispatch(self)
+            self._json(200, result)
+        except (ValueError, OSError, EOFError, sqlite3.Error) as exc:
+            self._json(400, {"error": str(exc)})
 
     def log_message(self, *_args):
         """Évite d'écrire les requêtes HTTP dans la console."""

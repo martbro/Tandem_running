@@ -1,0 +1,135 @@
+"""Offline case analysis with compact disk-backed, per-indication evidence."""
+
+import json
+import zlib
+from collections import Counter
+from contextlib import closing
+
+from .exome_data import Research, default_folder
+from .exome_effects import reports
+from .exome_input import alleles, parse_options
+from .exome_predict import lookup
+from .exome_score import assessment, origin
+
+
+def create(db):
+    db.execute("""CREATE TABLE candidates(
+        allele, gene, disease, mode, priority, tie, base, category,
+        heterozygous, parent, payload,
+        PRIMARY KEY(allele,gene,disease,mode)) WITHOUT ROWID""")
+
+
+def category(result, options):
+    if not result["gene"] or not result["effect"]:
+        return "technical"
+    if result["effect"] == "intron_variant":
+        return "technical"
+    if result["gene"] in options["secondary"]:
+        return "secondary"
+    if not result["disease"]:
+        return "research"
+    if (result["classification"] or result["provisional"]) in {"B", "LB"}:
+        return "low"
+    return "primary"
+
+
+def packed_call(r):
+    call = r["call"]
+    het = (
+        call.get("copies") == 1
+        and len(call["gt"].replace("|", "/").split("/")) == 2
+    )
+    body = zlib.compress(json.dumps(r, ensure_ascii=False).encode(), 1)
+    return het, body
+
+
+def save(db, a, r, options):
+    het, body = packed_call(r)
+    db.execute(
+        """
+        INSERT INTO candidates VALUES (?,?,?,?,?,?,?,?,?,?,?)
+        ON CONFLICT(allele,gene,disease,mode) DO UPDATE SET
+        priority=excluded.priority,tie=excluded.tie,base=excluded.base,
+        category=excluded.category,heterozygous=excluded.heterozygous,
+        parent=excluded.parent,payload=excluded.payload
+        WHERE excluded.priority>priority OR
+              (excluded.priority=priority AND excluded.tie>tie)""",
+        (
+            a.key,
+            r["gene"],
+            r["disease"],
+            r["mode"],
+            r["priority"],
+            r["tie"],
+            r["score"],
+            category(r, options),
+            het,
+            r["origin"],
+            body,
+        ),
+    )
+
+
+def prepare_item(engine, resources, item, options, stats):
+    a, calls, warnings, line, csq = item
+    state = "inconnu" if warnings else origin(calls, options)
+    data = resources.lookup(a.key)
+    if warnings:
+        stats["quality_flags"] += 1
+    results = list(reports(engine, a, line, csq))
+    if not results:
+        stats["unprojected"] += 1
+        results = [
+            {
+                "context": {},
+                "criteria": [],
+                "status": "out_of_scope",
+                "alerts": ["Projection indisponible ou hors périmètre."],
+            }
+        ]
+    return state, data, results
+
+
+def evaluate(db, engine, resources, item, options, stats):
+    a, calls, warnings, _, _ = item
+    state, data, results = prepare_item(engine, resources, item, options, stats)
+    for report in results:
+        gene = report["context"].get("gene")
+        hits = resources.hits.get(gene, [])
+        ann = report.get("annotation") or {}
+        am = lookup(resources.alpha, a, ann, engine.pm1_atlas)
+        values = dict(data, alpha=am)
+        r = assessment(report, calls, state, warnings, values, hits, options)
+        r.update(
+            allele=a.key,
+            kind=a.kind,
+            origin=state,
+            call=calls[0],
+            quality=warnings,
+            observations=values,
+            parents=calls[1:],
+        )
+        save(db, a, r, options)
+    stats[a.kind] += 1
+
+
+def analyze(db, engine, stream, settings, progress=None):
+    options = parse_options(settings)
+    stats = Counter()
+    create(db)
+    folder = settings.get("directory") or default_folder()
+    internal = settings.get("internal")
+    with closing(Research(folder, options["hpo"], internal)) as resources:
+        stats["public_index"] = bool(resources.db)
+        stats["alpha_index"] = bool(resources.alpha)
+        stats["internal"] = bool(internal)
+        if resources.db:
+            stats["sources"] = list(
+                resources.db.execute("SELECT * FROM source")
+            )
+        for item in alleles(stream, options, stats):
+            evaluate(db, engine, resources, item, options, stats)
+            if progress and stats["alternatives"] % 500 == 0:
+                progress(stats["alternatives"])
+    db.commit()
+    return dict(stats)

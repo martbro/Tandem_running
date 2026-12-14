@@ -106,10 +106,18 @@ class Classifier:
         context = prepare_context(context)
         if self.reference:
             self.reference.check(variant)
-        bundled = bool(self.panel and not annotation and self.panel.interval(variant.chrom, variant.pos))
+        vep = isinstance(annotation, list) and all(
+            item.get("source") == "VEP INFO/CSQ" for item in annotation
+        )
+        bundled = bool(
+            self.panel and (not annotation or vep)
+            and self.panel.interval(variant.chrom, variant.pos)
+        )
         if bundled:
             self.panel.check(variant)
             rows = self.panel_mane.lookup(variant)
+            if annotation:
+                rows = combine_annotations(rows, annotation)
         else:
             rows = self.annotations(variant, annotation)
         notes = add_predictions(variant, rows, self.resources.get("predictions", [])) if rows else []
@@ -367,9 +375,12 @@ class Classifier:
         return rows
 
 
-def clinical_scopes(rows, evidence):
+def clinical_scopes(rows, evidence, include_all=False):
     """Enumerate disease hypotheses independently, retaining uncertain contexts for review."""
-    genes = sorted({r["gene"] for r in rows if r.get("gene") and select_consequence(r)})
+    genes = sorted({
+        r["gene"] for r in rows
+        if r.get("gene") and (include_all or select_consequence(r))
+    })
     scopes = []
     for gene in genes:
         cards = get_gene_catalog().lookup(gene)

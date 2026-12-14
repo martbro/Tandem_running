@@ -1,0 +1,8 @@
+##fileformat=VCFv4.2
+##reference=GRCh38
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Depth">
+##FORMAT=<ID=GQ,Number=1,Type=Integer,Description="Genotype quality">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	EXAMPLE
+13	20189481	.	A	G	.	PASS	.	GT:DP:GQ	0/1:42:50
+22	19724120	.	T	A	.	PASS	.	GT:DP:GQ	0/1:38:40
