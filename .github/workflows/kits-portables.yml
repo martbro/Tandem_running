@@ -34,7 +34,7 @@ jobs:
       - name: Vérifier la priorité régionale et le budget de revue
         run: python -B -m unittest discover -s tests -p test_screening.py
       - name: Vérifier la revue d’exome
-        run: python -B -m unittest discover -s tests -p test_exome.py
+        run: python -B -m unittest discover -s tests -p "test_exome*.py"
       - name: Construire le kit
         run: python packaging/build_kit.py ${{ matrix.platform }} --output dist
       - name: Tester sur Windows

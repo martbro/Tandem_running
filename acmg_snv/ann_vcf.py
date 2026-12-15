@@ -87,6 +87,8 @@ def _add_predictions(annotation, row):
             score = _score(row, names)
             if score is not None:
                 delta_scores.append(score)
+                if kind == "DL":
+                    annotation["spliceai_donor_loss"] = score
     if delta_scores:
         scores["spliceai"] = max(delta_scores)
     for predictor, score in scores.items():

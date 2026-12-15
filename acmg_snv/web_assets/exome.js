@@ -57,10 +57,17 @@ function explain(r,body = el("body")) {
   body.append(node("p", "GT " + (r.call.gt ?? "—") +
     " · DP " + (r.call.dp ?? "—") + " · GQ " + (r.call.gq ?? "—") +
     " · Fraction allélique " + (r.call.vaf?.toFixed(3) ?? "—")));
+  population(body,r.observations.gnomad);
+  projection(body,r.annotation);
   if (r.hpo.length) body.append(node("p", "HPO · " + r.hpo.join(", ")));
   for (const message of [...r.quality,...r.alerts])
     body.append(node("p",message));
   if (r.region) body.append(node("p",r.region.reason));
+  sources(body,r);
+  criteria(body,r.criteria);
+}
+
+function sources(body,r) {
   const evidence = node("details","");
   evidence.append(node("summary","Sources et mesures locales"),
     node("p",JSON.stringify(r.observations)),
@@ -70,7 +77,43 @@ function explain(r,body = el("body")) {
   if (r.literature.length) evidence.append(node("p",
     "Varaico · " + r.literature.map(link=>link.url).join(" ")));
   body.append(evidence);
-  criteria(body,r.criteria);
+}
+
+function projection(body,ann) {
+  const geo = ann.transcript_geometry || {};
+  const fields = geo.computed_lof || {};
+  const lines = [];
+  if (geo.exon_number) lines.push("Exon " + geo.exon_number +
+    "/" + geo.exon_count);
+  if (geo.cds_stop_start) lines.push("Stop en CDS " + geo.cds_stop_start);
+  const d = geo.last_junction_distance;
+  if (d != null) lines.push("Dernière jonction " + Math.abs(d) +
+    (d < 0 ? " nt avant" : " nt après") + " le début du stop");
+  if (fields.nmd_region) lines.push("NMD · " + fields.nmd_region);
+  if (fields.protein_fraction_lost != null) lines.push("Fraction tronquée " +
+    (100*fields.protein_fraction_lost).toFixed(1) + " %");
+  if (geo.exon_skip_prediction) lines.push("Saut hypothétique " +
+    JSON.stringify(geo.exon_skip_prediction));
+  if (ann.spliceai != null) lines.push("SpliceAI " + ann.spliceai +
+    " (" + (ann.spliceai_source || "source non précisée") + ")");
+  if (ann.spliceai_donor_loss != null) lines.push("Perte du donneur " +
+    ann.spliceai_donor_loss);
+  if (lines.length) body.append(node("p",lines.join(" · ")));
+}
+
+function population(body,site) {
+  if (!site) {
+    body.append(node("p","Index gnomAD exomes · aucune mesure locale. " +
+      "La rareté ne peut pas être déduite d’une absence."));
+    return;
+  }
+  const lines = [site.source, "PASS"];
+  if (site.an) lines.push("AC/AN " + site.ac + "/" + site.an);
+  if (site.group_an) lines.push(site.group + " " +
+    site.group_ac + "/" + site.group_an);
+  if (site.faf_an) lines.push("FAF95 " + site.faf_group + " " +
+    site.faf + " (AN " + site.faf_an + ")");
+  body.append(node("p",lines.join(" · ")));
 }
 
 function criteria(body, rows) {
@@ -90,11 +133,30 @@ function criteria(body, rows) {
   body.append(table);
 }
 
+function pairReview(pairs) {
+  if (!pairs.length) return;
+  const more = node("details","");
+  more.append(node("summary","Paires récessives à vérifier · " + pairs.length));
+  more.append(node("p","Toutes les combinaisons admissibles, y compris " +
+    "les alternatives au classement. Phase discordante = paire exclue. " +
+    "Aucun point ACMG supplémentaire."));
+  const table = node("table","");
+  fill(table,["Gène et transcrit","Maladie","Allèles","Phase",
+    "Indices individuels","Bonus de tri possible"]);
+  for (const p of pairs) {
+    fill(table,[p.gene + " · " + p.transcript,p.disease,
+      p.allele + " + " + p.partner,p.phase,p.pair_support + "/2",p.bonus]);
+  }
+  more.append(table);
+  el("body").append(more);
+}
+
 async function detail(r) {
   const data = await post("row",{id:r.id});
   el("body").replaceChildren();
   if (r.partner) el("body").append(node("p",
     "Paire candidate · phase " + r.phase + " · tri " + r.priority));
+  pairReview(data.pairs);
   for (const v of data.variants) explain(v);
   if (data.others.length) {
     const more = node("details","");
@@ -150,6 +212,25 @@ async function download() {
   setTimeout(() => URL.revokeObjectURL(link.href),1000);
 }
 
+function counted(n,word) {
+  return n + " " + word + (n > 1 ? "s" : "");
+}
+
+function showStats(s) {
+  el("stats").textContent = [s.alternatives + " ALT dans le VCF",
+    (s.quality_flags || 0) + " avec alerte qualité",
+    (s.missing_gt || 0) + " génotypes manquants",
+    s.public_index ? "ClinVar et HPO chargés" : "Index complémentaire absent",
+    s.alpha_index ? "AlphaMissense chargé" : "Sans index AlphaMissense",
+    "gnomAD · " +
+      Object.values(s.gnomad.files).filter(f=>!f.extract).length +
+      "/24 chromosomes complets · " +
+      counted(Object.values(s.gnomad.files).filter(f=>f.extract).length,
+        "extrait") + " · " + counted(s.gnomad_hits || 0,"allèle"),
+    s.spliceai ? "Index SpliceAI chargé" : "Sans index SpliceAI",
+    "Tri expérimental"].join(" · ");
+}
+
 async function analyze() {
   const settings = Object.fromEntries(new FormData(el("case")));
   const data = await request("run",el("file").files[0],{
@@ -157,13 +238,7 @@ async function analyze() {
     "X-Tandem-Options":encodeURIComponent(JSON.stringify(settings))
   });
   token = data.token;
-  const s = data.stats;
-  el("stats").textContent = [s.alternatives + " ALT dans le VCF",
-    (s.quality_flags || 0) + " avec alerte qualité",
-    (s.missing_gt || 0) + " génotypes manquants",
-    s.public_index ? "ClinVar et HPO chargés" : "Index complémentaire absent",
-    s.alpha_index ? "AlphaMissense chargé" : "Sans index AlphaMissense",
-    "Tri expérimental"].join(" · ");
+  showStats(data.stats);
   el("query").value = "";
   el("category").value = "top";
   el("sort").value = "priority";

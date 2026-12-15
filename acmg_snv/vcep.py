@@ -24,12 +24,35 @@ _MODES = {
     "undetermined mode of inheritance": "",
     "other": "",
 }
-_MYH7 = {
-    "id": "GN002", "version": "2.0", "gene": "MYH7",
-    "diseases": ["MONDO:0005021", "MONDO:0005045"], "inheritance": "AD",
-    "coverage": "partial", "minimum_an": 10_000,
-    "thresholds": {"BA1": 0.001, "BS1": 0.0001},
+# Released cardiomyopathy specifications. The FAF is not a raw group AF.
+_HCM = "MONDO:0005045"
+_DCM = "MONDO:0005021"
+_CARDIAC = {
+    "MYH7": ("GN002", "2.0", [_DCM, _HCM], 0.0001),
+    "MYBPC3": ("GN095", "1.0", [_HCM], 0.0002),
+    "TNNI3": ("GN098", "1.0", [_HCM], 0.0001),
+    "TNNT2": ("GN099", "1.0", [_HCM, _DCM], 0.0001),
+    "TPM1": ("GN100", "1.0", [_HCM], 0.0001),
+    "ACTC1": ("GN101", "1.0", [_HCM], 0.0001),
+    "MYL2": ("GN102", "1.0", [_HCM], 0.0001),
+    "MYL3": ("GN103", "1.0", [_HCM], 0.0001),
 }
+
+
+def _cardiac_profile(match):
+    gene = match["gene"]
+    if gene not in _CARDIAC:
+        return None
+    identifier, version, diseases, bs1 = _CARDIAC[gene]
+    profile = {
+        "id": identifier, "version": version, "gene": gene,
+        "diseases": list(diseases), "inheritance": "AD",
+        "coverage": "partial", "minimum_an": 10_000,
+        "thresholds": {"BA1": 0.001, "BS1": bs1},
+        "source": match["source"],
+    }
+    if _profile_matches(profile, match):
+        return profile
 
 
 def _identifier(document):
@@ -198,9 +221,7 @@ def _auto_profile(matches, overlays):
         raise ValueError("Plusieurs profils locaux s'appliquent au même VCEP.")
     if local:
         return dict(local[0], source=match["source"])
-    if _profile_matches(_MYH7, match):
-        return dict(_MYH7, source=match["source"])
-    return None
+    return _cardiac_profile(match)
 
 
 def _guides(documents, checksums):
@@ -362,7 +383,7 @@ def _level_allowed(profile, code, strength):
     return allowed is None or _strength(strength) in map(_strength, allowed)
 
 
-def _population_profile_values(profile, annotation, context):
+def _population_profile_values(profile, annotation):
     faf = number(annotation.get("popmax_faf"), 0, 1)
     total = annotation.get("popmax_an")
     source = annotation.get("population_source")
@@ -372,8 +393,6 @@ def _population_profile_values(profile, annotation, context):
     if "gnomad" not in token(source):
         return None
     if annotation.get("population_pass") is not True:
-        return None
-    if context.get("vcep_population_confirmed") is not True:
         return None
     return faf, total, source
 
@@ -394,11 +413,30 @@ def _population_row(code, profile, values):
     }
 
 
+def _proposal(code, profile, values):
+    faf, total, source = values
+    limit = profile["thresholds"][code]
+    strength = _FREQUENCY_STRENGTH[code]
+    return {
+        "status": "not_evaluable",
+        "vcep_candidate": {"strength": strength, "threshold": limit},
+        "reason": (
+            f"FAF popmax {faf:.8g}, AN {total}, seuil {limit:.8g}. "
+            f"{code} ({strength}) à vérifier. Comparabilité de la "
+            "population à confirmer avant cotation."
+        ),
+        "source": f'{profile["source"]} | {source}',
+    }
+
+
 def apply_profile(profile, annotation, context, criteria):
     """Assess the supported frequency subset under qualified inputs."""
     if not profile or not profile.get("thresholds"):
         return {}
-    values = _population_profile_values(profile, annotation, context)
+    selected = context.get("vcep_specification")
+    if selected and selected != _key(profile["id"], profile["version"]):
+        return {}
+    values = _population_profile_values(profile, annotation)
     if not values:
         return {}
     for code in ("BA1", "BS1"):
@@ -407,10 +445,12 @@ def apply_profile(profile, annotation, context, criteria):
             continue
         if code in profile.get("manual", []):
             return {}
-        if criteria.get(code, {}).get("status") == "applied":
+        status = criteria.get(code, {}).get("status")
+        if status in {"applied", "not_applicable"}:
             return {}
-        row = _population_row(code, profile, values)
-        if _level_allowed(profile, code, row["strength"]):
-            return {code: row}
-        return {}
+        if not _level_allowed(profile, code, _FREQUENCY_STRENGTH[code]):
+            return {}
+        if context.get("vcep_population_confirmed") is not True:
+            return {code: _proposal(code, profile, values)}
+        return {code: _population_row(code, profile, values)}
     return {}

@@ -1,12 +1,7 @@
 """Research ranking signals. Never write approximate points into ACMG rows."""
 
-LOSS = {
-    "stop_gained",
-    "frameshift_variant",
-    "splice_donor_variant",
-    "splice_acceptor_variant",
-    "start_lost",
-}
+from .exome_lof import LOSS, review
+
 LENGTH = {"inframe_insertion", "inframe_deletion", "stop_lost"}
 
 
@@ -49,30 +44,42 @@ def history(data):
     return 0
 
 
-def impact(context, terms, applied):
+def impact(context, ann, terms, applied):
+    if ann.get("projection_conflict"):
+        return "", 0, ""
     if terms & LOSS and "PVS1" not in applied:
-        if context.get("mechanism") == "LOF":
-            return "PVS1", 3, "Perte de fonction à confirmer pour l’indication"
-        return "PVS1", 1, "Conséquence tronquante ou jonction à examiner"
+        points, message = review(context, ann, terms)
+        return "PVS1", points, message
     if terms & LENGTH and "PM4" not in applied:
         return "PM4", 1, "Longueur protéique à vérifier"
     return "", 0, ""
+
+
+def prediction(ann, data, terms, applied, hints):
+    if (applied | hints.keys()) & {"PP3", "BP4", "PVS1"}:
+        return
+    if ann.get("projection_conflict"):
+        return
+    score = ann.get("spliceai")
+    if (
+        score is not None
+        and score >= 0.2
+        and ann.get("spliceai_applicable") is not False
+    ):
+        hints["PP3"] = (1, f"SpliceAI {score}, épissage à vérifier")
+        return
+    alpha = data.get("alpha") or ann.get("alphamissense")
+    if alpha and alpha >= 0.792 and "missense_variant" in terms:
+        hints["PP3"] = (1, f"AlphaMissense {alpha}, indice exploratoire")
 
 
 def signals(r, state, data, hits):
     ctx, ann = r["context"], r.get("annotation") or {}
     applied = {x["code"] for x in r["criteria"] if x["status"] == "applied"}
     terms = set(ann.get("consequence", "").split("&"))
-    code, weight, text = impact(ctx, terms, applied)
+    code, weight, text = impact(ctx, ann, terms, applied)
     hints = {code: (weight, text)} if code else {}
-    alpha = data.get("alpha") or ann.get("alphamissense")
-    if (
-        alpha
-        and alpha >= 0.792
-        and "missense_variant" in terms
-        and not applied & {"PP3", "BP4", "PVS1"}
-    ):
-        hints["PP3"] = (1, f"AlphaMissense {alpha}, indice exploratoire")
+    prediction(ann, data, terms, applied, hints)
     if state == "de novo possible" and not applied & {"PM6", "PS2"}:
         hints["PM6"] = (2, "Absent des génotypes parentaux, à confirmer")
     if hits and "PP4" not in applied:
@@ -104,6 +111,11 @@ def frequent(r, data):
     local_af = (data.get("internal") or {}).get("af")
     if data["common"] or (local_af is not None and local_af >= 0.01):
         return True
+    site = data.get("gnomad") or {}
+    for prefix, total in (("group_", 10000), ("", 50000)):
+        an = site.get(prefix + "an") or 0
+        if an >= total and site[prefix + "ac"] / an >= 0.01:
+            return True
     ann = r.get("annotation") or {}
     an = ann.get("population_an") or 0
     ac = ann.get("population_ac") or 0

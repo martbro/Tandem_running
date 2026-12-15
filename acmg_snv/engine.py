@@ -15,6 +15,7 @@ from .criteria import (
     INACTIVE, apply_overrides, assign_points, fill_records, is_generic_strength,
     note, signed_rows,
 )
+from .exome_splice import apply as apply_splice
 from .family import assess_family
 from .pm1_atlas import PM1Atlas
 from .screening import counts_mode, load_replications, screening
@@ -102,6 +103,7 @@ class Classifier:
 
     def classify(
         self, variant, context, annotation=None, overrides=None, ps3=None,
+        *, local_population=None, local_splice=None,
     ):
         context = prepare_context(context)
         if self.reference:
@@ -121,6 +123,12 @@ class Classifier:
         else:
             rows = self.annotations(variant, annotation)
         notes = add_predictions(variant, rows, self.resources.get("predictions", [])) if rows else []
+        if local_population and "gnomad" not in self.resources:
+            rows = [
+                row if any(k.startswith(("population_", "popmax_"))
+                           for k in row)
+                else local_population | row for row in rows
+            ]
         if rows and "gnomad" in self.resources:
             site, message = population(variant, self.resources["gnomad"])
             rows = [row if any(k.startswith(("population_", "popmax_")) for k in row)
@@ -128,6 +136,9 @@ class Classifier:
             notes.append(message)
         if rows:
             notes.extend(apply_tracks(self.tracks, self.track_release, variant, rows, self.resources))
+        if local_splice:
+            for row in rows:
+                apply_splice(row, local_splice)
         # Keep patient observations and manual overrides within their original indication.
         pasted = [annotation] if isinstance(annotation, dict) else annotation or []
         vep_only = bool(pasted) and all(row.get("source") == "VEP INFO/CSQ" for row in pasted)

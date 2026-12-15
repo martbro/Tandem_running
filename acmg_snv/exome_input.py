@@ -132,6 +132,8 @@ def alleles(stream, options, stats):
         for i, alt in enumerate(row[4].upper().split(","), 1):
             stats["alternatives"] += 1
             calls = [read_call(row, j, i) for j in indexes]
+            if calls[0] and "," in row[4]:
+                calls[0]["multi_record"] = num
             if calls[0] and not calls[0]["copies"]:
                 cause = "absent" if calls[0]["called"] else "missing_gt"
                 stats[cause] += 1

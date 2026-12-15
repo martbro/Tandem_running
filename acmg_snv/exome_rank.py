@@ -15,6 +15,7 @@ COLUMNS = (
     "allele",
     "partner",
     "phase",
+    "pair_support",
     "transcript",
     "effect",
     "protein",
@@ -37,6 +38,24 @@ COLUMNS = (
     "partner_score",
     "partner_classification",
     "tie",
+    "gnomad_ac",
+    "gnomad_an",
+    "gnomad_group",
+    "gnomad_group_ac",
+    "gnomad_group_an",
+    "gnomad_faf",
+    "gnomad_faf_group",
+    "gnomad_faf_an",
+    "gnomad_hom",
+    "exon",
+    "stop_residue",
+    "junction_distance",
+    "nmd",
+    "protein_fraction_lost",
+    "exon_skip",
+    "spliceai",
+    "spliceai_donor_loss",
+    "spliceai_source",
 )
 
 
@@ -46,8 +65,8 @@ def unpack(blob):
 
 def phase(a, b):
     parents = {a["origin"], b["origin"]}
-    if parents in ({"maternel"}, {"paternel"}):
-        return "cis"
+    same = parents in ({"maternel"}, {"paternel"})
+    opposite = parents == {"maternel", "paternel"}
     left, right = a["call"], b["call"]
     block = left.get("ps")
     if (
@@ -58,48 +77,139 @@ def phase(a, b):
     ):
         one = left["gt"].split("|").index(str(left["index"]))
         two = right["gt"].split("|").index(str(right["index"]))
+        if (one == two and opposite) or (one != two and same):
+            return "discordante"
         return "cis" if one == two else "trans phasé"
-    if parents == {"maternel", "paternel"}:
+    if same:
+        return "cis"
+    if opposite:
         return "trans parental compatible"
     return "inconnue"
+
+
+def pairing(a, b):
+    if a["allele"].split(":")[0] != b["allele"].split(":")[0]:
+        return
+    state = phase(a, b)
+    if state in {"cis", "discordante"} or a["allele"] == b["allele"]:
+        return
+    if a["allele"].split(":")[:2] != b["allele"].split(":")[:2]:
+        return state
+    ca, cb = a["call"], b["call"]
+    if (
+        ca.get("multi_record") is not None
+        and ca["multi_record"] == cb.get("multi_record")
+        and ca["gt"] == cb["gt"]
+        and ca["index"] != cb["index"]
+    ):
+        return "deux ALT du même génotype"
+
+
+def supported(r):
+    # A shared phenotype, panel or family is not two molecular signals.
+    if (r.get("score") or 0) > 0:
+        return True
+    keys = ("PVS1", "PM4", "PM1", "PP3", "PM5", "PS1", "assertion")
+    return any(r.get("weights", {}).get(k, 0) > 0 for k in keys)
+
+
+def pair_bonus(state):
+    return 1 + int(state != "inconnue")
 
 
 def pair_options(group):
     best = None
     for a, b in combinations(group, 2):
-        state = phase(a, b)
-        if state == "cis" or a["allele"] == b["allele"]:
+        state = pairing(a, b)
+        if not state:
             continue
-        if a["allele"].split(":")[:2] == b["allele"].split(":")[:2]:
-            ca, cb = a["call"], b["call"]
-            if ca["gt"] != cb["gt"] or ca["index"] == cb["index"]:
-                continue
-            state = "deux ALT du même génotype"
-        bonus = 2 if state != "inconnue" else 1
+        bonus = pair_bonus(state)
         score = max(a["priority"], b["priority"]) + bonus
-        key = (score, min(a["priority"], b["priority"]))
+        key = (
+            score,
+            state != "inconnue",
+            sum(map(supported, (a, b))),
+            min(a["priority"], b["priority"]),
+        )
         if best is None or key > best[0]:
             best = key, a, b, state, bonus
     return best
 
 
-def recessive_groups(db):
+def eligible_partner(r):
+    if r["quality"] or not r["transcript"] or not r["disease"]:
+        return False
+    if r["effect"] != "synonymous_variant":
+        return True
+    ann = r.get("annotation") or {}
+    return (
+        (ann.get("spliceai") or 0) >= 0.2
+        and ann.get("spliceai_applicable") is not False
+        and not ann.get("projection_conflict")
+    )
+
+
+def recessive_groups(db, keys=()):
     sql = """SELECT payload FROM candidates
         WHERE mode='AR' AND category='primary' AND heterozygous=1
-        AND priority>=0 ORDER BY priority DESC,allele"""
+        AND priority>=0"""
+    if keys:
+        marks = ",".join("?" for _ in keys)
+        sql += f""" AND gene IN (SELECT gene FROM candidates
+                    WHERE allele IN ({marks}))"""
     groups = defaultdict(list)
-    for (blob,) in db.execute(sql):
+    for (blob,) in db.execute(sql + " ORDER BY priority DESC,allele", keys):
         r = unpack(blob)
-        if r["quality"] or r["effect"] == "synonymous_variant":
+        if not eligible_partner(r):
             continue
         group = groups[r["gene"], r["disease"], r["transcript"]]
         group.append(r)
     return groups
 
 
-def pairs(db):
+def review_pairs(db, keys=()):
+    for group in recessive_groups(db, keys).values():
+        for a, b in combinations(group, 2):
+            if keys and a["allele"] not in keys and b["allele"] not in keys:
+                continue
+            state = pairing(a, b)
+            if not state and phase(a, b) != "discordante":
+                continue
+            yield {
+                "allele": a["allele"],
+                "partner": b["allele"],
+                "gene": a["gene"],
+                "disease": a["disease"],
+                "transcript": a["transcript"],
+                "phase": state or "discordante",
+                "pair_support": sum(map(supported, (a, b))),
+                "bonus": pair_bonus(state) if state else 0,
+            }
+
+
+def export_pairs(db, path):
+    with (path / "paires_ar.tsv").open(
+        "w", encoding="utf-8-sig", newline=""
+    ) as out:
+        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+        fields = (
+            "allele",
+            "partner",
+            "gene",
+            "disease",
+            "transcript",
+            "phase",
+            "pair_support",
+            "bonus",
+        )
+        writer.writerow(fields)
+        for row in review_pairs(db):
+            writer.writerow(display(row[key]) for key in fields)
+
+
+def grouped_pairs(groups):
     result = {}
-    for group in recessive_groups(db).values():
+    for group in groups:
         pair = pair_options(group)
         if pair:
             _, a, b, state, bonus = pair
@@ -139,7 +249,7 @@ def order(row):
 
 
 def ranked_cases(db):
-    grouped = pairs(db)
+    grouped = grouped_pairs(recessive_groups(db).values())
     sql = """SELECT allele,gene,disease,mode,priority,tie,base,category
              FROM candidates"""
     rows = []
@@ -147,9 +257,13 @@ def ranked_cases(db):
         rows.append(make_row(item, grouped))
         if rows[-1]["partner"]:
             rows.append(make_row(item, {}))
+    yield from distinct(sorted(rows, key=order))
+
+
+def distinct(rows):
     seen = set()
     counts = defaultdict(int)
-    for r in sorted(rows, key=order):
+    for r in rows:
         key = r["category"], r["allele"]
         if key in seen or (r["category"], r["partner"]) in seen:
             continue
@@ -174,19 +288,47 @@ def details(db, row):
     if row["partner"]:
         second = record(db, row, row["partner"])
         variants.append(second)
+        support = sum(map(supported, variants))
         for v in variants:
             pm3 = next(c for c in v["criteria"] if c["code"] == "PM3")
-            pm3["lead"] = "Second allèle candidat, phase " + row["phase"]
+            pm3["lead"] = (
+                f"Paire AR, phase {row['phase']}. Indice individuel pour "
+                f"{support}/2 allèles. Bonus de tri unique +{row['bonus']}, "
+                "sans attribution automatique de PM3."
+            )
             pm3["triage"] = row["bonus"]
     return variants
+
+
+def projection_fields(first):
+    ann = first.get("annotation", {})
+    meta = ann.get("transcript_geometry", {})
+    fields = meta.get("computed_lof", {})
+    return {
+        "exon": meta.get("exon_number"),
+        "stop_residue": meta.get(
+            "stop_residue", meta.get("first_lost_residue")
+        ),
+        "junction_distance": meta.get("last_junction_distance"),
+        "nmd": fields.get("nmd_region"),
+        "protein_fraction_lost": fields.get("protein_fraction_lost"),
+        "exon_skip": meta.get("exon_skip_prediction"),
+        "spliceai": ann.get("spliceai"),
+        "spliceai_donor_loss": ann.get("spliceai_donor_loss"),
+        "spliceai_source": ann.get("spliceai_source"),
+    }
 
 
 def summary(db, row):
     first = record(db, row, row["allele"])
     entry = {**first, **first["call"], **row}
+    entry.update(projection_fields(first))
+    site = first["observations"].get("gnomad") or {}
+    entry.update({"gnomad_" + k: v for k, v in site.items()})
     if row["bonus"]:
         entry["weights"]["paire"] = row["bonus"]
         other = record(db, row, row["partner"])
+        entry["pair_support"] = sum(map(supported, (first, other)))
         entry["partner_gt"] = other["call"]["gt"]
         for key in ("effect", "protein", "score", "classification"):
             entry["partner_" + key] = other.get(key)
