@@ -19,6 +19,7 @@ from .exome_rank import (
     summary,
     tabular,
     unpack,
+    write_pairs,
 )
 
 ALLOWED = {
@@ -112,6 +113,10 @@ def subset(rows, data):
 
 
 def page(db, rows, data):
+    if data.get("export_pairs"):
+        out = io.StringIO()
+        write_pairs(db, out)
+        return {"tsv": out.getvalue()}
     chosen = subset(rows, data)
     if data.get("export"):
         out = io.StringIO()

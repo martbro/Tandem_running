@@ -16,6 +16,7 @@ from .criteria import (
     note, signed_rows,
 )
 from .exome_splice import apply as apply_splice
+from .exome_vep import apply as apply_site
 from .family import assess_family
 from .pm1_atlas import PM1Atlas
 from .screening import counts_mode, load_replications, screening
@@ -103,7 +104,7 @@ class Classifier:
 
     def classify(
         self, variant, context, annotation=None, overrides=None, ps3=None,
-        *, local_population=None, local_splice=None,
+        *, local_population=None, local_splice=None, local_site=None,
     ):
         context = prepare_context(context)
         if self.reference:
@@ -136,9 +137,11 @@ class Classifier:
             notes.append(message)
         if rows:
             notes.extend(apply_tracks(self.tracks, self.track_release, variant, rows, self.resources))
-        if local_splice:
-            for row in rows:
+        for row in rows:
+            if local_splice:
                 apply_splice(row, local_splice)
+            if local_site:
+                apply_site(row, local_site)
         # Keep patient observations and manual overrides within their original indication.
         pasted = [annotation] if isinstance(annotation, dict) else annotation or []
         vep_only = bool(pasted) and all(row.get("source") == "VEP INFO/CSQ" for row in pasted)

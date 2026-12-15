@@ -90,7 +90,9 @@ def population_installers(sub):
     pop = sub.add_parser(
         "index-population", help="Indexer les VCF locaux gnomAD"
     )
-    pop.add_argument("inputs", nargs="+", help="VCF v4.1 ou répertoire")
+    pop.add_argument("inputs", nargs="*", help="VCF v4.1 ou v4.1.1, dossier")
+    pop.add_argument("--check", action="store_true", help="Noms et tailles")
+    pop.add_argument("--require-all", action="store_true", help="Exiger 24 VCF")
     pop.add_argument("--directory", default=default_folder())
     choice = pop.add_mutually_exclusive_group()
     choice.add_argument("--replace", action="store_true")

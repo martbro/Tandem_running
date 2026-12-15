@@ -6,6 +6,8 @@ import zlib
 from collections import defaultdict
 from itertools import combinations
 
+from .exome_review import review_fields
+
 COLUMNS = (
     "rank",
     "category",
@@ -44,6 +46,13 @@ COLUMNS = (
     "rmc_p",
     "uniprot_regions",
     "frequency_note",
+    "pvs1_review",
+    "comparators",
+    "reviewed_publications",
+    "varaico",
+    "revel",
+    "revel_source",
+    "gnomad_source",
     "gnomad_ac",
     "gnomad_an",
     "gnomad_group",
@@ -175,44 +184,79 @@ def recessive_groups(db, keys=()):
     return groups
 
 
-def review_pairs(db, keys=()):
-    for group in recessive_groups(db, keys).values():
+def combination(a, b, state):
+    return {
+        "allele": a["allele"],
+        "partner": b["allele"],
+        "gene": a["gene"],
+        "disease": a["disease"],
+        "transcript": a["transcript"],
+        "phase": state or "discordante",
+        "pair_support": sum(map(supported, (a, b))),
+        "bonus": pair_bonus(state) if state else 0,
+        "priority_a": a["priority"],
+        "priority_b": b["priority"],
+        "tie_sum": a["tie"] + b["tie"],
+    }
+
+
+def secondary_order(row):
+    a, b = row["priority_a"], row["priority_b"]
+    return (
+        not row["bonus"],
+        -row["pair_support"],
+        -row["bonus"],
+        -min(a, b),
+        -max(a, b),
+        -row["tie_sum"],
+        row["gene"], row["disease"], row["transcript"],
+        *sorted((row["allele"], row["partner"])),
+    )
+
+
+def alternatives(groups, keys=()):
+    for group in groups:
         for a, b in combinations(group, 2):
             if keys and a["allele"] not in keys and b["allele"] not in keys:
                 continue
             state = pairing(a, b)
-            if not state and phase(a, b) != "discordante":
-                continue
-            yield {
-                "allele": a["allele"],
-                "partner": b["allele"],
-                "gene": a["gene"],
-                "disease": a["disease"],
-                "transcript": a["transcript"],
-                "phase": state or "discordante",
-                "pair_support": sum(map(supported, (a, b))),
-                "bonus": pair_bonus(state) if state else 0,
-            }
+            if state or phase(a, b) == "discordante":
+                yield combination(a, b, state)
+
+
+def review_pairs(db, keys=()):
+    groups = recessive_groups(db, keys).values()
+    pairs = sorted(alternatives(groups, keys), key=secondary_order)
+    for i, row in enumerate(pairs, 1):
+        row["pair_rank"] = i if row["bonus"] and not keys else None
+        yield row
 
 
 def export_pairs(db, path):
     with (path / "paires_ar.tsv").open(
         "w", encoding="utf-8-sig", newline=""
     ) as out:
-        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
-        fields = (
-            "allele",
-            "partner",
-            "gene",
-            "disease",
-            "transcript",
-            "phase",
-            "pair_support",
-            "bonus",
-        )
-        writer.writerow(fields)
-        for row in review_pairs(db):
-            writer.writerow(display(row[key]) for key in fields)
+        write_pairs(db, out)
+
+
+def write_pairs(db, out):
+    writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+    fields = (
+        "pair_rank",
+        "priority_a",
+        "priority_b",
+        "allele",
+        "partner",
+        "gene",
+        "disease",
+        "transcript",
+        "phase",
+        "pair_support",
+        "bonus",
+    )
+    writer.writerow(fields)
+    for row in review_pairs(db):
+        writer.writerow(display(row[key]) for key in fields)
 
 
 def grouped_pairs(groups):
@@ -331,6 +375,7 @@ def summary(db, row):
     first = record(db, row, row["allele"])
     entry = {**first, **first["call"], **row}
     entry.update(projection_fields(first))
+    entry.update(review_fields(first))
     obs = first["observations"].get("missense") or {}
     entry["missense_reason"] = first["observations"].get("missense_reason")
     entry["rmc_oe"] = obs.get("rmc", {}).get("oe")

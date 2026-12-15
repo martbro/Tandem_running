@@ -12,6 +12,7 @@ from .exome_input import alleles, parse_options
 from .exome_missense import observations, support
 from .exome_predict import lookup
 from .exome_score import assessment, origin
+from .exome_review import loss_note, rescue
 from .exome_splice import lookup as splice_scores
 
 
@@ -78,13 +79,14 @@ def prepare_item(engine, resources, item, options, stats):
     state = "inconnu" if warnings else origin(calls, options)
     data = resources.lookup(a.key)
     site = resources.population.lookup(a)
-    data["gnomad"] = site
+    hide = getattr(resources, "hide_frequency", False)
+    data["gnomad"] = None if hide else site
     if site:
         stats["gnomad_hits"] += 1
     if warnings:
         stats["quality_flags"] += 1
     splice = splice_scores(resources.splice, a, line)
-    results = list(reports(engine, a, line, csq, site, splice))
+    results = list(reports(engine, a, line, csq, site, splice, hide))
     if not results:
         stats["unprojected"] += 1
         results = [
@@ -103,11 +105,14 @@ def enrich(engine, resources, a, report, data):
     ctx = report["context"]
     am = lookup(resources.alpha, a, ann, engine.pm1_atlas)
     obs = observations(engine.pm1_atlas.db, ann, ctx)
+    rescue_data = rescue(engine.pm1_atlas.db, ann, ctx)
     weight = resources.hpo_weights.get(ctx.get("gene"), 0.5)
     return dict(
         data,
         alpha=am,
         missense=obs,
+        rescue=rescue_data,
+        pvs1_review=loss_note(ann, rescue_data),
         missense_reason=support(obs, ctx),
         hpo_weight=weight if resources.hits.get(ctx.get("gene")) else 0,
     )
