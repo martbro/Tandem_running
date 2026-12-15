@@ -29,8 +29,12 @@ CLASSES = {
 }
 
 
-def parse(line, index):
-    if "CLNREVSTAT=reviewed_by_expert_panel;" not in line:
+EXPERT = "reviewed_by_expert_panel"
+MULTIPLE = "criteria_provided,_multiple_submitters,_no_conflicts"
+
+
+def parse(line, index, review=EXPERT):
+    if f"CLNREVSTAT={review};" not in line:
         return
     chrom, pos, _, ref, alt, _, filt, info = line.rstrip().split("\t", 7)
     if not chrom.isdigit() or filt not in (".", "PASS"):
@@ -48,7 +52,7 @@ def parse(line, index):
         or not int(data.get("ORIGIN", 0)) & 1
     ):
         return
-    if data["CLNREVSTAT"] == "reviewed_by_expert_panel":
+    if data["CLNREVSTAT"] == review:
         return a, gene.split(":")[0], label
 
 
@@ -62,13 +66,17 @@ def excluded(packets, folders):
     return keys, genes
 
 
-def select(vcf, packets, folders):
+def select(vcf, packets, folders, previous=None):
     keys, genes = excluded(packets, folders)
+    if previous:
+        for gene, a, b in json.loads(previous.read_text()):
+            keys.update([a, b])
+            genes.add(gene)
     index = intervals()
     groups = defaultdict(lambda: defaultdict(dict))
     with gzip.open(vcf, "rt", encoding="utf-8") as src:
         for line in src:
-            item = parse(line, index)
+            item = parse(line, index, MULTIPLE if previous else EXPERT)
             if item:
                 a, gene, label = item
                 if a.key not in keys and gene not in genes:
@@ -88,6 +96,20 @@ def matches(groups):
                 yield gene, a, b
 
 
+def selection(args):
+    groups = select(args.clinvar, args.packets, args.pairs, args.holdout)
+    if not args.holdout:
+        yield from matches(groups)
+        return
+    # Cap at one pair per unseen gene. Choose without using the ranks.
+    first = {}
+    for gene, a, b in matches(groups):
+        first.setdefault(gene, (gene, a, b))
+    order = sorted(first, key=lambda g: hashlib.sha256(g.encode()).digest())
+    for gene in order[:500]:
+        yield first[gene]
+
+
 def prepare(args):
     with closing(readonly_db(args.directory / "research.sqlite")) as db:
         sha = db.execute(
@@ -99,8 +121,7 @@ def prepare(args):
     if (args.folder / "spikes.db").exists():
         raise ValueError("Utiliser un dossier neuf.")
     rows, labels = {}, []
-    groups = select(args.clinvar, args.packets, args.pairs)
-    for gene, a, b in matches(groups):
+    for gene, a, b in selection(args):
         labels.append([gene, a.key, b.key])
         for item in (a, b):
             rows[item.key] = (item, "0/1", gene, [], [])
@@ -145,6 +166,7 @@ if __name__ == "__main__":
     p.add_argument("--clinvar", type=Path, required=True)
     p.add_argument("--packets", type=Path, required=True)
     p.add_argument("--pairs", type=Path, nargs=2, required=True)
+    p.add_argument("--holdout", type=Path, help="Previous controls.json")
     args = p.parse_args()
     prepare(args)
     print(json.dumps(run(args), indent=2))

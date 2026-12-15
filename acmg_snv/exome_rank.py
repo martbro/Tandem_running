@@ -38,6 +38,12 @@ COLUMNS = (
     "partner_score",
     "partner_classification",
     "tie",
+    "missense_tie",
+    "missense_reason",
+    "rmc_oe",
+    "rmc_p",
+    "uniprot_regions",
+    "frequency_note",
     "gnomad_ac",
     "gnomad_an",
     "gnomad_group",
@@ -137,6 +143,8 @@ def pair_options(group):
 
 
 def eligible_partner(r):
+    if r.get("priority", 0) < r.get("weights", {}).get("FAF_AR", 0):
+        return False
     if r["quality"] or not r["transcript"] or not r["disease"]:
         return False
     if r["effect"] != "synonymous_variant":
@@ -152,7 +160,7 @@ def eligible_partner(r):
 def recessive_groups(db, keys=()):
     sql = """SELECT payload FROM candidates
         WHERE mode='AR' AND category='primary' AND heterozygous=1
-        AND priority>=0"""
+        AND priority>=-0.5"""
     if keys:
         marks = ",".join("?" for _ in keys)
         sql += f""" AND gene IN (SELECT gene FROM candidates
@@ -323,6 +331,14 @@ def summary(db, row):
     first = record(db, row, row["allele"])
     entry = {**first, **first["call"], **row}
     entry.update(projection_fields(first))
+    obs = first["observations"].get("missense") or {}
+    entry["missense_reason"] = first["observations"].get("missense_reason")
+    entry["rmc_oe"] = obs.get("rmc", {}).get("oe")
+    entry["rmc_p"] = obs.get("rmc", {}).get("p")
+    entry["uniprot_regions"] = [
+        f"{f['accession']} {f['kind']} {f['start']}-{f['end']}"
+        for f in obs.get("features", [])
+    ]
     site = first["observations"].get("gnomad") or {}
     entry.update({"gnomad_" + k: v for k, v in site.items()})
     if row["bonus"]:

@@ -14,6 +14,7 @@ from catalogue.exome.evaluate import metrics
 from catalogue.exome.replay import (
     backgrounds,
     hpo_index,
+    scores,
     insert,
     site,
     targets,
@@ -41,9 +42,12 @@ def inject(base, targets, keys):
 
 
 def rank(rows, keys, gene, hits):
+    if isinstance(hits, set):
+        hits = dict.fromkeys(hits, 0.5)
+
     def weight(row):
         score, *rest = order(row)
-        return (score - (0.5 if row["gene"] in hits else 0), *rest)
+        return (score - hits.get(row["gene"], 0), *rest)
 
     for r in distinct(sorted(rows, key=weight)):
         if r["gene"] != gene or r["mode"] != "AR":
@@ -69,7 +73,7 @@ def run(folder, names, resources):
         if not name:
             continue
         rows = inject(base[name], spikes, [a, b])
-        hits = set().union(*(terms[t] for t in positive))
+        hits = scores(terms, positive)
         result.append(
             {
                 "plain": rank(rows, [a, b], gene, set()),

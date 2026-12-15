@@ -1,5 +1,7 @@
 """Research ranking signals. Never write approximate points into ACMG rows."""
 
+from .exome_missense import tie as missense_tie
+from .exome_frequency import adjustment
 from .exome_lof import LOSS, review
 
 LENGTH = {"inframe_insertion", "inframe_deletion", "stop_lost"}
@@ -83,7 +85,9 @@ def signals(r, state, data, hits):
     if state == "de novo possible" and not applied & {"PM6", "PS2"}:
         hints["PM6"] = (2, "Absent des génotypes parentaux, à confirmer")
     if hits and "PP4" not in applied:
-        hints["PP4"] = (0.5, "Recoupement HPO au niveau du gène")
+        weight = data.get("hpo_weight", 0.5)
+        label = "exact" if weight == 0.5 else "par ancêtre informatif"
+        hints["PP4"] = (weight, f"Recoupement HPO {label} au niveau du gène")
     for row in r["criteria"]:
         if row.get("comparator_candidates") and not applied & {"PS1", "PM5"}:
             hints[row["code"]] = (1, "Comparateur du panel à vérifier")
@@ -131,8 +135,7 @@ def bonuses(r, hints, data, calls, warnings, options):
     scores = {k: n for k, (n, _) in hints.items()}
     if not r.get("score") and history_score:
         scores["assertion"] = history_score
-    if frequent(r, data) and history_score <= 0 and (r.get("score") or 0) <= 0:
-        scores["fréquent"] = -4
+    scores.update(adjustment(r, data, frequent(r, data)))
     if warnings:
         scores["qualité"] = -2
     effect = (r.get("annotation") or {}).get("consequence", "")
@@ -175,7 +178,7 @@ def assessment(r, calls, state, warnings, data, hits, options):
     ctx, ann = r["context"], r.get("annotation") or {}
     hints = signals(r, state, data, hits)
     scores, tie = bonuses(r, hints, data, calls, warnings, options)
-    base = r.get("score")
+    base, extra = r.get("score"), missense_tie(r, data)
     return dict(
         **description(ctx, ann),
         score=base,
@@ -183,7 +186,8 @@ def assessment(r, calls, state, warnings, data, hits, options):
         provisional=r.get("provisional_classification"),
         status=r["status"],
         priority=(base or 0) + sum(scores.values()),
-        tie=tie_break(ann, tie, data),
+        tie=tie_break(ann, tie, data) + extra,
+        missense_tie=extra,
         weights=scores,
         hpo=hits,
         alerts=r.get("alerts", []),

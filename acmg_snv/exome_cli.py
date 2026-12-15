@@ -8,6 +8,7 @@ from contextlib import closing
 from pathlib import Path
 
 from .exome_compare import paired
+from .exome_hpo import install as install_hpo
 from .exome_data import default_folder, setup
 from .exome_population import build as build_population
 from .exome_predict import install as install_alpha
@@ -102,6 +103,10 @@ def population_installers(sub):
 
 def installers(sub):
     population_installers(sub)
+    hpo = sub.add_parser("index-hpo", help="Préparer la similarité HPO")
+    hpo.add_argument("--directory", default=default_folder())
+    hpo.add_argument("--ontology", help="Fichier hp.obo local")
+    hpo.set_defaults(run=install_hpo)
     install = sub.add_parser("setup-exome", help="Préparer ClinVar et HPO")
     install.add_argument("--directory", default=default_folder())
     install.add_argument("--hpo", help="genes_to_phenotype.txt local")

@@ -5,6 +5,7 @@ import operator
 
 from .criteria import note
 from .precompute import study_facts
+from .exome_vcep import apply_pp3
 
 GUIDE = "https://cspec.genome.network/cspec/ui/svi/doc/GN005?version=2.0"
 
@@ -12,20 +13,31 @@ GUIDE = "https://cspec.genome.network/cspec/ui/svi/doc/GN005?version=2.0"
 def evaluate_precomputed(report, ann, rows, allowed, db, policies):
     ctx = report["context"]
     exact = {m["key"] for m in report["vcep"]["matches"] if m["exact"]}
-    key = ctx.get("vcep_specification") or (next(iter(exact)) if len(exact) == 1 else None)
-    if key not in exact or key not in policies or ann.get("consequence") != "missense_variant":
+    key = ctx.get("vcep_specification")
+    if not key and len(exact) == 1:
+        key = next(iter(exact))
+    if key not in exact or key not in policies:
+        return
+    if ann.get("consequence") != "missense_variant":
         return
     policy = policies[key]
-    digests = {g.get("detail_sha256") for g in report["vcep"]["guidance"] if g["key"] == key and g["exact"]}
+    if "scope" in policy:
+        return apply_pp3(report, ann, rows, allowed, policy)
+    digests = {g.get("detail_sha256") for g in report["vcep"]["guidance"]
+               if g["key"] == key and g["exact"]}
     if digests != {policy["sha256"]}:
         return
-    facts = study_facts(db, ann, ctx, key) if db is not None and key == "GN005@2.0" else None
+    facts = None
+    if db is not None and key == "GN005@2.0":
+        facts = study_facts(db, ann, ctx, key)
+    apply_revel(ann, rows, allowed, facts, policy)
     if facts:
         report["precomputed_variables"] = facts
-    apply_revel(ann, rows, allowed, facts, policy)
-    if not facts:
-        return
-    publication = facts["study_url"]
+        study_population(rows, allowed, facts)
+        study_family(report, rows, allowed, facts)
+
+
+def study_population(rows, allowed, facts):
     record(rows, "PS3", None, allowed, facts["functional_review"] + " Le panel ne retient pas ces essais.",
            facts["population"]["source"], "published-functional-review", status="not_applied")
     pop = facts["population"]
@@ -44,6 +56,11 @@ def evaluate_precomputed(report, ann, rows, allowed, db, policies):
                    "Le panel documente pour cet allèle une pénétrance incomplète et des preuves pathogènes "
                    "contradictoires. La fréquence élevée seule ne justifie pas une conclusion bénigne.",
                    pop["source"], "hearing-loss-frequency-exception", status="not_applied")
+
+
+def study_family(report, rows, allowed, facts):
+    ctx = report["context"]
+    publication = facts["study_url"]
     if (rows["PS4"]["status"] == "applied" and
             rows["PS4"]["evidence_ids"] != [facts["ps4_evidence_id"]]):
         report["alerts"].append("PP1/PM3 : vérifier le recoupement des cas avec la preuve PS4 fournie.")

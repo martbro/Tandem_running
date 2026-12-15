@@ -58,6 +58,8 @@ function explain(r,body = el("body")) {
     " · DP " + (r.call.dp ?? "—") + " · GQ " + (r.call.gq ?? "—") +
     " · Fraction allélique " + (r.call.vaf?.toFixed(3) ?? "—")));
   population(body,r.observations.gnomad);
+  if (r.frequency_note) body.append(node("p",r.frequency_note));
+  missense(body,r);
   projection(body,r.annotation);
   if (r.hpo.length) body.append(node("p", "HPO · " + r.hpo.join(", ")));
   for (const message of [...r.quality,...r.alerts])
@@ -77,6 +79,19 @@ function sources(body,r) {
   if (r.literature.length) evidence.append(node("p",
     "Varaico · " + r.literature.map(link=>link.url).join(" ")));
   body.append(evidence);
+}
+
+function missense(body,r) {
+  const obs = r.observations.missense;
+  if (!obs) return;
+  const lines = obs.features.map(f=>f.accession + " · " + f.kind + " " +
+    f.start + "–" + f.end + " " + (f.note || ""));
+  const x = obs.rmc;
+  if (x.oe != null) lines.push("gnomAD RMC v2.1.1 · " + x.start + "–" +
+    x.end + " · O/E " + x.oe + " · p " + x.p);
+  if (r.missense_tie) lines.push("Départage uniquement · " +
+    r.observations.missense_reason + " · +" + r.missense_tie);
+  body.append(node("p",lines.join(" · ")));
 }
 
 function projection(body,ann) {
@@ -221,6 +236,7 @@ function showStats(s) {
     (s.quality_flags || 0) + " avec alerte qualité",
     (s.missing_gt || 0) + " génotypes manquants",
     s.public_index ? "ClinVar et HPO chargés" : "Index complémentaire absent",
+    s.ontology ? "Similarité HPO active" : "Sans similarité HPO",
     s.alpha_index ? "AlphaMissense chargé" : "Sans index AlphaMissense",
     "gnomAD · " +
       Object.values(s.gnomad.files).filter(f=>!f.extract).length +

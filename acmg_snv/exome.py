@@ -7,7 +7,9 @@ from contextlib import closing
 
 from .exome_data import Research, default_folder
 from .exome_effects import reports
+from .exome_frequency import frequency_note
 from .exome_input import alleles, parse_options
+from .exome_missense import observations, support
 from .exome_predict import lookup
 from .exome_score import assessment, origin
 from .exome_splice import lookup as splice_scores
@@ -96,16 +98,32 @@ def prepare_item(engine, resources, item, options, stats):
     return state, data, results
 
 
+def enrich(engine, resources, a, report, data):
+    ann = report.get("annotation") or {}
+    ctx = report["context"]
+    am = lookup(resources.alpha, a, ann, engine.pm1_atlas)
+    obs = observations(engine.pm1_atlas.db, ann, ctx)
+    weight = resources.hpo_weights.get(ctx.get("gene"), 0.5)
+    return dict(
+        data,
+        alpha=am,
+        missense=obs,
+        missense_reason=support(obs, ctx),
+        hpo_weight=weight if resources.hits.get(ctx.get("gene")) else 0,
+    )
+
+
 def evaluate(db, engine, resources, item, options, stats):
     a, calls, warnings, _, _ = item
     state, data, results = prepare_item(engine, resources, item, options, stats)
     for report in results:
         gene = report["context"].get("gene")
         hits = resources.hits.get(gene, [])
-        ann = report.get("annotation") or {}
-        am = lookup(resources.alpha, a, ann, engine.pm1_atlas)
-        values = dict(data, alpha=am)
+        values = enrich(engine, resources, a, report, data)
         r = assessment(report, calls, state, warnings, values, hits, options)
+        r["frequency_note"] = frequency_note(
+            r["mode"], r["weights"], values.get("gnomad")
+        )
         r.update(
             allele=a.key,
             kind=a.kind,
@@ -121,15 +139,15 @@ def evaluate(db, engine, resources, item, options, stats):
 
 def analyze(db, engine, stream, settings, progress=None, provider=Research):
     options = parse_options(settings)
-    stats = Counter()
+    stats = Counter(internal=bool(settings.get("internal")))
     create(db)
     folder = settings.get("directory") or default_folder()
-    internal = settings.get("internal")
-    with closing(provider(folder, options["hpo"], internal)) as resources:
+    source = provider(folder, options["hpo"], settings.get("internal"))
+    with closing(source) as resources:
         stats["public_index"] = bool(resources.db)
         stats["alpha_index"] = bool(resources.alpha)
-        stats["internal"] = bool(internal)
         stats["gnomad"] = resources.population.status
+        stats["ontology"] = resources.ontology
         if resources.splice:
             stats["spliceai"] = list(
                 resources.splice.execute("SELECT * FROM source")

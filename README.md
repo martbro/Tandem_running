@@ -8,6 +8,12 @@ nécessaires à l’exécution.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
+La version 0.11.0 affine le tri par fréquence et le départage des faux-sens.
+Elle ajoute seize profils partiels PP3 et une similarité HPO facultative
+avec `index-hpo`. Sur 487 gènes supplémentaires, 392 cibles P/LP figurent
+dans les 50 premiers rangs, contre 389 auparavant.
+[Protocole, résultats et limites](catalogue/exome/calibration-0.11.0.md)
+
 La version 0.10.0 ajoute la comparaison du tri avec et sans index gnomAD,
 la revue des paires récessives alternatives et sept profils partiels de
 cardiomyopathie supplémentaires.
