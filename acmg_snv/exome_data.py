@@ -13,10 +13,12 @@ import urllib.request
 from contextlib import closing
 from pathlib import Path
 
+from . import exome_hpo
 from .annotations import readonly_db
 from .exome_population import Population
 
 SOURCES = {
+    "ontology": "https://purl.obolibrary.org/obo/hp.obo",
     "hpo": "https://purl.obolibrary.org/obo/hp/hpoa/genes_to_phenotype.txt",
     "clinvar": (
         "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz"
@@ -143,9 +145,24 @@ class Research:
         bundle = Path(__file__).with_name("data") / "common-grch38.txt.gz"
         with gzip.open(bundle, "rt") as src:
             self.common = frozenset(line.strip() for line in src)
-        self.hits = {}
-        if terms and not self.db:
+        self.hits, self.hpo_weights, self.ontology = {}, {}, None
+        try:
+            self.phenotypes(Path(folder), terms)
+        except Exception:
+            self.close()
+            raise
+
+    def phenotypes(self, folder, terms):
+        path = folder / exome_hpo.NAME
+        if not terms:
+            return
+        if not self.db:
             raise ValueError("Installer les associations HPO avec setup-exome.")
+        if path.is_file():
+            with closing(readonly_db(path)) as db:
+                self.ontology = exome_hpo.status(db, self.db)
+                self.hits, self.hpo_weights = exome_hpo.lookup(db, terms)
+            return
         for term in sorted(terms):
             query = "SELECT DISTINCT gene FROM hpo WHERE term=?"
             for (gene,) in self.db.execute(query, (term,)):

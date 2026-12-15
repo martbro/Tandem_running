@@ -1,0 +1,1184 @@
+{
+  "single_exact": {
+    "all": {
+      "plain": {
+        "cases": 3357,
+        "mrr": 0.1114,
+        "outside_primary": 79,
+        "median_rank_when_ranked": 42.0,
+        "hits": {
+          "1": 166,
+          "5": 586,
+          "10": 880,
+          "20": 888,
+          "50": 2431,
+          "100": 2755
+        },
+        "same_gene_top50": 2431
+      },
+      "hpo": {
+        "cases": 3357,
+        "mrr": 0.1324,
+        "outside_primary": 79,
+        "median_rank_when_ranked": 36.0,
+        "hits": {
+          "1": 166,
+          "5": 688,
+          "10": 884,
+          "20": 891,
+          "50": 2759,
+          "100": 2861
+        },
+        "same_gene_top50": 2759
+      }
+    },
+    "collision": 2,
+    "background": {
+      "HG001": {
+        "plain": {
+          "cases": 847,
+          "mrr": 0.0943,
+          "outside_primary": 24,
+          "median_rank_when_ranked": 42,
+          "hits": {
+            "1": 46,
+            "5": 46,
+            "10": 226,
+            "20": 228,
+            "50": 689,
+            "100": 698
+          },
+          "same_gene_top50": 689
+        },
+        "hpo": {
+          "cases": 847,
+          "mrr": 0.1026,
+          "outside_primary": 24,
+          "median_rank_when_ranked": 36,
+          "hits": {
+            "1": 46,
+            "5": 46,
+            "10": 226,
+            "20": 229,
+            "50": 704,
+            "100": 725
+          },
+          "same_gene_top50": 704
+        }
+      },
+      "HG003": {
+        "plain": {
+          "cases": 824,
+          "mrr": 0.0918,
+          "outside_primary": 20,
+          "median_rank_when_ranked": 52.0,
+          "hits": {
+            "1": 31,
+            "5": 103,
+            "10": 214,
+            "20": 214,
+            "50": 379,
+            "100": 648
+          },
+          "same_gene_top50": 379
+        },
+        "hpo": {
+          "cases": 824,
+          "mrr": 0.1252,
+          "outside_primary": 20,
+          "median_rank_when_ranked": 46.0,
+          "hits": {
+            "1": 31,
+            "5": 198,
+            "10": 212,
+            "20": 214,
+            "50": 640,
+            "100": 674
+          },
+          "same_gene_top50": 640
+        }
+      },
+      "HG005": {
+        "plain": {
+          "cases": 872,
+          "mrr": 0.1384,
+          "outside_primary": 17,
+          "median_rank_when_ranked": 45,
+          "hits": {
+            "1": 47,
+            "5": 226,
+            "10": 226,
+            "20": 230,
+            "50": 702,
+            "100": 731
+          },
+          "same_gene_top50": 702
+        },
+        "hpo": {
+          "cases": 872,
+          "mrr": 0.1649,
+          "outside_primary": 17,
+          "median_rank_when_ranked": 36,
+          "hits": {
+            "1": 47,
+            "5": 228,
+            "10": 229,
+            "20": 230,
+            "50": 732,
+            "100": 754
+          },
+          "same_gene_top50": 732
+        }
+      },
+      "HG007": {
+        "plain": {
+          "cases": 814,
+          "mrr": 0.12,
+          "outside_primary": 18,
+          "median_rank_when_ranked": 40.0,
+          "hits": {
+            "1": 42,
+            "5": 211,
+            "10": 214,
+            "20": 216,
+            "50": 661,
+            "100": 678
+          },
+          "same_gene_top50": 661
+        },
+        "hpo": {
+          "cases": 814,
+          "mrr": 0.1362,
+          "outside_primary": 18,
+          "median_rank_when_ranked": 31.0,
+          "hits": {
+            "1": 42,
+            "5": 216,
+            "10": 217,
+            "20": 218,
+            "50": 683,
+            "100": 708
+          },
+          "same_gene_top50": 683
+        }
+      }
+    },
+    "kind": {
+      "MNV": {
+        "plain": {
+          "cases": 11,
+          "mrr": 0.0966,
+          "outside_primary": 0,
+          "median_rank_when_ranked": 630,
+          "hits": {
+            "1": 1,
+            "5": 1,
+            "10": 1,
+            "20": 1,
+            "50": 3,
+            "100": 3
+          },
+          "same_gene_top50": 3
+        },
+        "hpo": {
+          "cases": 11,
+          "mrr": 0.0979,
+          "outside_primary": 0,
+          "median_rank_when_ranked": 597,
+          "hits": {
+            "1": 1,
+            "5": 1,
+            "10": 1,
+            "20": 1,
+            "50": 3,
+            "100": 4
+          },
+          "same_gene_top50": 3
+        }
+      },
+      "SNV": {
+        "plain": {
+          "cases": 2317,
+          "mrr": 0.0939,
+          "outside_primary": 47,
+          "median_rank_when_ranked": 42.0,
+          "hits": {
+            "1": 80,
+            "5": 346,
+            "10": 566,
+            "20": 567,
+            "50": 1546,
+            "100": 1845
+          },
+          "same_gene_top50": 1546
+        },
+        "hpo": {
+          "cases": 2317,
+          "mrr": 0.1156,
+          "outside_primary": 47,
+          "median_rank_when_ranked": 37.0,
+          "hits": {
+            "1": 80,
+            "5": 426,
+            "10": 562,
+            "20": 566,
+            "50": 1848,
+            "100": 1935
+          },
+          "same_gene_top50": 1848
+        }
+      },
+      "indel": {
+        "plain": {
+          "cases": 1029,
+          "mrr": 0.1508,
+          "outside_primary": 32,
+          "median_rank_when_ranked": 37,
+          "hits": {
+            "1": 85,
+            "5": 239,
+            "10": 313,
+            "20": 320,
+            "50": 882,
+            "100": 907
+          },
+          "same_gene_top50": 882
+        },
+        "hpo": {
+          "cases": 1029,
+          "mrr": 0.1707,
+          "outside_primary": 32,
+          "median_rank_when_ranked": 34,
+          "hits": {
+            "1": 85,
+            "5": 261,
+            "10": 321,
+            "20": 324,
+            "50": 908,
+            "100": 922
+          },
+          "same_gene_top50": 908
+        }
+      }
+    },
+    "gt": {
+      "0/1": {
+        "plain": {
+          "cases": 2363,
+          "mrr": 0.0575,
+          "outside_primary": 40,
+          "median_rank_when_ranked": 44,
+          "hits": {
+            "1": 78,
+            "5": 127,
+            "10": 149,
+            "20": 151,
+            "50": 1663,
+            "100": 1912
+          },
+          "same_gene_top50": 1663
+        },
+        "hpo": {
+          "cases": 2363,
+          "mrr": 0.0621,
+          "outside_primary": 40,
+          "median_rank_when_ranked": 38,
+          "hits": {
+            "1": 78,
+            "5": 135,
+            "10": 151,
+            "20": 152,
+            "50": 1910,
+            "100": 1930
+          },
+          "same_gene_top50": 1910
+        }
+      },
+      "1/1": {
+        "plain": {
+          "cases": 994,
+          "mrr": 0.2393,
+          "outside_primary": 39,
+          "median_rank_when_ranked": 6,
+          "hits": {
+            "1": 88,
+            "5": 459,
+            "10": 731,
+            "20": 737,
+            "50": 768,
+            "100": 843
+          },
+          "same_gene_top50": 768
+        },
+        "hpo": {
+          "cases": 994,
+          "mrr": 0.2996,
+          "outside_primary": 39,
+          "median_rank_when_ranked": 4,
+          "hits": {
+            "1": 88,
+            "5": 553,
+            "10": 733,
+            "20": 739,
+            "50": 849,
+            "100": 931
+          },
+          "same_gene_top50": 849
+        }
+      }
+    }
+  },
+  "single_semantic": {
+    "all": {
+      "plain": {
+        "cases": 3357,
+        "mrr": 0.1114,
+        "outside_primary": 79,
+        "median_rank_when_ranked": 42.0,
+        "hits": {
+          "1": 166,
+          "5": 586,
+          "10": 880,
+          "20": 888,
+          "50": 2431,
+          "100": 2755
+        },
+        "same_gene_top50": 2431
+      },
+      "hpo": {
+        "cases": 3357,
+        "mrr": 0.1325,
+        "outside_primary": 79,
+        "median_rank_when_ranked": 36.0,
+        "hits": {
+          "1": 166,
+          "5": 688,
+          "10": 884,
+          "20": 891,
+          "50": 2759,
+          "100": 2861
+        },
+        "same_gene_top50": 2759
+      }
+    },
+    "collision": 2,
+    "background": {
+      "HG001": {
+        "plain": {
+          "cases": 847,
+          "mrr": 0.0943,
+          "outside_primary": 24,
+          "median_rank_when_ranked": 42,
+          "hits": {
+            "1": 46,
+            "5": 46,
+            "10": 226,
+            "20": 228,
+            "50": 689,
+            "100": 698
+          },
+          "same_gene_top50": 689
+        },
+        "hpo": {
+          "cases": 847,
+          "mrr": 0.1026,
+          "outside_primary": 24,
+          "median_rank_when_ranked": 36,
+          "hits": {
+            "1": 46,
+            "5": 46,
+            "10": 226,
+            "20": 229,
+            "50": 704,
+            "100": 725
+          },
+          "same_gene_top50": 704
+        }
+      },
+      "HG003": {
+        "plain": {
+          "cases": 824,
+          "mrr": 0.0918,
+          "outside_primary": 20,
+          "median_rank_when_ranked": 52.0,
+          "hits": {
+            "1": 31,
+            "5": 103,
+            "10": 214,
+            "20": 214,
+            "50": 379,
+            "100": 648
+          },
+          "same_gene_top50": 379
+        },
+        "hpo": {
+          "cases": 824,
+          "mrr": 0.1252,
+          "outside_primary": 20,
+          "median_rank_when_ranked": 46.0,
+          "hits": {
+            "1": 31,
+            "5": 198,
+            "10": 212,
+            "20": 214,
+            "50": 640,
+            "100": 674
+          },
+          "same_gene_top50": 640
+        }
+      },
+      "HG005": {
+        "plain": {
+          "cases": 872,
+          "mrr": 0.1384,
+          "outside_primary": 17,
+          "median_rank_when_ranked": 45,
+          "hits": {
+            "1": 47,
+            "5": 226,
+            "10": 226,
+            "20": 230,
+            "50": 702,
+            "100": 731
+          },
+          "same_gene_top50": 702
+        },
+        "hpo": {
+          "cases": 872,
+          "mrr": 0.1649,
+          "outside_primary": 17,
+          "median_rank_when_ranked": 36,
+          "hits": {
+            "1": 47,
+            "5": 228,
+            "10": 229,
+            "20": 230,
+            "50": 732,
+            "100": 754
+          },
+          "same_gene_top50": 732
+        }
+      },
+      "HG007": {
+        "plain": {
+          "cases": 814,
+          "mrr": 0.12,
+          "outside_primary": 18,
+          "median_rank_when_ranked": 40.0,
+          "hits": {
+            "1": 42,
+            "5": 211,
+            "10": 214,
+            "20": 216,
+            "50": 661,
+            "100": 678
+          },
+          "same_gene_top50": 661
+        },
+        "hpo": {
+          "cases": 814,
+          "mrr": 0.1361,
+          "outside_primary": 18,
+          "median_rank_when_ranked": 31.0,
+          "hits": {
+            "1": 42,
+            "5": 216,
+            "10": 217,
+            "20": 218,
+            "50": 683,
+            "100": 708
+          },
+          "same_gene_top50": 683
+        }
+      }
+    },
+    "kind": {
+      "MNV": {
+        "plain": {
+          "cases": 11,
+          "mrr": 0.0966,
+          "outside_primary": 0,
+          "median_rank_when_ranked": 630,
+          "hits": {
+            "1": 1,
+            "5": 1,
+            "10": 1,
+            "20": 1,
+            "50": 3,
+            "100": 3
+          },
+          "same_gene_top50": 3
+        },
+        "hpo": {
+          "cases": 11,
+          "mrr": 0.0979,
+          "outside_primary": 0,
+          "median_rank_when_ranked": 597,
+          "hits": {
+            "1": 1,
+            "5": 1,
+            "10": 1,
+            "20": 1,
+            "50": 3,
+            "100": 4
+          },
+          "same_gene_top50": 3
+        }
+      },
+      "SNV": {
+        "plain": {
+          "cases": 2317,
+          "mrr": 0.0939,
+          "outside_primary": 47,
+          "median_rank_when_ranked": 42.0,
+          "hits": {
+            "1": 80,
+            "5": 346,
+            "10": 566,
+            "20": 567,
+            "50": 1546,
+            "100": 1845
+          },
+          "same_gene_top50": 1546
+        },
+        "hpo": {
+          "cases": 2317,
+          "mrr": 0.1156,
+          "outside_primary": 47,
+          "median_rank_when_ranked": 37.0,
+          "hits": {
+            "1": 80,
+            "5": 426,
+            "10": 562,
+            "20": 566,
+            "50": 1848,
+            "100": 1935
+          },
+          "same_gene_top50": 1848
+        }
+      },
+      "indel": {
+        "plain": {
+          "cases": 1029,
+          "mrr": 0.1508,
+          "outside_primary": 32,
+          "median_rank_when_ranked": 37,
+          "hits": {
+            "1": 85,
+            "5": 239,
+            "10": 313,
+            "20": 320,
+            "50": 882,
+            "100": 907
+          },
+          "same_gene_top50": 882
+        },
+        "hpo": {
+          "cases": 1029,
+          "mrr": 0.1707,
+          "outside_primary": 32,
+          "median_rank_when_ranked": 34,
+          "hits": {
+            "1": 85,
+            "5": 261,
+            "10": 321,
+            "20": 324,
+            "50": 908,
+            "100": 922
+          },
+          "same_gene_top50": 908
+        }
+      }
+    },
+    "gt": {
+      "0/1": {
+        "plain": {
+          "cases": 2363,
+          "mrr": 0.0575,
+          "outside_primary": 40,
+          "median_rank_when_ranked": 44,
+          "hits": {
+            "1": 78,
+            "5": 127,
+            "10": 149,
+            "20": 151,
+            "50": 1663,
+            "100": 1912
+          },
+          "same_gene_top50": 1663
+        },
+        "hpo": {
+          "cases": 2363,
+          "mrr": 0.0621,
+          "outside_primary": 40,
+          "median_rank_when_ranked": 38,
+          "hits": {
+            "1": 78,
+            "5": 135,
+            "10": 151,
+            "20": 152,
+            "50": 1910,
+            "100": 1930
+          },
+          "same_gene_top50": 1910
+        }
+      },
+      "1/1": {
+        "plain": {
+          "cases": 994,
+          "mrr": 0.2393,
+          "outside_primary": 39,
+          "median_rank_when_ranked": 6,
+          "hits": {
+            "1": 88,
+            "5": 459,
+            "10": 731,
+            "20": 737,
+            "50": 768,
+            "100": 843
+          },
+          "same_gene_top50": 768
+        },
+        "hpo": {
+          "cases": 994,
+          "mrr": 0.2996,
+          "outside_primary": 39,
+          "median_rank_when_ranked": 4,
+          "hits": {
+            "1": 88,
+            "5": 553,
+            "10": 733,
+            "20": 739,
+            "50": 849,
+            "100": 931
+          },
+          "same_gene_top50": 849
+        }
+      }
+    }
+  },
+  "calibration_exact": {
+    "collision": 0,
+    "reviewable": 47,
+    "genes": 33,
+    "pmids": 33,
+    "all": {
+      "plain": {
+        "cases": 48,
+        "mrr": 0.1786,
+        "outside_primary": 2,
+        "median_rank_when_ranked": 6.0,
+        "hits": {
+          "1": 2,
+          "5": 16,
+          "10": 39,
+          "20": 40,
+          "50": 42,
+          "100": 45
+        }
+      },
+      "hpo": {
+        "cases": 48,
+        "mrr": 0.2147,
+        "outside_primary": 2,
+        "median_rank_when_ranked": 5.0,
+        "hits": {
+          "1": 2,
+          "5": 31,
+          "10": 40,
+          "20": 42,
+          "50": 46,
+          "100": 46
+        }
+      }
+    },
+    "background": {
+      "HG004": {
+        "plain": {
+          "cases": 31,
+          "mrr": 0.1331,
+          "outside_primary": 1,
+          "median_rank_when_ranked": 7.0,
+          "hits": {
+            "1": 0,
+            "5": 8,
+            "10": 24,
+            "20": 25,
+            "50": 26,
+            "100": 29
+          }
+        },
+        "hpo": {
+          "cases": 31,
+          "mrr": 0.1718,
+          "outside_primary": 1,
+          "median_rank_when_ranked": 5.0,
+          "hits": {
+            "1": 0,
+            "5": 17,
+            "10": 24,
+            "20": 26,
+            "50": 30,
+            "100": 30
+          }
+        }
+      },
+      "HG006": {
+        "plain": {
+          "cases": 17,
+          "mrr": 0.2615,
+          "outside_primary": 1,
+          "median_rank_when_ranked": 5.5,
+          "hits": {
+            "1": 2,
+            "5": 8,
+            "10": 15,
+            "20": 15,
+            "50": 16,
+            "100": 16
+          }
+        },
+        "hpo": {
+          "cases": 17,
+          "mrr": 0.2928,
+          "outside_primary": 1,
+          "median_rank_when_ranked": 4.5,
+          "hits": {
+            "1": 2,
+            "5": 14,
+            "10": 16,
+            "20": 16,
+            "50": 16,
+            "100": 16
+          }
+        }
+      }
+    }
+  },
+  "calibration_semantic": {
+    "collision": 0,
+    "reviewable": 47,
+    "genes": 33,
+    "pmids": 33,
+    "all": {
+      "plain": {
+        "cases": 48,
+        "mrr": 0.1786,
+        "outside_primary": 2,
+        "median_rank_when_ranked": 6.0,
+        "hits": {
+          "1": 2,
+          "5": 16,
+          "10": 39,
+          "20": 40,
+          "50": 42,
+          "100": 45
+        }
+      },
+      "hpo": {
+        "cases": 48,
+        "mrr": 0.2147,
+        "outside_primary": 2,
+        "median_rank_when_ranked": 5.0,
+        "hits": {
+          "1": 2,
+          "5": 31,
+          "10": 40,
+          "20": 42,
+          "50": 46,
+          "100": 46
+        }
+      }
+    },
+    "background": {
+      "HG004": {
+        "plain": {
+          "cases": 31,
+          "mrr": 0.1331,
+          "outside_primary": 1,
+          "median_rank_when_ranked": 7.0,
+          "hits": {
+            "1": 0,
+            "5": 8,
+            "10": 24,
+            "20": 25,
+            "50": 26,
+            "100": 29
+          }
+        },
+        "hpo": {
+          "cases": 31,
+          "mrr": 0.1718,
+          "outside_primary": 1,
+          "median_rank_when_ranked": 5.0,
+          "hits": {
+            "1": 0,
+            "5": 17,
+            "10": 24,
+            "20": 26,
+            "50": 30,
+            "100": 30
+          }
+        }
+      },
+      "HG006": {
+        "plain": {
+          "cases": 17,
+          "mrr": 0.2615,
+          "outside_primary": 1,
+          "median_rank_when_ranked": 5.5,
+          "hits": {
+            "1": 2,
+            "5": 8,
+            "10": 15,
+            "20": 15,
+            "50": 16,
+            "100": 16
+          }
+        },
+        "hpo": {
+          "cases": 17,
+          "mrr": 0.2928,
+          "outside_primary": 1,
+          "median_rank_when_ranked": 4.5,
+          "hits": {
+            "1": 2,
+            "5": 14,
+            "10": 16,
+            "20": 16,
+            "50": 16,
+            "100": 16
+          }
+        }
+      }
+    }
+  },
+  "replication_exact": {
+    "collision": 0,
+    "reviewable": 84,
+    "genes": 47,
+    "pmids": 78,
+    "all": {
+      "plain": {
+        "cases": 91,
+        "mrr": 0.1574,
+        "outside_primary": 12,
+        "median_rank_when_ranked": 6,
+        "hits": {
+          "1": 4,
+          "5": 21,
+          "10": 65,
+          "20": 66,
+          "50": 67,
+          "100": 77
+        }
+      },
+      "hpo": {
+        "cases": 91,
+        "mrr": 0.1947,
+        "outside_primary": 12,
+        "median_rank_when_ranked": 5,
+        "hits": {
+          "1": 4,
+          "5": 59,
+          "10": 66,
+          "20": 67,
+          "50": 76,
+          "100": 78
+        }
+      }
+    },
+    "background": {
+      "HG004": {
+        "plain": {
+          "cases": 46,
+          "mrr": 0.1479,
+          "outside_primary": 2,
+          "median_rank_when_ranked": 6.5,
+          "hits": {
+            "1": 1,
+            "5": 6,
+            "10": 38,
+            "20": 39,
+            "50": 39,
+            "100": 43
+          }
+        },
+        "hpo": {
+          "cases": 46,
+          "mrr": 0.2,
+          "outside_primary": 2,
+          "median_rank_when_ranked": 5.0,
+          "hits": {
+            "1": 1,
+            "5": 32,
+            "10": 39,
+            "20": 39,
+            "50": 42,
+            "100": 43
+          }
+        }
+      },
+      "HG006": {
+        "plain": {
+          "cases": 45,
+          "mrr": 0.1671,
+          "outside_primary": 10,
+          "median_rank_when_ranked": 6,
+          "hits": {
+            "1": 3,
+            "5": 15,
+            "10": 27,
+            "20": 27,
+            "50": 28,
+            "100": 34
+          }
+        },
+        "hpo": {
+          "cases": 45,
+          "mrr": 0.1893,
+          "outside_primary": 10,
+          "median_rank_when_ranked": 5,
+          "hits": {
+            "1": 3,
+            "5": 27,
+            "10": 27,
+            "20": 28,
+            "50": 34,
+            "100": 35
+          }
+        }
+      }
+    }
+  },
+  "replication_semantic": {
+    "collision": 0,
+    "reviewable": 84,
+    "genes": 47,
+    "pmids": 78,
+    "all": {
+      "plain": {
+        "cases": 91,
+        "mrr": 0.1574,
+        "outside_primary": 12,
+        "median_rank_when_ranked": 6,
+        "hits": {
+          "1": 4,
+          "5": 21,
+          "10": 65,
+          "20": 66,
+          "50": 67,
+          "100": 77
+        }
+      },
+      "hpo": {
+        "cases": 91,
+        "mrr": 0.1947,
+        "outside_primary": 12,
+        "median_rank_when_ranked": 5,
+        "hits": {
+          "1": 4,
+          "5": 59,
+          "10": 66,
+          "20": 67,
+          "50": 76,
+          "100": 78
+        }
+      }
+    },
+    "background": {
+      "HG004": {
+        "plain": {
+          "cases": 46,
+          "mrr": 0.1479,
+          "outside_primary": 2,
+          "median_rank_when_ranked": 6.5,
+          "hits": {
+            "1": 1,
+            "5": 6,
+            "10": 38,
+            "20": 39,
+            "50": 39,
+            "100": 43
+          }
+        },
+        "hpo": {
+          "cases": 46,
+          "mrr": 0.2,
+          "outside_primary": 2,
+          "median_rank_when_ranked": 5.0,
+          "hits": {
+            "1": 1,
+            "5": 32,
+            "10": 39,
+            "20": 39,
+            "50": 42,
+            "100": 43
+          }
+        }
+      },
+      "HG006": {
+        "plain": {
+          "cases": 45,
+          "mrr": 0.1671,
+          "outside_primary": 10,
+          "median_rank_when_ranked": 6,
+          "hits": {
+            "1": 3,
+            "5": 15,
+            "10": 27,
+            "20": 27,
+            "50": 28,
+            "100": 34
+          }
+        },
+        "hpo": {
+          "cases": 45,
+          "mrr": 0.1893,
+          "outside_primary": 10,
+          "median_rank_when_ranked": 5,
+          "hits": {
+            "1": 3,
+            "5": 27,
+            "10": 27,
+            "20": 28,
+            "50": 34,
+            "100": 35
+          }
+        }
+      }
+    }
+  },
+  "expert": {
+    "genes": 81,
+    "collision": 10,
+    "positive": {
+      "cases": 340,
+      "mrr": 0.0343,
+      "outside_primary": 0,
+      "median_rank_when_ranked": 44.0,
+      "hits": {
+        "1": 0,
+        "5": 18,
+        "10": 36,
+        "20": 36,
+        "50": 226,
+        "100": 253
+      }
+    },
+    "control": {
+      "cases": 340,
+      "mrr": 0.0054,
+      "outside_primary": 0,
+      "median_rank_when_ranked": 991.0,
+      "hits": {
+        "1": 1,
+        "5": 2,
+        "10": 2,
+        "20": 4,
+        "50": 8,
+        "100": 11
+      }
+    }
+  },
+  "holdout": {
+    "genes": 487,
+    "collision": 13,
+    "positive": {
+      "cases": 487,
+      "mrr": 0.0799,
+      "outside_primary": 4,
+      "median_rank_when_ranked": 42,
+      "hits": {
+        "1": 21,
+        "5": 43,
+        "10": 73,
+        "20": 74,
+        "50": 392,
+        "100": 410
+      }
+    },
+    "control": {
+      "cases": 487,
+      "mrr": 0.0007,
+      "outside_primary": 1,
+      "median_rank_when_ranked": 2042.5,
+      "hits": {
+        "1": 0,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 1,
+        "100": 1
+      }
+    }
+  },
+  "holdout_baseline": {
+    "genes": 487,
+    "collision": 13,
+    "positive": {
+      "cases": 487,
+      "mrr": 0.0799,
+      "outside_primary": 4,
+      "median_rank_when_ranked": 42,
+      "hits": {
+        "1": 21,
+        "5": 43,
+        "10": 73,
+        "20": 74,
+        "50": 389,
+        "100": 410
+      }
+    },
+    "control": {
+      "cases": 487,
+      "mrr": 0.0007,
+      "outside_primary": 1,
+      "median_rank_when_ranked": 2042.5,
+      "hits": {
+        "1": 0,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 1,
+        "100": 1
+      }
+    }
+  },
+  "pilot": {
+    "complete": false,
+    "alleles": {
+      "20": {
+        "without": 20,
+        "with": 20,
+        "retained": 7,
+        "exited": 13,
+        "entered": 13
+      },
+      "50": {
+        "without": 50,
+        "with": 50,
+        "retained": 16,
+        "exited": 34,
+        "entered": 34
+      },
+      "100": {
+        "without": 100,
+        "with": 100,
+        "retained": 75,
+        "exited": 25,
+        "entered": 25
+      }
+    }
+  },
+  "holdout_top50": {
+    "positive": {
+      "lost": 0,
+      "gained": 3
+    },
+    "control": {
+      "lost": 0,
+      "gained": 0
+    }
+  }
+}

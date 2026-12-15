@@ -130,5 +130,333 @@
         "spliceai_max": 0
       }
     ]
+  },
+  "GN156@1.0": {
+    "sha256": "4d73cfa1610b743c81a4fab4159fc8d21a007c96073db9a82c6c0a7ef26441ae",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN156?version=1.0",
+    "scope": {
+      "gene": "OTC",
+      "disease": "MONDO:0010703",
+      "inheritance": "XL",
+      "rule_set": "1622722972"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.932,
+        "strength": "strong"
+      },
+      {
+        "operator": ">=",
+        "threshold": 0.773,
+        "strength": "moderate"
+      },
+      {
+        "operator": ">=",
+        "threshold": 0.644,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
+  },
+  "GN104@2.0": {
+    "sha256": "054f03aee2b4c34b584ae36d23044d083b278693a2b12c5c38344f861ca3518d",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN104?version=2.0",
+    "scope": {
+      "gene": "CYP1B1",
+      "disease": "MONDO:0800472",
+      "inheritance": "AR",
+      "rule_set": "1536422175"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.932,
+        "strength": "strong"
+      },
+      {
+        "operator": ">=",
+        "threshold": 0.773,
+        "strength": "moderate",
+        "upper": 0.931
+      },
+      {
+        "operator": ">=",
+        "threshold": 0.644,
+        "strength": "supporting",
+        "upper": 0.772
+      }
+    ],
+    "BP4": []
+  },
+  "GN162@1.0": {
+    "sha256": "79ce547ee869dc30cbcab6a8d4128e014a3c9ac79c6392bcbbb5709c7423da4d",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN162?version=1.0",
+    "scope": {
+      "gene": "PAX6",
+      "disease": "MONDO:0800183",
+      "inheritance": "AD",
+      "rule_set": "1628062284"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.9,
+        "strength": "moderate"
+      },
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting",
+        "upper": 0.899
+      }
+    ],
+    "BP4": []
+  },
+  "GN158@1.1": {
+    "sha256": "1932487a462aaaf32b8f967beaf80034d9c1e4ce04b53cbf8e6015de60ea1ad3",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN158?version=1.1",
+    "scope": {
+      "gene": "GALT",
+      "disease": "MONDO:0018116",
+      "inheritance": "AR",
+      "rule_set": "1624749093"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
+  },
+  "GN105@1.0": {
+    "sha256": "1a18f901fdf8b43693f8371f102eb177570cc7777f579febae548b80de246b37",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN105?version=1.0",
+    "scope": {
+      "gene": "ABCD1",
+      "disease": "MONDO:0018544",
+      "inheritance": "XL",
+      "rule_set": "1537428530"
+    },
+    "PP3": [
+      {
+        "operator": ">",
+        "threshold": 0.85,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
+  },
+  "GN135@1.1": {
+    "sha256": "f1b9a0aa41e218d0123012605d86a9347bac771f9ca6e8cea2ce47443ed8c61d",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN135?version=1.1",
+    "scope": {
+      "gene": "ACVRL1",
+      "disease": "MONDO:0010880",
+      "inheritance": "AD",
+      "rule_set": "1576018580"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.644,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
+  },
+  "GN136@1.1": {
+    "sha256": "af7b1b33e79efe7932ea9a9a9c4434d4407ef726d16dbd4d4b2e2803050a9917",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN136?version=1.1",
+    "scope": {
+      "gene": "ENG",
+      "disease": "MONDO:0008535",
+      "inheritance": "AD",
+      "rule_set": "1576926556"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.644,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
+  },
+  "GN120@1.0": {
+    "sha256": "f8de2fca31533ac7231827e37a977906a34372894bc9ec78b50e98183ed6db54",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN120?version=1.0",
+    "scope": {
+      "gene": "RPE65",
+      "disease": "MONDO:0100368",
+      "inheritance": "AR",
+      "rule_set": "1566365968"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.774,
+        "strength": "moderate"
+      },
+      {
+        "operator": ">=",
+        "threshold": 0.644,
+        "strength": "supporting",
+        "upper": 0.773
+      }
+    ],
+    "BP4": []
+  },
+  "GN167@1.0": {
+    "sha256": "7d6933abe49390b6816eb6f2cd36b93c615d29b76d6cb6a2e0bec923c4003857",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN167?version=1.0",
+    "scope": {
+      "gene": "GUCY2D",
+      "disease": "MONDO:0100453",
+      "inheritance": "AR",
+      "rule_set": "1733815125"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.774,
+        "strength": "moderate"
+      },
+      {
+        "operator": ">=",
+        "threshold": 0.644,
+        "strength": "supporting",
+        "upper": 0.773
+      }
+    ],
+    "BP4": []
+  },
+  "GN180@2.0": {
+    "sha256": "f61a6f1967e93f924a0d9532949595262a734b3e6ebfb71d7388f77f906a81a9",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN180?version=2.0",
+    "scope": {
+      "gene": "DYSF",
+      "disease": "MONDO:0015152",
+      "inheritance": "AR",
+      "rule_set": "1807907472"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
+  },
+  "GN189@2.0": {
+    "sha256": "c5a16e0a76b3494dfe7279e3b7524737d0fd22803e883ce8a00adc45db18a606",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN189?version=2.0",
+    "scope": {
+      "gene": "SGCA",
+      "disease": "MONDO:0015152",
+      "inheritance": "AR",
+      "rule_set": "1812104365"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
+  },
+  "GN184@2.0": {
+    "sha256": "3327c07927b9faffe00ea752d02d42cf25ef64236cb57dc4c17e9628521a7fe7",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN184?version=2.0",
+    "scope": {
+      "gene": "SGCB",
+      "disease": "MONDO:0015152",
+      "inheritance": "AR",
+      "rule_set": "1811993358"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
+  },
+  "GN185@2.0": {
+    "sha256": "46070084d07713ece51d8c24c76a383ff24184e581cb2ad8a9a9f4c642f333a7",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN185?version=2.0",
+    "scope": {
+      "gene": "SGCG",
+      "disease": "MONDO:0015152",
+      "inheritance": "AR",
+      "rule_set": "1812015340"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
+  },
+  "GN186@2.0": {
+    "sha256": "7fde2b9eef1586205ae532e7905db9ac034f3c8f6deb9693898332cd22b71444",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN186?version=2.0",
+    "scope": {
+      "gene": "SGCD",
+      "disease": "MONDO:0015152",
+      "inheritance": "AR",
+      "rule_set": "1812027476"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
+  },
+  "GN188@2.0": {
+    "sha256": "8cb46ba3feadd921f07d90d136b994429789d6a88d76218286e70debb4ea3624",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN188?version=2.0",
+    "scope": {
+      "gene": "ANO5",
+      "disease": "MONDO:0015152",
+      "inheritance": "AR",
+      "rule_set": "1812076198"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
+  },
+  "GN187@2.0": {
+    "sha256": "77199112e87941f5a8aed44eb2da3ffaf1f93b8d693a65c8095623a41888ce15",
+    "url": "https://cspec.genome.network/cspec/ui/svi/doc/GN187?version=2.0",
+    "scope": {
+      "gene": "CAPN3",
+      "disease": "MONDO:0015152",
+      "inheritance": "AR",
+      "rule_set": "1812056150"
+    },
+    "PP3": [
+      {
+        "operator": ">=",
+        "threshold": 0.7,
+        "strength": "supporting"
+      }
+    ],
+    "BP4": []
   }
 }

@@ -1,9 +1,9 @@
-# Prioriser un exome GRCh38 avec Tandem 0.10.0
+# Prioriser un exome GRCh38 avec Tandem 0.11.0
 
 **Usage de recherche.** La liste initiale organise la revue. Un rang bas ou
 une liste vide ne permettent pas d’écarter un diagnostic. Sur 91 paires de réplication,
 15 restent hors des 50 premiers rangs avec HPO.
-[Méthode et résultats](../catalogue/exome/calibration-0.10.0.md).
+[Méthode et résultats](../catalogue/exome/calibration-0.11.0.md).
 
 ## Démarrer sous Windows
 
@@ -38,6 +38,39 @@ ailleurs ou fournir les deux fichiers téléchargés sur un autre ordinateur.
 ```powershell
 .\Tandem.cmd setup-exome --clinvar D:\sources\clinvar.vcf.gz --hpo D:\sources\genes_to_phenotype.txt
 ```
+
+### Activer la similarité HPO
+
+Après `setup-exome`, lancer une fois la commande suivante. Si les
+associations sont déjà installées, conserver les index existants.
+
+```powershell
+.\Tandem.cmd index-hpo
+```
+
+Elle télécharge [hp.obo](https://purl.obolibrary.org/obo/hp.obo) (environ
+11 Mo) et construit `D:\Tandem\ressources\phenotype.sqlite` (environ 41 Mio).
+Pour installer depuis un fichier local et lancer un essai hors ligne, utiliser
+les commandes suivantes. Le dossier de sortie doit être neuf.
+
+```powershell
+.\Tandem.cmd index-hpo --ontology D:\sources\hp.obo
+.\Tandem.cmd exome D:\cas\essai.vcf.gz --hpo HP:0001250 -o D:\essais\revue11
+```
+
+Si le chemin des ressources est personnalisé, utiliser le même `--directory`
+que pour `setup-exome`. Après modification de `genes_to_phenotype.txt`, refaire
+`setup-exome` puis `index-hpo`. Une analyse avec termes HPO refuse un index
+incompatible. Sans cet index, le rapprochement exact reste disponible.
+
+Avec l’index, seuls les descendants de HP:0000118 sont retenus, y compris
+leurs identifiants alternatifs. Pour une correspondance indirecte, Tandem
+suit les liens `is_a` et retient l’ancêtre commun le plus informatif associé
+à au plus 2 % des gènes annotés. Son contenu informationnel est −ln(n/N),
+où n compte les gènes du terme et de ses descendants et N tous les gènes
+annotés de cette branche. Le détail affiche le terme saisi, l’ancêtre, n
+et le contenu informationnel. Un recoupement au niveau du gène peut
+concerner une autre maladie du même gène.
 
 ### Compléter les scores de faux-sens
 
@@ -292,16 +325,18 @@ qu’il explique le phénotype, notamment en transmission récessive.
 | Conséquence compatible avec perte de fonction, PVS1 non retenu | +3 si NMD prédit avec LOF et validité au moins modérée, +2 si effet indéterminé dans ce contexte, +1 pour les autres pistes admissibles, zéro si exclusion |
 | Longueur, comparateur, signal régional, SpliceAI ≥ 0,2 ou AlphaMissense ≥ 0,792 | Jusqu’à +1 par signal admissible, sous les exclusions du moteur de tri |
 | Parents sans ALT appelé avec DP et GQ suffisants dans le trio | +2, de novo à confirmer |
-| Correspondance HPO exacte au niveau du gène | +0,5 maximum au total, sans PP4 automatique ni pénalité pour absence |
+| HPO au niveau du gène | +0,5 exact ou +0,25 indirect, meilleur seul, sans PP4 automatique ni pénalité pour absence |
 | Panel sélectionné, homozygote AR hors conséquence purement synonyme | +1 chacun |
 | Paire AR candidate | +1 de base, +1 si trans compatible ou deux ALT du même GT |
 | Assertions concordantes ClinVar ou internes pour un score nul ou absent | +2 si P/LP, −3 si B/LB, zéro si conflit |
 | Fréquent sans signal positif de classe ou score | −4 si dbSNP commun, fréquence interne ≥ 1 % ou AC/AN ≥ 1 % avec PASS et AN ≥ 10 000 dans le groupe ou ≥ 50 000 au global |
+| FAF95 si la pénalité de −4 ne s’applique pas | AD ou XLD ≥ 0,1 % donne −1, AR ou XLR ≥ 0,5 % donne −0,5 |
 | Au moins une alerte qualité | −2 au total |
 
 Une paire exige la même indication AR, le même chromosome et le même
 transcrit renseigné, deux allèles hétérozygotes sans alerte et une priorité
-individuelle positive ou nulle. Un synonyme pur exige un signal SpliceAI
+individuelle positive ou nulle avant le seul ajustement FAF_AR de −0,5.
+Un synonyme pur exige un signal SpliceAI
 applicable ≥ 0,2 sans conflit de projection. À position identique, les deux
 ALT doivent provenir du même GT sur la même ligne VCF. Le cis ne forme
 aucune paire. Une contradiction entre le bloc PS et les origines parentales
@@ -323,3 +358,58 @@ des alternatives restent indicatifs et ne s’additionnent pas.
 l’indice régional, puis les points ACMG et un ordre stable par allèle.
 L’absence dans une ressource n’accorde aucun point de rareté. Une mention
 Varaico seule n’établit ni cas indépendant, ni ségrégation, ni effet fonctionnel.
+
+### Interpréter les nouveaux éléments du tri
+
+La pénalité de fréquence la plus élevée prévaut. La variante de tri par
+transmission exige un site PASS de gnomAD exomes v4.1 avec une FAF95
+maximale et un AN ≥ 10 000 **dans le groupe de cette FAF**. Le groupe de
+l’AF brute maximale peut être différent. Lire `frequency_note` et `weights`.
+Ces seuils expérimentaux n’attribuent ni BA1, ni BS1, ni PM2. Aucun poids
+FAF spécifique ne s’applique à une transmission indéterminée.
+
+Les deux pénalités sont désactivées en cas de score ACMG positif, de critère
+pathogène appliqué, de BA1 ou BS1 déjà appliqué, d’exception BA1 ou de
+surdité enregistrée, de pénétrance explicitement non élevée ou d’assertion
+P/LP reconnue, même discordante. Vérifier les exceptions propres au gène.
+
+Pour les faux-sens, l’outil vérifie le transcrit MANE et le résidu de
+référence et écarte les conflits de projection. À priorité égale, un
+départage de 0,125 est possible dans les situations suivantes.
+
+- Segment gnomAD RMC unique avec rapport observé/attendu ≤ 0,4 et p ≤ 0,001.
+- Site UniProt limité à un résidu (`ACT_SITE`, `BINDING`, `SITE`).
+- Site ou région UniProt (y compris `DOMAIN`, `DNA_BIND`, `ZN_FING`) et
+  mécanisme gain de fonction ou dominant négatif pour une association
+  gène–maladie forte ou définitive.
+
+Ce départage ne modifie ni la priorité ni PM1. Il ne se cumule pas avec
+un départage régional existant, un PM1 non applicable ou un critère PM1,
+PM5, PP2, BP1, BP4 ou PVS1 appliqué. Les exports indiquent `missense_tie`,
+`missense_reason`, `rmc_oe`, `rmc_p` et `uniprot_regions`. Une observation
+peut être visible sans modifier le rang.
+
+### Examiner les propositions PP3 des panels ClinGen
+
+Les seize nouveaux profils partiels utilisent uniquement REVEL pour les
+faux-sens. Fournir `REVEL` ou `REVEL_score` dans les annotations VEP, ou
+`revel` dans l’annotation Tandem. Le moteur vérifie l’unicité du guide exact,
+le gène, la maladie MONDO, la transmission, la version et l’empreinte CSpec.
+Il conserve un PP3 déjà évalué, écarte les conflits de projection, un
+`revel_applicable` faux et les situations avec PVS1 ou BP4 appliqué.
+Il ne déduit aucun BP4 de ces plages. Vérifier le contexte et les exclusions
+du panel avant validation. Les recommandations complètes de chaque panel
+ne sont pas automatisées.
+
+| Gène | PP3 d’appui | Modéré | Fort |
+|---|---|---|---|
+| OTC | ≥ 0,644 et < 0,773 | ≥ 0,773 et < 0,932 | ≥ 0,932 |
+| CYP1B1 | 0,644–0,772 | 0,773–0,931 | ≥ 0,932 |
+| PAX6 | 0,700–0,899 | ≥ 0,900 | — |
+| RPE65, GUCY2D | 0,644–0,773 | ≥ 0,774 | — |
+| ACVRL1, ENG | ≥ 0,644 | — | — |
+| ABCD1 | > 0,85 | — | — |
+| GALT, DYSF, SGCA, SGCB, SGCG, SGCD, ANO5, CAPN3 | ≥ 0,70 | — | — |
+
+Aucun arrondi pour combler les intervalles entre bornes.
+[Versions, périmètres et liens vers les sources ClinGen](../acmg_snv/data/missense-specifications.json).

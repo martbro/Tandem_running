@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from acmg_snv.annotations import readonly_db
+from acmg_snv.exome_hpo import NAME, status
 from acmg_snv.exome_rank import (
     distinct,
     grouped_pairs,
@@ -92,22 +93,60 @@ def insert(base, items, events):
 def position(rows, key, hits):
     # No PP4 and integral starting scores. The HPO bonus is constant per
     # gene and cannot move a negative priority into the pairing pool.
+    if not rows:
+        return None, None
+    if isinstance(hits, set):
+        hits = dict.fromkeys(hits, 0.5)
+
     def sort_key(r):
         score, *rest = order(r)
-        return (score - (0.5 if r["gene"] in hits else 0), *rest)
+        return (score - hits.get(r["gene"], 0), *rest)
 
-    for row in distinct(sorted(rows, key=sort_key if hits else order)):
+    subset = contenders(rows, key, hits)
+    for row in distinct(sorted(subset, key=sort_key if hits else order)):
         if key in (row["allele"], row["partner"]):
             return row["rank"], row["gene"]
     return None, None
 
 
+def contenders(rows, key, hits):
+    # The best singleton cannot be removed unless this allele already ranks.
+    def score(r):
+        return r["priority"] + hits.get(r["gene"], 0)
+
+    floor = max(
+        (score(r) for r in rows if r["allele"] == key and not r["partner"]),
+        default=None,
+    )
+    if floor is None:
+        return rows
+    return (r for r in rows if score(r) >= floor)
+
+
 def hpo_index(path):
-    terms = defaultdict(set)
+    terms = defaultdict(dict)
+    semantic = path.with_name(NAME)
     with closing(readonly_db(path)) as db:
-        for gene, term in db.execute("SELECT gene,term FROM hpo"):
-            terms[term].add(gene)
+        if not semantic.exists():
+            for gene, term in db.execute("SELECT gene,term FROM hpo"):
+                terms[term][gene] = 0.5
+            return terms
+        with closing(readonly_db(semantic)) as index:
+            status(index, db)
+            sql = "SELECT gene,term,weight FROM match"
+            for gene, term, weight in index.execute(sql):
+                terms[term][gene] = weight
+            for old, term in index.execute("SELECT old,term FROM alias"):
+                terms[old] = terms[term]
     return terms
+
+
+def scores(terms, positive):
+    hits = {}
+    for term in positive:
+        for gene, weight in terms[term].items():
+            hits[gene] = max(weight, hits.get(gene, 0))
+    return hits
 
 
 def backgrounds(folder, names):
@@ -140,7 +179,7 @@ def simulation(key, label, base, targets, terms):
     kind, gt, gene, _pubs, positive = label
     selected, events = targets
     rows = insert(base, selected[key], events[key]) if selected[key] else []
-    hits = set().union(*(terms[t] for t in positive))
+    hits = scores(terms, positive)
     plain, g1 = position(rows, key, set())
     hpo, g2 = position(rows, key, hits)
     return {

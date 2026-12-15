@@ -79,7 +79,7 @@ def paired(db, engine, stream, settings, stage):
         other = analyze(
             baseline, engine, src, settings, provider=WithoutPopulation
         )
-        for key in ("sources", "gnomad", "spliceai", "alpha_index"):
+        for key in ("sources", "gnomad", "spliceai", "alpha_index", "ontology"):
             if stats.get(key) != other.get(key):
                 raise ValueError("Changement des ressources pendant le test.")
         before = positions(ranked_cases(baseline))
