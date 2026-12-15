@@ -7,11 +7,18 @@ import tempfile
 from contextlib import closing
 from pathlib import Path
 
-from .exome import analyze
+from .exome_compare import paired
 from .exome_data import default_folder, setup
 from .exome_population import build as build_population
 from .exome_predict import install as install_alpha
-from .exome_rank import details, ranked_cases, summary, tabular, unpack
+from .exome_rank import (
+    details,
+    export_pairs,
+    ranked_cases,
+    summary,
+    tabular,
+    unpack,
+)
 from .exome_splice import install as install_splice
 
 
@@ -30,6 +37,7 @@ def annotated(db, rows):
 
 def export(db, path, stats, options):
     rows = list(ranked_cases(db))
+    export_pairs(db, path)
     n, m = options["top"], options["extra"]
     short = [
         r for r in rows if r["category"] == "primary" and r["rank"] <= n + m
@@ -67,7 +75,7 @@ def run(args):
             _input(args.input) as stream,
             closing(sqlite3.connect(Path(tmp) / "temp.db")) as db,
         ):
-            stats = analyze(db, engine, stream, settings)
+            stats = paired(db, engine, stream, settings, stage)
             export(db, stage, stats, settings)
         stage.rename(out)
     print(json.dumps(stats, ensure_ascii=False))
@@ -118,6 +126,11 @@ def commands(sub, resources, nonnegative):
         cmd.add_argument(
             "--" + key, default="", help="Liste séparée par virgules"
         )
+    thresholds(cmd, nonnegative)
+    cmd.set_defaults(run=run)
+
+
+def thresholds(cmd, nonnegative):
     for key, value in (
         ("min-dp", 10),
         ("min-gq", 20),
@@ -126,4 +139,8 @@ def commands(sub, resources, nonnegative):
     ):
         cmd.add_argument("--" + key, type=nonnegative, default=value)
     cmd.add_argument("--mosaic", type=float, default=0.2)
-    cmd.set_defaults(run=run)
+    cmd.add_argument(
+        "--compare-population",
+        action="store_true",
+        help="Mesurer le changement de rang dû à l’index gnomAD",
+    )

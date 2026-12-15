@@ -8,6 +8,11 @@ nécessaires à l’exécution.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
+La version 0.10.0 ajoute la comparaison du tri avec et sans index gnomAD,
+la revue des paires récessives alternatives et sept profils partiels de
+cardiomyopathie supplémentaires.
+[Résultats et limites des essais de priorisation](catalogue/exome/calibration-0.10.0.md)
+
 La version 0.9.0 ajoute les index locaux gnomAD exomes et SpliceAI,
 les projections de décalage du cadre et la revue des jonctions.
 [Résultats de 3 357 simulations masquées](catalogue/exome/calibration-0.9.0.md)
@@ -246,7 +251,7 @@ contrôle les forces explicitement exclues.
 
 Lorsqu’un VCEP s’applique, ses règles priment sur les propositions génériques.
 La majorité de ces règles requiert une lecture et une cotation par le
-biologiste. Le profil MYH7 GN002 v2.0 propose BA1 et BS1 dans les contextes
+biologiste. Les [huit profils cardiaques](docs/exome.md) évaluent BA1 et BS1 dans les contextes
 MONDO et AD couverts, lorsque les données FAF gnomAD qualifiées et la
 confirmation de comparabilité des cohortes sont explicites. La décision
 VCEP reste soumise à la validation du profil. Une version de catalogue ou

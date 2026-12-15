@@ -1,9 +1,9 @@
-# Prioriser un exome GRCh38 avec Tandem 0.9.0
+# Prioriser un exome GRCh38 avec Tandem 0.10.0
 
 **Usage de recherche.** La liste initiale organise la revue. Un rang bas ou
-une liste vide ne permettent pas d’écarter un diagnostic. Dans l’essai
-masqué, 598 cibles sur 3 357 restent hors des 50 premiers rangs avec HPO.
-[Méthode et résultats](../catalogue/exome/calibration-0.9.0.md).
+une liste vide ne permettent pas d’écarter un diagnostic. Sur 91 paires de réplication,
+15 restent hors des 50 premiers rangs avec HPO.
+[Méthode et résultats](../catalogue/exome/calibration-0.10.0.md).
 
 ## Démarrer sous Windows
 
@@ -100,6 +100,54 @@ PM2. Les données cliniques déjà qualifiées restent prioritaires pour la
 classification. L’ancien [index de mesures SNV et REVEL](precalcul-acmg.md)
 reste disponible pour les manifestes personnalisés.
 
+### Comparer le classement avec et sans l’index d’exomes
+
+```powershell
+.\Tandem.cmd exome D:\cas\essai.vcf.gz --compare-population -o D:\essais\comparaison
+```
+
+Cette option en ligne de commande traite deux fois le même VCF local.
+Les deux passages utilisent les mêmes options, VEP, extraits du kit et
+ressources complémentaires. Seule la consultation des index créés par
+`index-population` est désactivée lors du passage de référence. Fermer les
+outils de mise à jour pendant l’essai. Prévoir de la place pour une copie
+temporaire du VCF décompressé et les bases de travail.
+
+Les résultats habituels correspondent au passage avec l’index.
+`comparaison.tsv` donne les deux rangs par allèle présent dans au moins une
+liste principale. Une case vide signale une absence de cette liste.
+`population_comparison` dans `bilan.json` mesure les entrées, sorties et
+maintiens aux rangs 20, 50 et 100. Une paire compte pour deux allèles de même
+rang. `complete` exige les 24 index sans extrait. En l’absence de tout index,
+la comparaison s’arrête. Une sortie du Top 50 ne démontre pas un faux positif.
+
+### Fréquences et spécifications des cardiomyopathies
+
+Les profils ci-dessous exigent une correspondance exacte avec la version
+ClinGen, la maladie et la transmission autosomique dominante. CMH désigne
+MONDO:0005045 et CMD désigne MONDO:0005021.
+
+| Gène | CSpec | Maladie | BS1 fort, FAF minimale |
+|---|---|---|---:|
+| MYH7 | GN002 v2.0 | CMH, CMD | 0,0001 |
+| MYBPC3 | GN095 v1.0 | CMH | 0,0002 |
+| TNNI3 | GN098 v1.0 | CMH | 0,0001 |
+| TNNT2 | GN099 v1.0 | CMH, CMD | 0,0001 |
+| TPM1 | GN100 v1.0 | CMH | 0,0001 |
+| ACTC1 | GN101 v1.0 | CMH | 0,0001 |
+| MYL2 | GN102 v1.0 | CMH | 0,0001 |
+| MYL3 | GN103 v1.0 | CMH | 0,0001 |
+
+BA1 est prioritaire dès 0,001. Les deux critères utilisent la FAF à 95 %
+du groupe maximal dans gnomAD, avec PASS et AN du groupe ≥ 10 000 par
+prudence. Une fréquence brute ne remplace pas la FAF. La fiche du critère
+montre le seuil atteint et la force candidate sans attribuer de point
+avant confirmation de comparabilité (`vcep_population_confirmed`).
+Vérifier la prévalence dans la population, la plateforme, la représentativité
+et les preuves discordantes, notamment avant une conclusion fondée sur BS1.
+La validation du profil complet reste nécessaire. Les sources CSpec
+versionnées sont indiquées dans le détail des critères.
+
 ### Préparer l’épissage
 
 Tandem lit directement les deltas SpliceAI dans INFO/SpliceAI ou VEP CSQ.
@@ -188,6 +236,7 @@ le change pour une seule commande. Aucun téléchargement à l’analyse.
 | `revue.tsv` | Premières hypothèses principales, 20 puis 30 par défaut, réglables par `--top` et `--extra` |
 | `complet.tsv` | Toutes les listes, une ligne par allèle ou paire et par catégorie, meilleure indication affichée |
 | `criteres.jsonl.gz` | Détail individuel par allèle, gène, maladie et transmission, y compris les autres indications |
+| `paires_ar.tsv` | Combinaisons récessives admissibles et discordances de phase, même si une autre hypothèse occupe la ligne principale |
 | `bilan.json` | Effectifs, génotypes ignorés, qualité, présence des index et empreintes ClinVar/HPO |
 
 ### Formats et limites
@@ -245,16 +294,30 @@ qu’il explique le phénotype, notamment en transmission récessive.
 | Parents sans ALT appelé avec DP et GQ suffisants dans le trio | +2, de novo à confirmer |
 | Correspondance HPO exacte au niveau du gène | +0,5 maximum au total, sans PP4 automatique ni pénalité pour absence |
 | Panel sélectionné, homozygote AR hors conséquence purement synonyme | +1 chacun |
-| Paire AR candidate | +1 si phase inconnue, +2 si trans compatible ou deux ALT d’un même GT |
+| Paire AR candidate | +1 de base, +1 si trans compatible ou deux ALT du même GT |
 | Assertions concordantes ClinVar ou internes pour un score nul ou absent | +2 si P/LP, −3 si B/LB, zéro si conflit |
 | Fréquent sans signal positif de classe ou score | −4 si dbSNP commun, fréquence interne ≥ 1 % ou AC/AN ≥ 1 % avec PASS et AN ≥ 10 000 dans le groupe ou ≥ 50 000 au global |
 | Au moins une alerte qualité | −2 au total |
 
-Une paire exige la même indication AR et le même transcrit, deux allèles
-hétérozygotes sans alerte, de priorité positive ou nulle et hors conséquence
-purement synonyme. Le tri privilégie une paire par groupe. Il écarte le cis
-repéré par bloc de phase PS ou origine parentale commune. Le bonus est ajouté
-une fois à la meilleure priorité. Vérifier la phase et le second allèle.
+Une paire exige la même indication AR, le même chromosome et le même
+transcrit renseigné, deux allèles hétérozygotes sans alerte et une priorité
+individuelle positive ou nulle. Un synonyme pur exige un signal SpliceAI
+applicable ≥ 0,2 sans conflit de projection. À position identique, les deux
+ALT doivent provenir du même GT sur la même ligne VCF. Le cis ne forme
+aucune paire. Une contradiction entre le bloc PS et les origines parentales
+est signalée sans bonus dans le détail et dans `paires_ar.tsv`.
+
+Un indice individuel correspond à un score ACMG positif ou à un poids de tri
+positif pour PVS1, PM4, PM1, PP3, PM5, PS1 ou une assertion concordante.
+Les bonus HPO et panel ne constituent pas un tel indice. À priorité égale
+entre paires de la même indication, le tri préfère une phase compatible
+avec une configuration en trans, puis le plus grand nombre d’allèles
+avec indice individuel. Ce départage ne modifie pas les points de tri. Le bonus de paire
+s’ajoute une seule fois à la meilleure priorité. Il ne valide pas PM3.
+Seule la meilleure combinaison par groupe contribue au rang, sous réserve
+de dédoublonnage des allèles. Ouvrir « Paires récessives à vérifier » dans le
+détail pour voir les autres combinaisons possibles d’un allèle. Les bonus
+des alternatives restent indicatifs et ne s’additionnent pas.
 
 À égalité, le tri considère la conséquence, la prédiction de faux-sens et
 l’indice régional, puis les points ACMG et un ordre stable par allèle.

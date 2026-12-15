@@ -4,6 +4,10 @@ Les scripts n’exigent aucune donnée du laboratoire. Le dépôt ne contient
 ni les dossiers publics individuels ni les génomes simulés. Utiliser un
 répertoire de travail distinct du dépôt pour les sources et les résultats.
 
+## Comparaison gnomAD et paires récessives
+
+[Calibration sur 48 paires et réplication sur 91 paires](calibration-0.10.0.md).
+
 ## Évaluation multi-fonds
 
 [Protocole, résultats et limites de la version 0.9.0](calibration-0.9.0.md).

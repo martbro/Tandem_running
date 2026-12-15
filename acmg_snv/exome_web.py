@@ -12,7 +12,14 @@ from urllib.parse import unquote
 
 from .exome import analyze
 from .exome_data import default_folder
-from .exome_rank import details, ranked_cases, summary, tabular, unpack
+from .exome_rank import (
+    details,
+    review_pairs,
+    ranked_cases,
+    summary,
+    tabular,
+    unpack,
+)
 
 ALLOWED = {
     "sample",
@@ -127,7 +134,8 @@ def review(db, row):
     for v in variants:
         key = v["allele"], v["gene"], v["disease"], v["mode"]
         others.extend(unpack(blob) for (blob,) in db.execute(sql, key))
-    return {"variants": variants, "others": others}
+    pairs = list(review_pairs(db, [v["allele"] for v in variants]))
+    return {"variants": variants, "others": others, "pairs": pairs}
 
 
 def dispatch(handler):

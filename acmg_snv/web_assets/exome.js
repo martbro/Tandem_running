@@ -133,11 +133,30 @@ function criteria(body, rows) {
   body.append(table);
 }
 
+function pairReview(pairs) {
+  if (!pairs.length) return;
+  const more = node("details","");
+  more.append(node("summary","Paires récessives à vérifier · " + pairs.length));
+  more.append(node("p","Toutes les combinaisons admissibles, y compris " +
+    "les alternatives au classement. Phase discordante = paire exclue. " +
+    "Aucun point ACMG supplémentaire."));
+  const table = node("table","");
+  fill(table,["Gène et transcrit","Maladie","Allèles","Phase",
+    "Indices individuels","Bonus de tri possible"]);
+  for (const p of pairs) {
+    fill(table,[p.gene + " · " + p.transcript,p.disease,
+      p.allele + " + " + p.partner,p.phase,p.pair_support + "/2",p.bonus]);
+  }
+  more.append(table);
+  el("body").append(more);
+}
+
 async function detail(r) {
   const data = await post("row",{id:r.id});
   el("body").replaceChildren();
   if (r.partner) el("body").append(node("p",
     "Paire candidate · phase " + r.phase + " · tri " + r.priority));
+  pairReview(data.pairs);
   for (const v of data.variants) explain(v);
   if (data.others.length) {
     const more = node("details","");
