@@ -74,7 +74,18 @@ def _score(row, names):
     return None
 
 
+def _cadd(annotation, row):
+    raw = row.get("CADD_PHRED")
+    if not raw or raw == ".":
+        return
+    score = float(raw)
+    if not 0 <= score <= 99:
+        raise ValueError("Score VEP CADD_PHRED hors de [0, 99].")
+    annotation.update(cadd_phred=score, cadd_phred_source="VEP INFO/CSQ")
+
+
 def _add_predictions(annotation, row):
+    _cadd(annotation, row)
     scores = {
         "revel": _score(row, ("REVEL", "REVEL_score")),
         "alphamissense": _score(row, ("am_pathogenicity", "AlphaMissense")),
@@ -91,10 +102,25 @@ def _add_predictions(annotation, row):
                     annotation["spliceai_donor_loss"] = score
     if delta_scores:
         scores["spliceai"] = max(delta_scores)
+        annotation["spliceai_complete"] = len(delta_scores) == 4
     for predictor, score in scores.items():
         if score is not None:
             annotation[predictor] = score
             annotation[f"{predictor}_source"] = "VEP INFO/CSQ"
+
+
+def merge_predictions(target, record, source=None):
+    """Preserve CSQ provenance and the completeness of splice predictions."""
+    for name in ("spliceai", "revel", "alphamissense", "cadd_phred"):
+        if name not in record or (source and name in target):
+            continue
+        target[name] = record[name]
+        target[name + "_source"] = source or record[name + "_source"]
+        if name == "spliceai":
+            for key in ("spliceai_complete", "spliceai_donor_loss"):
+                target.pop(key, None)
+                if key in record:
+                    target[key] = record[key]
 
 
 def _mane(row):

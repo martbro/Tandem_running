@@ -74,6 +74,18 @@ def save(db, a, r, options):
     )
 
 
+def alpha_provider(engine, resources, allele):
+    def annotate(row):
+        if row.get("alphamissense") is not None:
+            return
+        score = lookup(resources.alpha, allele, row, engine.pm1_atlas)
+        if score is not None:
+            row.update(
+                alphamissense=score, alphamissense_source="AlphaMissense hg38"
+            )
+    return annotate
+
+
 def prepare_item(engine, resources, item, options, stats):
     a, calls, warnings, line, csq = item
     state = "inconnu" if warnings else origin(calls, options)
@@ -86,7 +98,8 @@ def prepare_item(engine, resources, item, options, stats):
     if warnings:
         stats["quality_flags"] += 1
     splice = splice_scores(resources.splice, a, line)
-    results = list(reports(engine, a, line, csq, site, splice, hide))
+    alpha = alpha_provider(engine, resources, a)
+    results = list(reports(engine, a, line, csq, site, splice, hide, alpha))
     if not results:
         stats["unprojected"] += 1
         results = [

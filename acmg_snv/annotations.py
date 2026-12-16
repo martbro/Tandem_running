@@ -19,7 +19,7 @@ from .model import Variant
 _COORDS = ("chrom", "pos", "ref", "alt")
 _TEXT = ("gene", "transcript", "mane", "consequence", "source", "version")
 _FLOATS = {
-    "revel", "bayesdel", "alphamissense", "spliceai", "phylop",
+    "cadd_phred", "revel", "bayesdel", "alphamissense", "spliceai", "phylop",
     "ba1_threshold", "bs1_threshold", "population_af", "popmax_faf",
 }
 _INTS = {

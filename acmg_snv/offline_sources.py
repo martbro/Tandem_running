@@ -8,7 +8,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from .ann_vcf import csq_columns, parse_vcf_annotation
+from .ann_vcf import csq_columns, merge_predictions, parse_vcf_annotation
 
 
 def local_path(root, value):
@@ -234,10 +234,7 @@ def add_predictions(variant, rows, entries):
                         if row.get("gene") == record.get("gene") and row.get(
                             "transcript"
                         ) == record.get("transcript"):
-                            for name in ("spliceai", "revel", "alphamissense"):
-                                if name in record and name not in row:
-                                    row[name] = record[name]
-                                    row[name + "_source"] = source
+                            merge_predictions(row, record, source)
                 continue
             items = next(
                 (

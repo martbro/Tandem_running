@@ -1,6 +1,7 @@
 """Research ranking signals. Never write approximate points into ACMG rows."""
 
 from .exome_missense import tie as missense_tie
+from .exome_panel import alpha_score
 from .exome_frequency import adjustment
 from .exome_lof import LOSS, review
 
@@ -70,7 +71,7 @@ def prediction(ann, data, terms, applied, hints):
     ):
         hints["PP3"] = (1, f"SpliceAI {score}, épissage à vérifier")
         return
-    alpha = data.get("alpha") or ann.get("alphamissense")
+    alpha = alpha_score(ann, data)
     if alpha and alpha >= 0.792 and "missense_variant" in terms:
         hints["PP3"] = (1, f"AlphaMissense {alpha}, indice exploratoire")
 
@@ -156,7 +157,7 @@ def tie_break(ann, regional, data):
     if terms & LOSS:
         return 4
     if terms & {"missense_variant"}:
-        am = data.get("alpha") or ann.get("alphamissense")
+        am = alpha_score(ann, data)
         return 2 + (am if am is not None else 0.5) + 0.25 * regional
     if terms & LENGTH:
         return 2

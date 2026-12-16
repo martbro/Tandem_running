@@ -12,6 +12,7 @@ from urllib.parse import unquote
 
 from .exome import analyze
 from .exome_data import default_folder
+from .exome_shortlist import supplement
 from .exome_rank import (
     details,
     review_pairs,
@@ -78,6 +79,9 @@ def upload(handler):
         ):
             stats = analyze(db, server.classifier, stream, settings)
             rows = list(ranked_cases(db))
+            extra = supplement(db, rows)
+            stats["missense_extra"] = len(extra)
+            rows.extend(extra)
         path.replace(Path(server.exome_tmp.name) / "case.sqlite")
     server.case_rows = rows
     server.case_token = secrets.token_hex(16)
@@ -88,7 +92,9 @@ def visible(r, category):
     if category in {"top", "extra"}:
         low, high = (0, 20) if category == "top" else (20, 50)
         return r["category"] == "primary" and low < r["rank"] <= high
-    return category == "all" or r["category"] == category
+    if category == "all":
+        return r["category"] != "missense"
+    return r["category"] == category
 
 
 def subset(rows, data):
@@ -133,6 +139,7 @@ def page(db, rows, data):
 
 def review(db, row):
     variants = details(db, row)
+    variants[0]["review_reason"] = row.get("review_reason")
     others = []
     sql = """SELECT payload FROM candidates WHERE allele=?
         AND NOT (gene=? AND disease=? AND mode=?) ORDER BY priority DESC"""

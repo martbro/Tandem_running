@@ -171,17 +171,18 @@ def intronic(engine, allele):
         yield r
 
 
-def reports(engine, allele, line, csq, site=None, splice=None, hide=False):
+def reports(
+    engine, allele, line, csq, site=None, splice=None, hide=False, alpha=None
+):
     if allele.kind == "SNV":
         v = Variant(allele.chrom, allele.pos, allele.ref, allele.alt)
         ann = parse_vcf_annotation(v, line, csq) if csq else []
         report = engine.classify(
-            v,
-            {},
-            ann or None,
+            v, {}, ann or None,
             local_population={} if hide else population_fields(site),
             local_splice=splice,
             local_site=site,
+            local_alpha=alpha,
         )
         if not report.get("annotation") and not report.get("disease_reports"):
             geometry = list(intronic(engine, allele))

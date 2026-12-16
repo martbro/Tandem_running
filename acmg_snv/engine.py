@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import __version__
 from .ann_mane import ManeStore
+from .ann_vcf import merge_predictions
 from .annotations import AnnotationStore, Reference, readonly_db
 from .combination import (
     apply_caps, opposing_evidence, remove_duplicates, remove_incompatible,
@@ -105,6 +106,7 @@ class Classifier:
     def classify(
         self, variant, context, annotation=None, overrides=None, ps3=None,
         *, local_population=None, local_splice=None, local_site=None,
+        local_alpha=None,
     ):
         context = prepare_context(context)
         if self.reference:
@@ -142,6 +144,8 @@ class Classifier:
                 apply_splice(row, local_splice)
             if local_site:
                 apply_site(row, local_site)
+            if local_alpha and row.get("gene") == "BMPR2":
+                local_alpha(row)
         # Keep patient observations and manual overrides within their original indication.
         pasted = [annotation] if isinstance(annotation, dict) else annotation or []
         vep_only = bool(pasted) and all(row.get("source") == "VEP INFO/CSQ" for row in pasted)
@@ -279,10 +283,7 @@ class Classifier:
                     additional.append(row)
                 else:
                     match["vep"] = tags
-                    for predictor in ("revel", "spliceai", "alphamissense"):
-                        if predictor in row:
-                            match[predictor] = row[predictor]
-                            match[predictor + "_source"] = row[predictor + "_source"]
+                    merge_predictions(match, row)
             database = combine_annotations(additional, database)
         pasted = [annotation] if isinstance(annotation, dict) else annotation
         pasted = pasted or []
