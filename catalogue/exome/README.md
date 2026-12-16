@@ -4,6 +4,17 @@ Les scripts n’exigent aucune donnée du laboratoire. Le dépôt ne contient
 ni les dossiers publics individuels ni les génomes simulés. Utiliser un
 répertoire de travail distinct du dépôt pour les sources et les résultats.
 
+## Audit des cibles manquées et réplication
+
+[Résultats et commandes 0.14](calibration-0.14.0.md) ·
+[102 cibles de la série 0.13](audit-0.13.0.tsv) ·
+[63 cibles de la série 0.14](audit-0.14.0.tsv)
+
+## Revue des faux-sens à budget égal
+
+[Tester le Top 50 et dix faux-sens contre le Top 60](calibration-0.13.0.md).
+Le kit contient les cibles ClinVar et les commandes de reproduction.
+
 ## Réduction du bruit et revue secondaire
 
 [Essais sur extraits gnomAD v4.1.1 et audit des cibles manquées](calibration-0.12.0.md).

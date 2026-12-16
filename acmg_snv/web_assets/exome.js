@@ -2,6 +2,7 @@
 const el = id => document.getElementById(id);
 let token, offset = 0, version = 0;
 const labels = {
+  missense: "Faux-sens",
   primary: "Principale", secondary: "Secondaire", research: "Recherche",
   technical: "À vérifier", low: "B / LB",
   applied: "Retenu", not_met: "Non rempli", not_applied: "Écarté",
@@ -59,6 +60,12 @@ function explain(r,body = el("body")) {
     " · Fraction allélique " + (r.call.vaf?.toFixed(3) ?? "—")));
   population(body,r.observations.gnomad);
   if (r.frequency_note) body.append(node("p",r.frequency_note));
+  if (r.review_reason) body.append(node("p",
+    "Revue hors Top 50 · " + r.review_reason + " · Aucun point ajouté."));
+  if (r.observations.mechanism_note)
+    body.append(node("p","Mécanisme · " + r.observations.mechanism_note));
+  if (r.observations.window_note)
+    body.append(node("p",r.observations.window_note + " · Hors score et tri."));
   missense(body,r);
   projection(body,r.annotation);
   if (r.observations.pvs1_review)
@@ -85,6 +92,10 @@ function sources(body,r) {
 
 function missense(body,r) {
   const obs = r.observations.missense;
+  const alpha = r.annotation.alphamissense ?? r.observations.alpha;
+  if (alpha != null) body.append(node("p","AlphaMissense " + alpha));
+  if (r.annotation.cadd_phred != null)
+    body.append(node("p","CADD PHRED " + r.annotation.cadd_phred));
   if (!obs) return;
   const lines = obs.features.map(f=>f.accession + " · " + f.kind + " " +
     f.start + "–" + f.end + " " + (f.note || ""));
@@ -143,7 +154,7 @@ function publications(c) {
     "PMID " + x.pmid + (x.used ? " utilisé" : " à revoir"));
   const matches = (c.comparator_candidates || []).map(x =>
     "Comparateur à vérifier · " + x.allele + " " + x.classification +
-    " · " + x.url);
+    " · " + (x.check || "") + " " + x.url);
   return [...new Set([...papers,...matches])].join(" · ");
 }
 
@@ -193,6 +204,11 @@ async function detail(r) {
   for (const v of data.variants) explain(v);
   if (data.others.length) {
     const more = node("details","");
+    const scopes = new Set(data.variants.flatMap(
+      v => v.observations.panel_review || []
+    ));
+    for (const scope of scopes)
+      el("body").prepend(node("p","Indication à vérifier · " + scope));
     more.append(node("summary","Autres indications · " + data.others.length));
     el("body").append(more);
     for (const other of data.others) explain(other,more);
@@ -265,6 +281,7 @@ function showStats(s) {
       counted(Object.values(s.gnomad.files).filter(f=>f.extract).length,
         "extrait") + " · " + counted(s.gnomad_hits || 0,"allèle"),
     s.spliceai ? "Index SpliceAI chargé" : "Sans index SpliceAI",
+    s.missense_extra + " faux-sens hors Top 50",
     "Tri expérimental"].join(" · ");
 }
 

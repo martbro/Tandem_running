@@ -544,6 +544,7 @@ function renderCriteria(container, criteria, editable = true) {
     for (const candidate of item.comparator_candidates || []) {
       const line = element("p", "Comparateur au même résidu à vérifier · ");
       const label = candidate.allele + " (" + candidate.classification + ")";
+      if (candidate.check) line.append(candidate.check + " ");
       if (/^https:\/\/(erepo\.genome\.network|erepo\.clinicalgenome\.org)\//.test(candidate.url)) {
         line.append(literatureLink(candidate.url, label));
       } else {

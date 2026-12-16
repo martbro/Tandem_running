@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import __version__
 from .ann_mane import ManeStore
+from .ann_vcf import merge_predictions
 from .annotations import AnnotationStore, Reference, readonly_db
 from .combination import (
     apply_caps, opposing_evidence, remove_duplicates, remove_incompatible,
@@ -15,6 +16,10 @@ from .criteria import (
     INACTIVE, apply_overrides, assign_points, fill_records, is_generic_strength,
     note, signed_rows,
 )
+from .exome_comparison import compare, public_candidates
+from .exome_discordance import reconcile
+from .exome_mechanism import mechanism
+from .exome_specific import apply_specific
 from .exome_splice import apply as apply_splice
 from .exome_vep import apply as apply_site
 from .family import assess_family
@@ -105,6 +110,7 @@ class Classifier:
     def classify(
         self, variant, context, annotation=None, overrides=None, ps3=None,
         *, local_population=None, local_splice=None, local_site=None,
+        local_alpha=None,
     ):
         context = prepare_context(context)
         if self.reference:
@@ -142,6 +148,8 @@ class Classifier:
                 apply_splice(row, local_splice)
             if local_site:
                 apply_site(row, local_site)
+            if local_alpha and row.get("gene") == "BMPR2":
+                local_alpha(row)
         # Keep patient observations and manual overrides within their original indication.
         pasted = [annotation] if isinstance(annotation, dict) else annotation or []
         vep_only = bool(pasted) and all(row.get("source") == "VEP INFO/CSQ" for row in pasted)
@@ -174,6 +182,10 @@ class Classifier:
                     if ctx.get("transcript") and ctx.get("inheritance"):
                         candidates = residue_candidates(self.experts, report["annotation"], ctx,
                                                         {ctx["disease"], *aliases})
+                        candidates.extend(public_candidates(
+                            self.pm1_atlas.db, self.panel_mane or self.mane,
+                            report, candidates,
+                        ))
                         for criterion in report["criteria"]:
                             related = [c for c in candidates if c["code"] == criterion["code"]]
                             if related:
@@ -279,10 +291,7 @@ class Classifier:
                     additional.append(row)
                 else:
                     match["vep"] = tags
-                    for predictor in ("revel", "spliceai", "alphamissense"):
-                        if predictor in row:
-                            match[predictor] = row[predictor]
-                            match[predictor + "_source"] = row[predictor + "_source"]
+                    merge_predictions(match, row)
             database = combine_annotations(additional, database)
         pasted = [annotation] if isinstance(annotation, dict) else annotation
         pasted = pasted or []
@@ -301,6 +310,7 @@ class Classifier:
         report["alerts"].extend(resolution["alerts"])
         if self.vcep_exclusion_needed(report, resolution):
             return report
+        spec = mechanism(report, annotation)
         generic = not resolution["matches"]
         aliases = card.get("disease_aliases", ())
         clinical_annotation = align_evidence_diseases(annotation, context, aliases)
@@ -314,8 +324,12 @@ class Classifier:
         curated_decisions(report, rows, decisions, allowed)
         evaluate_precomputed(report, clinical_annotation, rows, allowed,
                              self.experts if self.precalc else None, self.missense_specs)
+        store = self.panel_mane or self.mane
+        compare(spec, store, report, clinical_annotation, rows, allowed)
         self.pm1_atlas.evaluate(report, clinical_annotation, rows, allowed)
         apply_overrides(rows, overrides, allowed)
+        apply_specific(spec, store, report, clinical_annotation, rows, allowed)
+        reconcile(self.experts, report, clinical_annotation, rows, spec)
         if (rows["PM1"].get("origin") == "pm1_atlas" and rows["PM1"]["status"] == "applied"
                 and any(rows[c]["status"] == "applied" for c in ("PM5", "PP2", "PVS1"))):
             note(rows["PM1"], "Cotation automatique suspendue pour vérifier l’indépendance des critères.")

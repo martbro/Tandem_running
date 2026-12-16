@@ -9,8 +9,10 @@ from .exome_data import Research, default_folder
 from .exome_effects import reports
 from .exome_frequency import frequency_note
 from .exome_input import alleles, parse_options
+from .exome_mechanism import mechanism_note, panel_review
+from .exome_windows import explain
 from .exome_missense import observations, support
-from .exome_predict import lookup
+from .exome_predict import lookup, scores
 from .exome_score import assessment, origin
 from .exome_review import loss_note, rescue
 from .exome_splice import lookup as splice_scores
@@ -74,6 +76,18 @@ def save(db, a, r, options):
     )
 
 
+def alpha_provider(engine, resources, allele):
+    def annotate(row):
+        if row.get("alphamissense") is not None:
+            return
+        score = lookup(resources.alpha, allele, row, engine.pm1_atlas)
+        if score is not None:
+            row.update(
+                alphamissense=score, alphamissense_source="AlphaMissense hg38"
+            )
+    return annotate
+
+
 def prepare_item(engine, resources, item, options, stats):
     a, calls, warnings, line, csq = item
     state = "inconnu" if warnings else origin(calls, options)
@@ -86,30 +100,29 @@ def prepare_item(engine, resources, item, options, stats):
     if warnings:
         stats["quality_flags"] += 1
     splice = splice_scores(resources.splice, a, line)
-    results = list(reports(engine, a, line, csq, site, splice, hide))
+    alpha = alpha_provider(engine, resources, a)
+    results = list(reports(engine, a, line, csq, site, splice, hide, alpha))
     if not results:
         stats["unprojected"] += 1
-        results = [
-            {
-                "context": {},
-                "criteria": [],
-                "status": "out_of_scope",
-                "alerts": ["Projection indisponible ou hors périmètre."],
-            }
-        ]
+        results = [dict(
+            context={}, criteria=[], status="out_of_scope",
+            alerts=["Projection indisponible ou hors périmètre."],
+        )]
+    data["panel_review"] = panel_review(results)
     return state, data, results
 
 
 def enrich(engine, resources, a, report, data):
     ann = report.get("annotation") or {}
     ctx = report["context"]
-    am = lookup(resources.alpha, a, ann, engine.pm1_atlas)
+    am, window = scores(resources.alpha, a, ann, engine.pm1_atlas)
     obs = observations(engine.pm1_atlas.db, ann, ctx)
     rescue_data = rescue(engine.pm1_atlas.db, ann, ctx)
     weight = resources.hpo_weights.get(ctx.get("gene"), 0.5)
     return dict(
         data,
-        alpha=am,
+        alpha=am, alpha_window=window,
+        window_note=explain(window), mechanism_note=mechanism_note(report),
         missense=obs,
         rescue=rescue_data,
         pvs1_review=loss_note(ann, rescue_data),

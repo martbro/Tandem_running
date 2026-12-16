@@ -217,7 +217,7 @@ class Protein(unittest.TestCase):
     def test_all_new_specs(self):
         count = 0
         for policy in self.engine.missense_specs.values():
-            if "scope" not in policy:
+            if "scope" not in policy or "predictors" in policy:
                 continue
             row = self.pp3(policy["scope"]["gene"], 0.96)
             self.assertEqual(row["strength"], policy["PP3"][0]["strength"])

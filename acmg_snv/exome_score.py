@@ -1,6 +1,7 @@
 """Research ranking signals. Never write approximate points into ACMG rows."""
 
 from .exome_missense import tie as missense_tie
+from .exome_panel import alpha_score
 from .exome_frequency import adjustment
 from .exome_lof import LOSS, review
 
@@ -70,7 +71,7 @@ def prediction(ann, data, terms, applied, hints):
     ):
         hints["PP3"] = (1, f"SpliceAI {score}, épissage à vérifier")
         return
-    alpha = data.get("alpha") or ann.get("alphamissense")
+    alpha = alpha_score(ann, data)
     if alpha and alpha >= 0.792 and "missense_variant" in terms:
         hints["PP3"] = (1, f"AlphaMissense {alpha}, indice exploratoire")
 
@@ -78,6 +79,9 @@ def prediction(ann, data, terms, applied, hints):
 def signals(r, state, data, hits):
     ctx, ann = r["context"], r.get("annotation") or {}
     applied = {x["code"] for x in r["criteria"] if x["status"] == "applied"}
+    applied.update(
+        c["code"] for c in r["criteria"] if c.get("proposed_strength")
+    )
     terms = set(ann.get("consequence", "").split("&"))
     code, weight, text = impact(ctx, ann, terms, applied)
     hints = {code: (weight, text)} if code else {}
@@ -89,7 +93,9 @@ def signals(r, state, data, hits):
         label = "exact" if weight == 0.5 else "par ancêtre informatif"
         hints["PP4"] = (weight, f"Recoupement HPO {label} au niveau du gène")
     for row in r["criteria"]:
-        if row.get("comparator_candidates") and not applied & {"PS1", "PM5"}:
+        candidates = row.get("comparator_candidates", [])
+        expert = any(not c.get("review_only") for c in candidates)
+        if expert and not applied & {"PS1", "PM5"}:
             hints[row["code"]] = (1, "Comparateur du panel à vérifier")
             break
     return regional_hint(hints, r.get("screening") or {})
@@ -156,7 +162,7 @@ def tie_break(ann, regional, data):
     if terms & LOSS:
         return 4
     if terms & {"missense_variant"}:
-        am = data.get("alpha") or ann.get("alphamissense")
+        am = alpha_score(ann, data)
         return 2 + (am if am is not None else 0.5) + 0.25 * regional
     if terms & LENGTH:
         return 2

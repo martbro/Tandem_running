@@ -1,6 +1,7 @@
-"""REVEL-only PP3 branches pinned to a single released CSpec rule set."""
+"""Missense prediction branches pinned to a single released CSpec rule set."""
 
 from .rule_results import number
+from .exome_panel import panel_predictions
 
 
 def matches(report, ann, policy):
@@ -10,7 +11,7 @@ def matches(report, ann, policy):
         return False
     if ann.get("gene") != scope["gene"] or ctx.get("gene") != scope["gene"]:
         return False
-    if ann.get("projection_conflict") or ann.get("revel_applicable") is False:
+    if ann.get("projection_conflict"):
         return False
     guides = [g for g in report["vcep"]["guidance"] if g["exact"]]
     if len(guides) != 1 or guides[0].get("detail_sha256") != policy["sha256"]:
@@ -27,8 +28,16 @@ def qualifying(score, test):
 
 
 def apply_pp3(report, ann, rows, allowed, policy):
+    if not matches(report, ann, policy):
+        return
+    if "predictors" in policy:
+        return panel_predictions(ann, policy, rows, allowed)
+    apply_single(ann, rows, allowed, policy)
+
+
+def apply_single(ann, rows, allowed, policy):
     row = rows["PP3"]
-    if row["status"] != "not_evaluable" or not matches(report, ann, policy):
+    if row["status"] != "not_evaluable" or ann.get("revel_applicable") is False:
         return
     if any(rows[c]["status"] == "applied" for c in ("PVS1", "BP4")):
         return

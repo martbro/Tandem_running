@@ -21,6 +21,7 @@ from .exome_rank import (
     unpack,
 )
 from .exome_splice import install as install_splice
+from .exome_shortlist import supplement
 
 
 def annotated(db, rows):
@@ -43,7 +44,10 @@ def export(db, path, stats, options):
     short = [
         r for r in rows if r["category"] == "primary" and r["rank"] <= n + m
     ]
-    for name, entries in [("revue", short), ("complet", rows)]:
+    extra = supplement(db, rows, n + m)
+    stats["missense_extra"] = len(extra)
+    exports = [("revue", short), ("complet", rows), ("faux_sens", extra)]
+    for name, entries in exports:
         with (path / f"{name}.tsv").open(
             "w", encoding="utf-8-sig", newline=""
         ) as out:
@@ -120,8 +124,28 @@ def installers(sub):
     alpha.set_defaults(run=lambda x: install_alpha(x.input, x.directory))
 
 
+def validation(sub):
+    def execute(args):
+        from catalogue.exome.validation import download, run
+
+        return download(args) if args.prepare_giab else run(args)
+
+    setup = sub.add_parser("setup-validation", help="Préparer HG004 et HG006")
+    setup.add_argument("--directory", default=default_folder())
+    setup.set_defaults(run=execute, prepare_giab=True)
+    cmd = sub.add_parser("validate-missense", help="Tester les faux-sens")
+    cmd.add_argument("--directory", default=default_folder())
+    cmd.add_argument("--giab", help="Dossier contenant HG004 et HG006")
+    cmd.add_argument("-o", "--output", required=True)
+    cmd.add_argument("--audit", action="store_true", help="Cibles manquées")
+    cmd.add_argument("--series", choices=("013", "014"), default="014")
+    cmd.add_argument("--no-gnomad", action="store_true", help="Témoin seul")
+    cmd.set_defaults(run=execute, prepare_giab=False)
+
+
 def commands(sub, resources, nonnegative):
     installers(sub)
+    validation(sub)
     cmd = sub.add_parser("exome", help="Trier les hypothèses du proposant")
     resources(cmd)
     cmd.add_argument("input", help="VCF GRCh38 mono ou multi-échantillon")
