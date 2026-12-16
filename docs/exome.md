@@ -1,4 +1,4 @@
-# Prioriser un exome GRCh38 avec Tandem 0.12.0
+# Prioriser un exome GRCh38 avec Tandem 0.13.0
 
 **Usage de recherche.** La liste initiale organise la revue. Un rang bas ou
 une liste vide ne permettent pas d’écarter un diagnostic. Sur 91 paires de réplication,
@@ -323,6 +323,7 @@ le change pour une seule commande. Aucun téléchargement à l’analyse.
 | Sortie | Contenu |
 |---|---|
 | `revue.tsv` | Premières hypothèses principales, 20 puis 30 par défaut, réglables par `--top` et `--extra` |
+| `faux_sens.tsv` | Jusqu’à dix faux-sens hors de la revue principale, avec justification |
 | `complet.tsv` | Toutes les listes, une ligne par allèle ou paire et par catégorie, meilleure indication affichée |
 | `criteres.jsonl.gz` | Détail individuel par allèle, gène, maladie et transmission, y compris les autres indications |
 | `paires_ar.tsv` | Combinaisons récessives admissibles et discordances de phase, même si une autre hypothèse occupe la ligne principale |
@@ -454,9 +455,42 @@ PM5, PP2, BP1, BP4 ou PVS1 appliqué. Les exports indiquent `missense_tie`,
 `missense_reason`, `rmc_oe`, `rmc_p` et `uniprot_regions`. Une observation
 peut être visible sans modifier le rang.
 
+### Revoir les faux-sens hors Top 50
+
+Dans la vue Exome, choisir **Faux-sens hors Top 50 · 10 maximum** puis
+ouvrir le détail d’une ligne ou exporter la sélection. En ligne de commande,
+lire `faux_sens.tsv` après `revue.tsv`. Le seuil d’exclusion est la somme de
+`--top` et `--extra` (50 par défaut). Les deux allèles d’une paire déjà
+présente sont exclus. Chaque allèle supplémentaire apparaît une seule fois.
+Les champs `review_reason`, `alphamissense`, `revel` et `cadd_phred`
+facilitent la vérification. La liste ne modifie aucun rang principal,
+critère ou point ACMG.
+
+Seules les hypothèses principales de priorité positive ou nulle sont
+candidates. Le filtre écarte les alertes qualité, les conflits de projection,
+les pénalités de fréquence ou d’assertion et les hypothèses où BP4, BS3,
+BA1, BS1, BP1 ou PVS1 est appliqué. Un PS3 appliqué est prioritaire.
+Les seuils exploratoires suivants ordonnent ensuite les candidats selon
+le premier niveau satisfait. Les scores ne s’additionnent pas.
+
+| Niveau de tri | Condition |
+|---|---|
+| 3 | AlphaMissense ≥ 0,792 ou REVEL ≥ 0,773 |
+| 2 | AlphaMissense ≥ 0,564 ou REVEL ≥ 0,644 |
+| 1 | Indice régional décrit ci-dessus et (AlphaMissense > 0,34 ou REVEL > 0,29) |
+
+Sans niveau atteint, seul PS3 permet l’inclusion. Un désaccord marqué
+annule le niveau prédictif si AlphaMissense ≥ 0,564 et REVEL ≤ 0,29, ou
+si REVEL ≥ 0,644 et AlphaMissense ≤ 0,169. À niveau égal, l’indice régional,
+la priorité individuelle puis le score prédictif maximal départagent les
+candidats. La valeur AlphaMissense fournie prime sur l’index, y compris
+zéro. Un prédicteur explicitement inapplicable est ignoré pour ce tri.
+
+[Résultats et comparaison à budget égal](../catalogue/exome/calibration-0.13.0.md).
+
 ### Examiner les propositions PP3 des panels ClinGen
 
-Les seize nouveaux profils partiels utilisent uniquement REVEL pour les
+Les seize profils partiels de la version 0.11 utilisent REVEL pour les
 faux-sens. Fournir `REVEL` ou `REVEL_score` dans les annotations VEP, ou
 `revel` dans l’annotation Tandem. Le moteur vérifie l’unicité du guide exact,
 le gène, la maladie MONDO, la transmission, la version et l’empreinte CSpec.
@@ -478,3 +512,46 @@ ne sont pas automatisées.
 
 Aucun arrondi pour combler les intervalles entre bornes.
 [Versions, périmètres et liens vers les sources ClinGen](../acmg_snv/data/missense-specifications.json).
+
+### Vérifier les 21 profils supplémentaires de la version 0.13
+
+Ces profils partiels concernent les substitutions annotées exactement
+`missense_variant` dans le périmètre CSpec indiqué dans le fichier lié
+ci-dessus. Les mêmes contrôles de périmètre s’appliquent. Un résultat
+d’ARN confirmé, un conflit de projection ou un PVS1, PP3 ou BP4 appliqué
+bloquent cette étape. Un seul critère prédictif est retenu. La proposition
+reste à vérifier avec la spécification complète du panel.
+
+Dans le tableau, R désigne REVEL, A AlphaMissense, C CADD PHRED et S le
+maximum des deltas SpliceAI. Les intervalles indiqués incluent leurs bornes.
+Une case vide de mesure ne remplit aucune condition.
+
+| Gène | PP3 d’appui | PP3 modéré | PP3 fort |
+|---|---|---|---|
+| MYBPC3, TNNI3, TPM1, ACTC1, MYL2, MYL3, MRAS | R ≥ 0,70 | — | — |
+| RUNX1 | R ≥ 0,88 ou S ≥ 0,38 | — | — |
+| MYOC | R 0,644–0,772 | R 0,773–0,931 | R ≥ 0,932 |
+| ACADVL, SLC6A8 | R > 0,75 | — | — |
+| DICER1 | R ≥ 0,75 | — | — |
+| GATM, IDUA | R 0,644–0,773 | R > 0,773 | — |
+| ABCA4 | R 0,644–0,772 | R > 0,772 | — |
+| HBB, HBA2 | R > 0,80 ou S > 0,30 | — | — |
+| CTLA4, PIK3CD | R ≥ 0,644 et C ≥ 25,3 | — | — |
+| PIK3R1 | R ≥ 0,644 et C ≥ 26 | — | — |
+| BMPR2 | Au moins deux parmi R ≥ 0,644, A ≥ 0,792 et C ≥ 25,3 | — | — |
+
+Trois profils proposent aussi BP4. Tandem exige par prudence une mesure
+SpliceAI basse sans effet d’épissage prédit. Avec VEP, les quatre deltas
+doivent être disponibles. L’absence de score laisse BP4 en attente.
+
+| Gène | Condition d’épissage | BP4 d’appui | BP4 modéré | BP4 fort |
+|---|---|---|---|---|
+| RUNX1 | S ≤ 0,20 | R < 0,50 | — | — |
+| MYOC | S ≤ 0,10 | R 0,184–0,290 | R 0,017–0,183 | R ≤ 0,016 |
+| BMPR2 | S ≤ 0,10 | Deux parmi R ≤ 0,29, A ≤ 0,169 et C ≤ 22,7 | — | — |
+
+Fournir le champ VEP `CADD_PHRED` (échelle PHRED de 0 à 99) ou
+`cadd_phred` dans l’annotation Tandem. Le score brut CADD est ignoré.
+Pour BMPR2, l’analyse d’exome peut compléter une mesure AlphaMissense
+absente à partir de l’index local après vérification de la correspondance
+protéique. Le kit ne distribue pas les données CADD.

@@ -8,6 +8,15 @@ nécessaires à l’exécution.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
+La version 0.13.0 ajoute une liste facultative de dix faux-sens au maximum
+hors Top 50 et des propositions PP3 ou BP4 pour 21 gènes supplémentaires.
+À budget égal sur 276 simulations par groupe sans index gnomAD complet,
+la revue ciblée retrouve 174 cibles P/LP et 9 témoins B/LB, contre 161 et 6
+pour le Top 60. Les résultats restent exploratoires.
+
+[Utiliser la liste et vérifier les seuils](docs/exome.md#revoir-les-faux-sens-hors-top-50) ·
+[Reproduire la comparaison hors ligne](catalogue/exome/calibration-0.13.0.md)
+
 La version 0.12.0 reconnaît les VCF de sites gnomAD exomes v4.1.1 GRCh38.
 Sous Windows, fermer Tandem et ouvrir PowerShell dans le dossier du kit.
 Si les 24 fichiers officiels sont dans `D:\Gnomad.exomes.v4.1.1`, lancer

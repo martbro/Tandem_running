@@ -4,6 +4,11 @@ Les scripts n’exigent aucune donnée du laboratoire. Le dépôt ne contient
 ni les dossiers publics individuels ni les génomes simulés. Utiliser un
 répertoire de travail distinct du dépôt pour les sources et les résultats.
 
+## Revue des faux-sens à budget égal
+
+[Tester le Top 50 et dix faux-sens contre le Top 60](calibration-0.13.0.md).
+Le kit contient les cibles ClinVar et les commandes de reproduction.
+
 ## Réduction du bruit et revue secondaire
 
 [Essais sur extraits gnomAD v4.1.1 et audit des cibles manquées](calibration-0.12.0.md).
