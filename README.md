@@ -8,6 +8,18 @@ nécessaires à l’exécution.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
+La version 0.12.0 reconnaît les VCF de sites gnomAD exomes v4.1.1 GRCh38.
+Sous Windows, fermer Tandem et ouvrir PowerShell dans le dossier du kit.
+Si les 24 fichiers officiels sont dans `D:\Gnomad.exomes.v4.1.1`, lancer
+une seule fois la commande suivante. Elle fonctionne sans réseau.
+
+```powershell
+.\Tandem.cmd index-population --require-all --resume
+```
+
+[Installation, reprise et comparaison des listes](docs/exome.md#préparer-les-fréquences-gnomad-pour-les-exomes) ·
+[Résultats sur extraits et revue des cibles manquées](catalogue/exome/calibration-0.12.0.md)
+
 La version 0.11.0 affine le tri par fréquence et le départage des faux-sens.
 Elle ajoute seize profils partiels PP3 et une similarité HPO facultative
 avec `index-hpo`. Sur 487 gènes supplémentaires, 392 cibles P/LP figurent

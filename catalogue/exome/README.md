@@ -4,6 +4,10 @@ Les scripts n’exigent aucune donnée du laboratoire. Le dépôt ne contient
 ni les dossiers publics individuels ni les génomes simulés. Utiliser un
 répertoire de travail distinct du dépôt pour les sources et les résultats.
 
+## Réduction du bruit et revue secondaire
+
+[Essais sur extraits gnomAD v4.1.1 et audit des cibles manquées](calibration-0.12.0.md).
+
 ## Faux-sens, fréquences et similarité HPO
 
 [Résultats 0.11.0 et contrôle sur 487 gènes supplémentaires](calibration-0.11.0.md).

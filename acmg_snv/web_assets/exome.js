@@ -61,6 +61,8 @@ function explain(r,body = el("body")) {
   if (r.frequency_note) body.append(node("p",r.frequency_note));
   missense(body,r);
   projection(body,r.annotation);
+  if (r.observations.pvs1_review)
+    body.append(node("p","PVS1 · " + r.observations.pvs1_review));
   if (r.hpo.length) body.append(node("p", "HPO · " + r.hpo.join(", ")));
   for (const message of [...r.quality,...r.alerts])
     body.append(node("p",message));
@@ -109,6 +111,11 @@ function projection(body,ann) {
     (100*fields.protein_fraction_lost).toFixed(1) + " %");
   if (geo.exon_skip_prediction) lines.push("Saut hypothétique " +
     JSON.stringify(geo.exon_skip_prediction));
+  if (ann.revel != null) lines.push("REVEL " + ann.revel +
+    " (" + (ann.revel_source || "source non précisée") + ")");
+  const starts = geo.downstream_in_frame_atg_residues;
+  if (starts?.length) lines.push("Premier ATG en phase en aval · résidu " +
+    starts[0] + " (activité à vérifier)");
   if (ann.spliceai != null) lines.push("SpliceAI " + ann.spliceai +
     " (" + (ann.spliceai_source || "source non précisée") + ")");
   if (ann.spliceai_donor_loss != null) lines.push("Perte du donneur " +
@@ -131,6 +138,15 @@ function population(body,site) {
   body.append(node("p",lines.join(" · ")));
 }
 
+function publications(c) {
+  const papers = (c.reviewed_publications || []).map(x =>
+    "PMID " + x.pmid + (x.used ? " utilisé" : " à revoir"));
+  const matches = (c.comparator_candidates || []).map(x =>
+    "Comparateur à vérifier · " + x.allele + " " + x.classification +
+    " · " + x.url);
+  return [...new Set([...papers,...matches])].join(" · ");
+}
+
 function criteria(body, rows) {
   const table = node("table","");
   const head = node("tr","");
@@ -141,7 +157,8 @@ function criteria(body, rows) {
   for (const c of rows) {
     const reason = [c.reason,c.lead && "Tri · " + c.lead,
       c.varaico && "Varaico · " + (c.varaico.observation_to_check || "signalé"),
-      c.review_inputs?.variables,c.source].filter(Boolean).join(" · ");
+      publications(c),c.review_inputs?.variables,c.source]
+      .filter(Boolean).join(" · ");
     fill(table,[c.code,labels[c.status] || c.status,
       labels[c.strength] || c.strength,c.points,reason]);
   }
@@ -157,10 +174,11 @@ function pairReview(pairs) {
     "Aucun point ACMG supplémentaire."));
   const table = node("table","");
   fill(table,["Gène et transcrit","Maladie","Allèles","Phase",
-    "Indices individuels","Bonus de tri possible"]);
+    "Indices individuels","Priorités A / B","Bonus de tri possible"]);
   for (const p of pairs) {
     fill(table,[p.gene + " · " + p.transcript,p.disease,
-      p.allele + " + " + p.partner,p.phase,p.pair_support + "/2",p.bonus]);
+      p.allele + " + " + p.partner,p.phase,p.pair_support + "/2",
+      p.priority_a + " / " + p.priority_b,p.bonus]);
   }
   more.append(table);
   el("body").append(more);
@@ -216,13 +234,14 @@ async function page(start) {
   el("next").disabled = end >= data.total;
 }
 
-async function download() {
-  const data = await post("page",{...filters(),export:true});
+async function download(pairs=false) {
+  const data = await post("page",
+    {...filters(),export:true,export_pairs:pairs});
   const blob = new Blob(["\ufeff", data.tsv],
     {type:"text/tab-separated-values"});
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = "revue-exome.tsv";
+  link.download = pairs ? "paires_ar.tsv" : "revue-exome.tsv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href),1000);
 }
@@ -238,7 +257,9 @@ function showStats(s) {
     s.public_index ? "ClinVar et HPO chargés" : "Index complémentaire absent",
     s.ontology ? "Similarité HPO active" : "Sans similarité HPO",
     s.alpha_index ? "AlphaMissense chargé" : "Sans index AlphaMissense",
-    "gnomAD · " +
+    (s.gnomad.pending ? "v4.1.1 incomplète, v4.1 conservée · " : "") +
+      (Object.keys(s.gnomad.files).length ? s.gnomad.release : "gnomAD") +
+      " · " +
       Object.values(s.gnomad.files).filter(f=>!f.extract).length +
       "/24 chromosomes complets · " +
       counted(Object.values(s.gnomad.files).filter(f=>f.extract).length,
@@ -285,3 +306,4 @@ el("previous").onclick = () => page(offset-Number(el("limit").value))
   .catch(reportError);
 el("close").onclick = () => el("detail").close();
 el("export").onclick = () => download().catch(reportError);
+el("pairs").onclick = () => download(true).catch(reportError);

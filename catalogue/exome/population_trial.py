@@ -37,9 +37,20 @@ def counts(keys, index):
     return {"alleles": len(keys), "pass": hits, "frequent": common}
 
 
-def trial(folder, names, directory):
+def pooled(keys, path):
+    with path.open("x", encoding="ascii", newline="") as out:
+        print("##fileformat=VCFv4.2", file=out)
+        print("#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO", file=out)
+        for key in sorted(keys):
+            c, p, ref, alt = key.split(":")
+            print(c, p, ".", ref, alt, ".", "PASS", ".", sep="\t", file=out)
+
+
+def trial(folder, names, directory, vcf=None):
     groups = {name: shortlist(folder / (name + ".db")) for name in names}
     groups["distinct"] = set().union(*groups.values())
+    if vcf:
+        pooled(groups["distinct"], vcf)
     with closing(Population(directory)) as index:
         return {
             "complete": coverage(index.status),
@@ -52,5 +63,7 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("names", nargs="+")
     p.add_argument("--directory", type=Path, required=True)
+    p.add_argument("--pooled-vcf", type=Path)
     args = p.parse_args()
-    print(json.dumps(trial(args.folder, args.names, args.directory), indent=2))
+    result = trial(args.folder, args.names, args.directory, args.pooled_vcf)
+    print(json.dumps(result, indent=2))

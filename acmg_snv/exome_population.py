@@ -1,6 +1,5 @@
-"""One local SQLite shard per gnomAD v4.1 exome sites file."""
+"""One local SQLite shard per gnomAD v4.1 or v4.1.1 exome sites file."""
 
-import csv
 import gzip
 import hashlib
 import json
@@ -11,12 +10,15 @@ from contextlib import closing
 from pathlib import Path
 
 from .annotations import readonly_db
+from .exome_vep import extra
 from .model import CHROMOSOMES
 
-RELEASE = "gnomAD exomes v4.1 GRCh38"
-NAME = re.compile(
-    r"gnomad\.exomes\.v4\.1\.sites\.chr(\d+|X|Y)\.vcf(?:\.bgz|\.gz)?"
+from .exome_gnomad import (
+    LATEST, check_size, chromosome, identity, location, manifest, plan,
+    release, sources,
 )
+
+RELEASE = release("4.1")
 REQUIRED = {"AC", "AN", "grpmax", "AC_grpmax", "AN_grpmax", "fafmax_faf95_max"}
 FIELDS = (
     "ac",
@@ -31,19 +33,10 @@ FIELDS = (
 )
 
 
-def manifest():
-    path = Path(__file__).with_name("data") / "gnomad-v4.1.tsv"
-    with path.open(encoding="ascii") as f:
-        return {r["chrom"]: r for r in csv.DictReader(f, delimiter="\t")}
-
-
 def fingerprints(path, chrom, extract):
-    expected = manifest()[chrom]
-    if not extract and path.stat().st_size != int(expected["bytes"]):
-        raise ValueError(
-            f"Taille inattendue de {path}. Pour un extrait "
-            "volontaire, préciser --extract."
-        )
+    expected = manifest(identity(path)[0])[chrom]
+    if not extract:
+        check_size(path, expected)
     sha = hashlib.sha256()
     md5 = hashlib.md5(usedforsecurity=False)
     with path.open("rb") as f:
@@ -55,24 +48,20 @@ def fingerprints(path, chrom, extract):
     return sha.hexdigest()
 
 
-def chromosome(path):
-    match = NAME.fullmatch(path.name)
-    if not match or match[1] not in CHROMOSOMES:
-        raise ValueError(f"Nom de fichier gnomAD exomes v4.1 attendu : {path}")
-    return match[1]
-
-
 def header(src, chrom):
     fields = set()
+    columns = []
     assembly = False
     for line in src:
         if line.startswith(f"##contig=<ID=chr{chrom},"):
             assembly = "assembly=gnomAD_GRCh38" in line
         if line.startswith("##INFO=<ID="):
             fields.add(line[11:].split(",", 1)[0])
+        if line.startswith("##INFO=<ID=vep,") and "Format: " in line:
+            columns = line.split("Format: ", 1)[1].split('"')[0].split("|")
         if line.startswith("#CHROM\t"):
             if assembly and REQUIRED <= fields:
-                return
+                return columns
             break
     raise ValueError(f"En-tête gnomAD GRCh38 invalide pour chr{chrom}.")
 
@@ -121,7 +110,7 @@ def values(info):
 
 
 def records(src, chrom):
-    header(src, chrom)
+    columns = header(src, chrom)
     for line in src:
         c, p, _, ref, alt, _, filt, info = line.rstrip().split("\t", 7)
         if c != "chr" + chrom or int(p) < 1:
@@ -132,17 +121,18 @@ def records(src, chrom):
             continue
         measures = values(info)
         if measures[1] or measures[4]:
-            yield (int(p), ref, alt, *measures)
+            payload = extra(columns, info, ref, alt)
+            yield (int(p), ref, alt, *measures, payload)
 
 
 def load(db, path, chrom, sha, extract):
     db.execute("""CREATE TABLE site(pos INTEGER,ref TEXT,alt TEXT,
-        ac,an,grp,ga,gn,faf,fg,fan,hom,PRIMARY KEY(pos,ref,alt))
+        ac,an,grp,ga,gn,faf,fg,fan,hom,vep,PRIMARY KEY(pos,ref,alt))
         WITHOUT ROWID""")
     opener = open if path.suffix == ".vcf" else gzip.open
     with opener(path, "rt", encoding="utf-8") as src:
         db.executemany(
-            "INSERT INTO site VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO site VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
             records(src, chrom),
         )
     total = db.total_changes
@@ -151,13 +141,14 @@ def load(db, path, chrom, sha, extract):
     db.execute("CREATE TABLE source(release,chrom,sha256,sites,extract)")
     db.execute(
         "INSERT INTO source VALUES(?,?,?,?,?)",
-        (RELEASE, chrom, sha, total, int(extract)),
+        (release(identity(path)[0]), chrom, sha, total, int(extract)),
     )
     return total, sha
 
 
 def install(path, folder, replace=False, extract=False):
     chrom = chromosome(path)
+    folder = location(folder, identity(path)[0])
     folder.mkdir(exist_ok=True, parents=True)
     dest = folder / f"gnomad-{chrom}.sqlite"
     if dest.exists() and not replace:
@@ -182,6 +173,7 @@ def reused(folder, path, existing, extract):
         raise ValueError(f"Type d’index différent pour chr{chrom}.")
     if fingerprints(path, chrom, extract) != known["sha256"]:
         raise ValueError(f"Source différente pour chr{chrom}.")
+    folder = location(folder, identity(path)[0])
     with closing(readonly_db(folder / f"gnomad-{chrom}.sqlite")) as db:
         if db.execute("PRAGMA quick_check").fetchone() != ("ok",):
             raise ValueError(f"Index endommagé pour chr{chrom}.")
@@ -191,18 +183,15 @@ def reused(folder, path, existing, extract):
 
 def build(args):
     folder = Path(args.directory)
-    paths = []
-    for path in map(Path, args.inputs):
-        if path.is_dir():
-            paths.extend(
-                sorted(p for p in path.iterdir() if NAME.fullmatch(p.name))
-            )
-        else:
-            paths.append(path)
-    if not paths or len({chromosome(p) for p in paths}) != len(paths):
-        raise ValueError("Fichiers absents ou chromosome fourni deux fois.")
-    existing = inventory(folder)["files"] if args.resume else {}
-    for path in paths:
+    paths = sources(args.inputs)
+    version = identity(paths[0])[0]
+    info = plan(paths, args.extract, args.require_all)
+    print(json.dumps(info), flush=True)
+    if args.check:
+        return
+    existing = shards(folder, version)["files"] if args.resume else {}
+    for i, path in enumerate(paths, 1):
+        print(f"[{i}/{len(paths)}] {path.name}", flush=True)
         if reused(folder, path, existing, args.extract):
             continue
         total, sha = install(path, folder, args.replace, args.extract)
@@ -210,14 +199,16 @@ def build(args):
     print(json.dumps(inventory(folder)))
 
 
-def inventory(folder):
+def shards(folder, version):
+    folder = location(folder, version)
+    label = release(version)
     present = {}
     for chrom in sorted(CHROMOSOMES):
         path = folder / f"gnomad-{chrom}.sqlite"
         if path.is_file():
             with closing(readonly_db(path)) as db:
                 row = db.execute("SELECT * FROM source").fetchone()
-            if not row or row[:2] != (RELEASE, chrom):
+            if not row or row[:2] != (label, chrom):
                 raise ValueError(f"Index de fréquences incompatible : {path}")
             present[chrom] = {
                 "sha256": row[2],
@@ -225,16 +216,32 @@ def inventory(folder):
                 "extract": bool(row[4]),
             }
     return {
-        "release": RELEASE,
+        "release": label,
         "files": present,
         "missing": sorted(CHROMOSOMES - present.keys()),
     }
+
+
+def inventory(folder):
+    current = shards(folder, LATEST)
+    if not current["missing"] and not any(
+        item["extract"] for item in current["files"].values()
+    ):
+        return current
+    legacy = shards(folder, "4.1")
+    if not legacy["files"]:
+        return current
+    if current["files"]:
+        legacy["pending"] = current
+    return legacy
 
 
 class Population:
     def __init__(self, folder):
         self.folder = Path(folder)
         self.status = inventory(self.folder)
+        if self.status["release"] == release(LATEST):
+            self.folder = location(self.folder, LATEST)
         self.opened = {}
 
     def lookup(self, a):
@@ -253,7 +260,10 @@ class Population:
             .fetchone()
         )
         if row:
-            return dict(zip(FIELDS, row[3:]), source=RELEASE)
+            info = dict(zip(FIELDS, row[3:]), source=self.status["release"])
+            if len(row) > 12 and row[12]:
+                info.update(json.loads(row[12]))
+            return info
 
     def close(self):
         for db in self.opened.values():
@@ -266,7 +276,7 @@ def annotation(site):
     row = {
         "population_pass": True,
         "population_eligible": False,
-        "population_source": RELEASE,
+        "population_source": site.get("source", RELEASE),
         "population_group": site["group"],
         "population_ac": site["group_ac"],
         "population_an": site["group_an"],

@@ -1,4 +1,4 @@
-# Prioriser un exome GRCh38 avec Tandem 0.11.0
+# Prioriser un exome GRCh38 avec Tandem 0.12.0
 
 **Usage de recherche.** La liste initiale organise la revue. Un rang bas ou
 une liste vide ne permettent pas d’écarter un diagnostic. Sur 91 paires de réplication,
@@ -92,29 +92,51 @@ sources, les mises à jour temporaires, les résultats et les sauvegardes.
 ### Préparer les fréquences gnomAD pour les exomes
 
 Le kit couvre les exons MANE et huit bases flanquantes. Il contient deux
-petits extraits historiques de gnomAD. Pour la couverture étendue, récupérer
-les fichiers officiels de [gnomAD exomes v4.1 GRCh38](https://gnomad.broadinstitute.org/downloads).
-Le [tableau des 24 fichiers](../acmg_snv/data/gnomad-v4.1.tsv) donne
-les URL directes, les tailles en octets et les empreintes MD5 du fournisseur.
-Le total est de **198,44 Go compressés**. Prévoir aussi l’espace des index et
-des fichiers temporaires. Aucun téléchargement automatique de ces VCF.
+petits extraits historiques de gnomAD. Pour étendre la couverture, utiliser
+les **24 VCF de sites gnomAD exomes v4.1.1 GRCh38** (199,24 Go compressés).
+[Liens, tailles et MD5 officiels](../acmg_snv/data/gnomad-v4.1.1.tsv) ·
+[Source gnomAD](https://gnomad.broadinstitute.org/downloads).
 
-Sous Windows, enregistrer les fichiers choisis dans `D:\sources\gnomAD`.
-Conserver leurs noms et leur compression. Le SSD peut être alimenté un
-chromosome à la fois. Fermer le serveur pendant les mises à jour.
+Si les fichiers sont déjà sur le SSD, aucun téléchargement n’est nécessaire.
+Laisser les fichiers compressés et conserver leurs noms officiels tels que
+`gnomad.exomes.v4.1.1.sites.chr13.vcf.bgz`. Les fichiers .tbi sont ignorés.
+L’import attend les VCF, pas une table Hail ou une base SQLite tierce.
+
+Fermer le serveur Tandem. Dans PowerShell, depuis le dossier contenant
+`Tandem.cmd`, lancer la commande suivante. Sans chemin explicite, elle cherche
+dans `D:\Gnomad.exomes.v4.1.1` et ses sous-dossiers.
 
 ```powershell
-.\Tandem.cmd index-population D:\sources\gnomAD --resume
+.\Tandem.cmd index-population --require-all --resume
 ```
 
-La commande vérifie la taille et l’empreinte officielle, lit les données en
-flux et crée un fichier par chromosome dans `D:\Tandem\ressources`, par exemple
-`gnomad-22.sqlite`. Les fichiers ainsi préparés sont détectés au lancement
-d’une analyse d’exome, sans manifeste supplémentaire ni tabix. Avec
-`--resume`, la commande vérifie aussi le SHA-256 de la source et la cohérence
-SQLite avant de sauter un index déjà construit. Pour renouveler un chromosome,
-fournir son fichier avec `--replace`. Le remplacement a lieu après validation
-du nouvel index. Une erreur laisse les autres chromosomes en place.
+Le contrôle des noms, doublons et tailles précède toute écriture.
+Pour effectuer uniquement ce contrôle, utiliser la première commande
+ci-dessous. La seconde illustre un autre emplacement de la source.
+
+```powershell
+.\Tandem.cmd index-population --require-all --check
+.\Tandem.cmd index-population "E:\sources\exomes" --require-all --resume
+```
+
+Pendant l’import, chaque VCF est vérifié par MD5, puis lu en flux. L’index
+est construit dans un répertoire temporaire sur le SSD et installé par
+chromosome. Prévoir de la place pour les fichiers sources, les index, un
+éventuel ancien jeu d’index et la construction temporaire. Après interruption,
+relancer la même commande. La reprise vérifie le SHA-256 et la cohérence
+SQLite des chromosomes terminés et reprend au début du chromosome interrompu.
+Pour remplacer volontairement un index, fournir son VCF avec `--replace`
+à la place de `--resume`, sans `--require-all`.
+
+La v4.1.1 est indexée dans `D:\Tandem\ressources\gnomad-v4.1.1`, ou sous le
+dossier défini par `--directory` ou `TANDEM_EXOME_DATA`. L’ancienne
+[v4.1](../acmg_snv/data/gnomad-v4.1.tsv) reste lisible au niveau supérieur.
+Si les deux existent, Tandem conserve la v4.1 jusqu’à ce que les 24 index
+v4.1.1 soient complets. Le bilan signale alors la version en attente dans
+`gnomad.pending`. Les versions ne sont jamais combinées entre chromosomes.
+Sans anciens index, une importation partielle est utilisable en omettant
+`--require-all`. Vérifier la version active et **24/24 chromosomes complets**
+dans l’interface avant d’interpréter une comparaison à couverture étendue.
 
 Pour tester un extrait volontaire, conserver les en-têtes et le nom du
 chromosome et employer `--extract`, idéalement dans un dossier de test.
@@ -133,6 +155,30 @@ PM2. Les données cliniques déjà qualifiées restent prioritaires pour la
 classification. L’ancien [index de mesures SNV et REVEL](precalcul-acmg.md)
 reste disponible pour les manifestes personnalisés.
 
+Les nouveaux index conservent aussi des annotations VEP pour les SNV PASS.
+REVEL est récupéré si le maximum MANE ou canonique correspond à un unique
+changement protéique, avec le même gène, le même transcrit NM versionné et
+la même substitution que l’annotation de travail. Un score déjà fourni
+reste prioritaire. Les anciens index restent lisibles. Leur reconstruction
+est nécessaire pour obtenir ces annotations supplémentaires.
+
+Les champs `pvs1_review`, `revel`, `revel_source` et `gnomad_source` complètent
+les exports. LOFTEE HC ou LC, ses filtres et ses avertissements sont indiqués
+lorsque l’allèle, le gène, le transcrit MANE et la conséquence concordent.
+La fiche recherche aussi les autres transcrits MANE du gène et les régions
+UniProt potentiellement perdues à partir du stop prématuré, ou avant le
+premier ATG en phase en cas de perte du codon initiateur. Pour un décalage
+du cadre, la zone avant le nouveau stop peut déjà être altérée. La fiche
+abrège à quatre régions, le champ `observations.rescue` du JSON garde la liste.
+Ces indices ne démontrent ni un sauvetage fonctionnel, ni le caractère
+critique de la région, ni la force de PVS1.
+
+Les colonnes `comparators`, `reviewed_publications` et `varaico` distinguent
+les comparateurs du panel à vérifier pour PS1 ou PM5, les publications
+revues avec leur statut d’utilisation et les liens bibliographiques.
+Pour PS4, vérifier l’indépendance des cas et l’enrichissement. Une mention
+dans Varaico ne suffit pas à compter un cas ni à augmenter la force.
+
 ### Comparer le classement avec et sans l’index d’exomes
 
 ```powershell
@@ -141,8 +187,9 @@ reste disponible pour les manifestes personnalisés.
 
 Cette option en ligne de commande traite deux fois le même VCF local.
 Les deux passages utilisent les mêmes options, VEP, extraits du kit et
-ressources complémentaires. Seule la consultation des index créés par
-`index-population` est désactivée lors du passage de référence. Fermer les
+ressources complémentaires, y compris les scores REVEL et LOFTEE disponibles.
+Seules les fréquences des index construits avec `index-population` sont
+masquées lors du passage de référence. Fermer les
 outils de mise à jour pendant l’essai. Prévoir de la place pour une copie
 temporaire du VCF décompressé et les bases de travail.
 
@@ -153,6 +200,15 @@ liste principale. Une case vide signale une absence de cette liste.
 maintiens aux rangs 20, 50 et 100. Une paire compte pour deux allèles de même
 rang. `complete` exige les 24 index sans extrait. En l’absence de tout index,
 la comparaison s’arrête. Une sortie du Top 50 ne démontre pas un faux positif.
+
+Le fichier agrégé `charge_revue.json` indique, avant et après utilisation
+des fréquences, le nombre d’allèles, le nombre retrouvé avec PASS et le
+nombre fréquent selon **le même index** aux rangs 20, 50 et 100. Le seuil
+est AC/AN ≥ 1 % avec AN ≥ 10 000 dans le groupe maximal ou ≥ 50 000 au
+global. Ce comptage ignore les autres sources et les exceptions de tri.
+Les allèles sans correspondance ont une fréquence inconnue. Ce fichier ne
+contient ni identifiant du proposant, ni coordonnées de variant. Les autres
+fichiers du dossier peuvent contenir des données individuelles.
 
 ### Fréquences et spécifications des cardiomyopathies
 
@@ -342,6 +398,15 @@ ALT doivent provenir du même GT sur la même ligne VCF. Le cis ne forme
 aucune paire. Une contradiction entre le bloc PS et les origines parentales
 est signalée sans bonus dans le détail et dans `paires_ar.tsv`.
 
+Le bouton **Exporter toutes les paires AR** et `paires_ar.tsv` donnent une
+liste complémentaire sur tout le dossier, indépendamment des filtres de la
+page. Le champ `pair_rank` privilégie successivement le nombre d’allèles
+avec indice individuel, la phase compatible, la plus faible puis la plus
+élevée des deux priorités et la somme des départages. Les lignes discordantes
+sont placées à la fin sans rang. Une même paire peut concerner plusieurs
+maladies. Examiner d’abord dix lignes supplémentaires est une option de
+recherche. Ce tri ne modifie ni le rang principal ni PM3.
+
 Un indice individuel correspond à un score ACMG positif ou à un poids de tri
 positif pour PVS1, PM4, PM1, PP3, PM5, PS1 ou une assertion concordante.
 Les bonus HPO et panel ne constituent pas un tel indice. À priorité égale
@@ -362,7 +427,7 @@ Varaico seule n’établit ni cas indépendant, ni ségrégation, ni effet fonct
 ### Interpréter les nouveaux éléments du tri
 
 La pénalité de fréquence la plus élevée prévaut. La variante de tri par
-transmission exige un site PASS de gnomAD exomes v4.1 avec une FAF95
+transmission exige un site PASS de gnomAD exomes v4.1 ou v4.1.1 avec une FAF95
 maximale et un AN ≥ 10 000 **dans le groupe de cette FAF**. Le groupe de
 l’AF brute maximale peut être différent. Lire `frequency_note` et `weights`.
 Ces seuils expérimentaux n’attribuent ni BA1, ni BS1, ni PM2. Aucun poids

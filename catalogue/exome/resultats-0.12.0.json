@@ -1,0 +1,193 @@
+{
+  "missed": {
+    "priority": {
+      "positive_priority": 24,
+      "zero_priority": 67,
+      "outside_primary": 4
+    },
+    "effect": {
+      "missense_variant": 79,
+      "unknown": 3,
+      "inframe_insertion": 3,
+      "synonymous_variant&splice_region_variant": 5,
+      "missense_variant&splice_region_variant": 1,
+      "stop_gained": 1,
+      "inframe_deletion": 3
+    },
+    "rank": {
+      "51-100": 18,
+      ">100": 73,
+      "absent": 4
+    }
+  },
+  "pairs_without_hpo": [
+    {
+      "cases": 48,
+      "main_top50": 42,
+      "additional_top5": 0,
+      "additional_top10": 0,
+      "additional_top20": 0,
+      "additional_top50": 0
+    },
+    {
+      "cases": 91,
+      "main_top50": 67,
+      "additional_top50": 5,
+      "additional_top10": 3,
+      "additional_top20": 3,
+      "additional_top5": 0
+    }
+  ],
+  "pilot_160": {
+    "complete": false,
+    "alleles": {
+      "20": {
+        "without": 20,
+        "with": 20,
+        "retained": 7,
+        "exited": 13,
+        "entered": 13
+      },
+      "50": {
+        "without": 50,
+        "with": 50,
+        "retained": 22,
+        "exited": 28,
+        "entered": 28
+      },
+      "100": {
+        "without": 100,
+        "with": 100,
+        "retained": 77,
+        "exited": 23,
+        "entered": 23
+      }
+    },
+    "release": "gnomAD exomes v4.1.1 GRCh38",
+    "without_index": {
+      "20": {
+        "alleles": 20,
+        "matched": 17,
+        "frequent": 13
+      },
+      "50": {
+        "alleles": 50,
+        "matched": 42,
+        "frequent": 32
+      },
+      "100": {
+        "alleles": 100,
+        "matched": 87,
+        "frequent": 77
+      }
+    },
+    "with_index": {
+      "20": {
+        "alleles": 20,
+        "matched": 11,
+        "frequent": 1
+      },
+      "50": {
+        "alleles": 50,
+        "matched": 29,
+        "frequent": 4
+      },
+      "100": {
+        "alleles": 100,
+        "matched": 79,
+        "frequent": 54
+      }
+    }
+  },
+  "pilot_165": {
+    "complete": false,
+    "alleles": {
+      "20": {
+        "without": 20,
+        "with": 20,
+        "retained": 7,
+        "exited": 13,
+        "entered": 13
+      },
+      "50": {
+        "without": 50,
+        "with": 50,
+        "retained": 17,
+        "exited": 33,
+        "entered": 33
+      },
+      "100": {
+        "without": 100,
+        "with": 100,
+        "retained": 76,
+        "exited": 24,
+        "entered": 24
+      }
+    },
+    "release": "gnomAD exomes v4.1.1 GRCh38",
+    "without_index": {
+      "20": {
+        "alleles": 20,
+        "matched": 17,
+        "frequent": 13
+      },
+      "50": {
+        "alleles": 50,
+        "matched": 42,
+        "frequent": 34
+      },
+      "100": {
+        "alleles": 100,
+        "matched": 82,
+        "frequent": 74
+      }
+    },
+    "with_index": {
+      "20": {
+        "alleles": 20,
+        "matched": 9,
+        "frequent": 1
+      },
+      "50": {
+        "alleles": 50,
+        "matched": 23,
+        "frequent": 1
+      },
+      "100": {
+        "alleles": 100,
+        "matched": 73,
+        "frequent": 50
+      }
+    }
+  },
+  "background_165": {
+    "complete": false,
+    "top50": {
+      "HG001": {
+        "alleles": 69,
+        "pass": 58,
+        "frequent": 48
+      },
+      "HG003": {
+        "alleles": 66,
+        "pass": 58,
+        "frequent": 56
+      },
+      "HG005": {
+        "alleles": 59,
+        "pass": 51,
+        "frequent": 44
+      },
+      "HG007": {
+        "alleles": 60,
+        "pass": 45,
+        "frequent": 35
+      },
+      "distinct": {
+        "alleles": 165,
+        "pass": 138,
+        "frequent": 115
+      }
+    }
+  }
+}

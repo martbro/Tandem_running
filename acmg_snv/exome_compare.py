@@ -7,7 +7,8 @@ import tempfile
 from contextlib import closing
 
 from .exome import analyze
-from .exome_data import Research
+from .exome_data import Research, default_folder
+from .exome_workload import workload
 from .exome_rank import ranked_cases
 
 
@@ -16,7 +17,7 @@ class WithoutPopulation(Research):
 
     def __init__(self, *args):
         super().__init__(*args)
-        self.population.lookup = lambda allele: None
+        self.hide_frequency = True
 
 
 def positions(rows):
@@ -83,5 +84,8 @@ def paired(db, engine, stream, settings, stage):
             if stats.get(key) != other.get(key):
                 raise ValueError("Changement des ressources pendant le test.")
         before = positions(ranked_cases(baseline))
-    compare(before, positions(ranked_cases(db)), stats, stage)
+    after = positions(ranked_cases(db))
+    compare(before, after, stats, stage)
+    folder = settings.get("directory") or default_folder()
+    workload(folder, stats, before, after, stage)
     return stats
