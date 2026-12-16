@@ -2,6 +2,7 @@
 const el = id => document.getElementById(id);
 let token, offset = 0, version = 0;
 const labels = {
+  missense: "Faux-sens",
   primary: "Principale", secondary: "Secondaire", research: "Recherche",
   technical: "À vérifier", low: "B / LB",
   applied: "Retenu", not_met: "Non rempli", not_applied: "Écarté",
@@ -59,6 +60,8 @@ function explain(r,body = el("body")) {
     " · Fraction allélique " + (r.call.vaf?.toFixed(3) ?? "—")));
   population(body,r.observations.gnomad);
   if (r.frequency_note) body.append(node("p",r.frequency_note));
+  if (r.review_reason) body.append(node("p",
+    "Revue hors Top 50 · " + r.review_reason + " · Aucun point ajouté."));
   missense(body,r);
   projection(body,r.annotation);
   if (r.observations.pvs1_review)
@@ -85,6 +88,10 @@ function sources(body,r) {
 
 function missense(body,r) {
   const obs = r.observations.missense;
+  const alpha = r.annotation.alphamissense ?? r.observations.alpha;
+  if (alpha != null) body.append(node("p","AlphaMissense " + alpha));
+  if (r.annotation.cadd_phred != null)
+    body.append(node("p","CADD PHRED " + r.annotation.cadd_phred));
   if (!obs) return;
   const lines = obs.features.map(f=>f.accession + " · " + f.kind + " " +
     f.start + "–" + f.end + " " + (f.note || ""));
@@ -265,6 +272,7 @@ function showStats(s) {
       counted(Object.values(s.gnomad.files).filter(f=>f.extract).length,
         "extrait") + " · " + counted(s.gnomad_hits || 0,"allèle"),
     s.spliceai ? "Index SpliceAI chargé" : "Sans index SpliceAI",
+    s.missense_extra + " faux-sens hors Top 50",
     "Tri expérimental"].join(" · ");
 }
 

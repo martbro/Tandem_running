@@ -91,11 +91,16 @@ def review_fields(row):
     pmids, comparisons = references(row["criteria"])
     ann = row.get("annotation") or {}
     links = row.get("literature", [])
+    alpha = ann.get("alphamissense")
+    if alpha is None:
+        alpha = row["observations"].get("alpha")
     return dict(
         pvs1_review=row["observations"].get("pvs1_review", ""),
         reviewed_publications=pmids,
         comparators=comparisons,
         varaico=sorted({x["url"] for x in links if x["gene"] == row["gene"]}),
+        alphamissense=alpha,
+        cadd_phred=ann.get("cadd_phred"),
         revel=ann.get("revel"),
         revel_source=ann.get("revel_source"),
     )
