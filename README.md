@@ -8,6 +8,16 @@ nécessaires à l’exécution.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
+La version **0.14.0** étend les mécanismes gène–maladie et les propositions
+PVS1, PS1, PM5 et PM1. Les discordances avec les archives ClinGen sont
+signalées pour revue. Sur 214 simulations par groupe sans index gnomAD
+complet, le Top 50 complété par dix faux-sens retrouve 151 cibles P/LP
+et 2 témoins B/LB. Les 63 cibles manquées restent consultables.
+
+[Profils et précautions](docs/exome.md#examiner-les-profils-de-la-version-014) ·
+[Résultats et protocole](catalogue/exome/calibration-0.14.0.md) ·
+[Audit des 102 cibles précédentes](catalogue/exome/audit-0.13.0.tsv)
+
 La version 0.13.0 ajoute une liste facultative de dix faux-sens au maximum
 hors Top 50 et des propositions PP3 ou BP4 pour 21 gènes supplémentaires.
 À budget égal sur 276 simulations par groupe sans index gnomAD complet,

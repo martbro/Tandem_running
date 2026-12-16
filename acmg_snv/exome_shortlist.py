@@ -2,6 +2,7 @@
 
 from .exome_panel import alpha_score, value
 from .exome_rank import unpack
+from .exome_windows import explain
 from .rule_prediction import missense_tool
 
 EXCLUDE = {"BP4", "BS3", "BA1", "BS1", "BP1", "PVS1"}
@@ -44,18 +45,28 @@ def eligible(row, applied):
     return not any(weights.get(k, 0) < 0 for k in blocked)
 
 
-def evidence(row):
+def predictions(row, window_test):
+    alpha, revel = measurements(row)
+    window = None
+    if window_test and alpha is None:
+        window = row["observations"].get("alpha_window")
+    if window and window["score"] >= 0.792:
+        alpha = window["score"]
+    return alpha, revel, window
+
+
+def evidence(row, window_test=False):
     applied = {c["code"] for c in row["criteria"] if c["status"] == "applied"}
     if not eligible(row, applied):
         return
-    alpha, revel = measurements(row)
+    alpha, revel, window = predictions(row, window_test)
     region = row["observations"].get("missense_reason") or ""
     level = support(alpha, revel, region)
     if not level and "PS3" not in applied:
         return
     reasons = ["PS3 retenu"] if "PS3" in applied else []
     if alpha is not None:
-        reasons.append(f"AlphaMissense {alpha:g}")
+        reasons.append(explain(window) or f"AlphaMissense {alpha:g}")
     if revel is not None:
         reasons.append(f"REVEL {revel:g}")
     if region:
@@ -68,11 +79,11 @@ def evidence(row):
     return key, " · ".join(reasons)
 
 
-def candidates(db):
+def candidates(db, window_test=False):
     query = "SELECT payload FROM candidates WHERE category='primary'"
     for (blob,) in db.execute(query):
         row = unpack(blob)
-        hit = evidence(row)
+        hit = evidence(row, window_test)
         if hit:
             key, reason = hit
             yield key, dict(

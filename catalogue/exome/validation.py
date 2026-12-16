@@ -18,6 +18,7 @@ from acmg_snv.exome_input import Allele
 from acmg_snv.exome_population import inventory
 from acmg_snv.exome_vep import apply
 from acmg_snv.model import Variant
+from catalogue.exome.audit_missense import audit
 from catalogue.exome.benchmark import background, intervals
 from catalogue.exome.compare_missense import NAMES, read_labels, trial
 from catalogue.exome.masked import Blind, MaskedResources, write_vcf
@@ -25,6 +26,10 @@ from catalogue.exome.masked import Blind, MaskedResources, write_vcf
 DATA = Path(__file__).parent
 TARGETS = DATA / "missense-0.13.0.json"
 SHA = "711e7694d0518c73276543b442c261bfdaaec77628ad0260acb70de291c69303"
+
+
+NEW = DATA / "missense-0.14.0.json"
+NEW_SHA = "d27c4e20571d65c87464e9a283365d9b338e40cc9cec34476d09f2d73e231910"
 
 
 def digest(path):
@@ -137,8 +142,11 @@ def resources(directory, partial):
 
 
 def compare(args, directory, folder):
-    labels = read_labels(checked(TARGETS, SHA))
+    old = args.series == "013"
+    path, sha = (TARGETS, SHA) if old else (NEW, NEW_SHA)
+    labels = read_labels(checked(path, sha))
     result = resources(directory, args.no_gnomad)
+    result.update(targets_sha256=sha, series=args.series)
     giab = Path(args.giab) if args.giab else directory / "giab"
     inputs(folder, giab, labels)
     runs = {"without": Control}
@@ -149,7 +157,11 @@ def compare(args, directory, folder):
         out.mkdir()
         counts = annotate(folder, out, directory, provider, result["gnomad"])
         result[name] = trial(out, labels)
+        if not old:
+            result[name]["window_test"] = trial(out, labels, True)
         result[name]["gnomad_hits"] = counts
+        if args.audit:
+            result[name]["missed"] = list(audit(out, labels))
     if digest(directory / "alpha.sqlite") != result["alpha_sha256"]:
         raise ValueError("AlphaMissense modifié pendant le calcul.")
     return result

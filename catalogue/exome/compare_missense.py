@@ -14,9 +14,9 @@ from catalogue.exome.replay import backgrounds, targets
 NAMES = ("HG004", "HG006")
 
 
-def read_extras(path):
+def read_extras(path, window_test=False):
     with closing(readonly_db(path)) as db:
-        return list(candidates(db))
+        return list(candidates(db, window_test))
 
 
 def match(rows, key, gene):
@@ -39,12 +39,14 @@ def measure(rows, items, key, gene):
     )
 
 
-def trial(folder, labels):
+def trial(folder, labels, window_test=False):
     base, occupied = backgrounds(folder, NAMES)
     spikes = targets(folder)
-    extras = {n: read_extras(folder / (n + ".db")) for n in NAMES}
+    extras = {
+        n: read_extras(folder / (n + ".db"), window_test) for n in NAMES
+    }
     events = defaultdict(list)
-    for key, row in read_extras(folder / "spikes.db"):
+    for key, row in read_extras(folder / "spikes.db", window_test):
         events[row["allele"]].append((key, row))
     reports = {"positive": Counter(), "control": Counter()}
     collisions = 0

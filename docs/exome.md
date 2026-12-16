@@ -1,4 +1,4 @@
-# Prioriser un exome GRCh38 avec Tandem 0.13.0
+# Prioriser un exome GRCh38 avec Tandem 0.14.0
 
 **Usage de recherche.** La liste initiale organise la revue. Un rang bas ou
 une liste vide ne permettent pas d’écarter un diagnostic. Sur 91 paires de réplication,
@@ -555,3 +555,94 @@ Fournir le champ VEP `CADD_PHRED` (échelle PHRED de 0 à 99) ou
 Pour BMPR2, l’analyse d’exome peut compléter une mesure AlphaMissense
 absente à partir de l’index local après vérification de la correspondance
 protéique. Le kit ne distribue pas les données CADD.
+
+### Examiner les profils de la version 0.14
+
+Les [12 profils](../acmg_snv/data/mechanisms.json) couvrent 11 gènes.
+Chaque ligne fixe le transcrit MANE, la maladie MONDO, la transmission,
+la version, le jeu de règles, le lien et l’empreinte du guide ClinGen.
+Le moteur exige un guide exact unique. En présence d’un mécanisme
+discordant, il conserve la saisie et signale le conflit. Une règle de
+panel ne vaut que pour son indication et ne valide pas les autres maladies
+du gène. La classification reste soumise à revue.
+
+Le champ `mechanism_note` des exports donne le mécanisme de l’hypothèse
+affichée et sa provenance. `panel_review` résume les indications couvertes
+pour cet allèle, y compris une éventuelle cotation suspendue. Dans le
+navigateur, déplier **Autres indications** pour voir les autres hypothèses.
+Pour une paire, examiner aussi le partenaire. Le fichier `criteres.jsonl.gz`
+contient chaque hypothèse dans son contexte.
+
+| Gènes | Mécanisme et périmètre |
+|---|---|
+| MYBPC3, BMPR2, CTLA4 | Perte de fonction, AD |
+| PAH, IDUA, GUCY2D | Perte de fonction, AR |
+| OTC | Perte de fonction, liée à l’X |
+| KCNQ1 | Perte de fonction, profils AD et AR de GN112 |
+| MRAS, PPP1CB, RRAS2 | Gain de fonction dans les RASopathies AD couvertes par les guides BP1 |
+
+Ces profils documentent un mécanisme reconnu dans l’indication. Ils ne
+démontrent pas l’effet d’un allèle donné. Pour les règles suivantes,
+Tandem recalcule la conséquence du SNV depuis GRCh38 sur le transcrit
+versionné. Une projection discordante, un effet d’épissage prédit ou
+un élément de sauvetage incompatible empêchent la cotation automatique
+des nouvelles branches PVS1 et PM1.
+
+#### PVS1
+
+| Gène | Force proposée sur le transcrit du profil |
+|---|---|
+| PAH | Arrêt avant c.1285 très fort, après c.1285 fort. La position c.1285 reste à revoir. Perte de l’initiateur forte. |
+| OTC | Non-sens à partir de c.1033 fort. En amont, consulter l’arbre OTC. |
+| IDUA | Arrêt avec NMD prédit jusqu’à c.1778 très fort, échappement prédit au-delà modéré. Une géométrie incertaine reste à vérifier. |
+| CTLA4 | Arrêt aux codons 2–182 très fort, 183–201 fort, 202–223 modéré. Perte de l’initiateur modérée. |
+| KCNQ1 | Arrêt aux codons 2–581 très fort, 582–620 modéré, 621–676 d’appui. |
+| GUCY2D | Arrêt aux codons 2–1068 ou perte de l’initiateur très forts, 1069–1103 fort. |
+
+Les décalages de cadre et sauts d’exon hypothétiques restent des pistes
+de revue. Un PVS1 ainsi proposé est suspendu en cas de PS3, PP3 ou PM4
+déjà retenu. Le contrôle des discordances concerne aussi les autres
+nouvelles règles ci-dessous. Si les archives du même allèle, gène,
+indication et mode déclarent le critère non rempli ou proposent une force
+différente, Tandem garde `proposed_strength` et le lien, sans attribuer
+les points. L’avis archivé n’est jamais repris comme preuve autonome.
+Exemple avec `4-1002117-C-T` dans IDUA, pour lequel l’étude ARN
+[PMID 8328452](https://pubmed.ncbi.nlm.nih.gov/8328452/) est à revoir.
+
+#### PS1 et PM5
+
+Les observations ClinVar P/LP du même résidu sont recherchées dans
+l’atlas embarqué. Il faut une même maladie MONDO, le même transcrit et
+des projections vérifiées. Tandem exclut l’allèle lui-même. Une substitution
+protéique identique oriente vers PS1, une autre vers PM5. Ces pistes
+ClinVar sont signalées sans point ni bonus. Les comparateurs ClinGen
+déjà présents restent identifiés par leurs liens.
+
+Pour **IDUA, BMPR2, OTC et GUCY2D**, une cotation nécessite aussi un
+comparateur expert indépendant documenté dans `comparators` et l’exclusion
+d’un effet d’épissage pour les deux allèles. Utiliser les champs du
+[manuel](manuel-annotation-contexte.md) avec `inheritance` identique au
+profil. OTC et GUCY2D exigent aussi `specification` égale à `GN156@1.0`
+ou `GN167@1.0` respectivement. Pour PM5 dans GUCY2D, cette automatisation
+se limite aux deux SpliceAI applicables inférieurs à 0,10. Le comparateur
+P donne PS1 fort ou PM5 modéré. Un LP donne PS1 modéré ou PM5 d’appui.
+PS1 est prioritaire et ces deux codes ne se cumulent pas.
+
+#### PM1
+
+Les [résidus et bornes](../acmg_snv/exome_specific.py) proviennent des
+guides épinglés. PM1 est modéré pour les résidus ciblés dans IDUA, OTC,
+PAH et GUCY2D. Dans GUCY2D, les autres résidus 873–951 donnent un appui.
+Dans KCNQ1, les positions 300–320 nécessitent aussi PM2 retenu.
+Dans PAH, il faut exclure PP3 fort, notamment avec REVEL inférieur à
+0,932. Si REVEL manque et PP3 reste inconnu, la proposition attend la revue.
+L’effet régional n’est pas cumulé automatiquement avec PM5, PP2 ou PVS1.
+
+#### Comparaisons entre isoformes
+
+`window_note` signale une correspondance exploratoire AlphaMissense
+sur une séquence identique de 17 résidus, unique dans chacune des deux
+protéines du même gène. Le changement d’acides aminés et l’allèle
+génomique doivent correspondre. Cette information ne modifie ni PP3,
+ni BP4, ni le classement. Les index AlphaMissense existants restent
+utilisables. [Résultats et limites](../catalogue/exome/calibration-0.14.0.md).

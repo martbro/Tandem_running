@@ -79,6 +79,9 @@ def prediction(ann, data, terms, applied, hints):
 def signals(r, state, data, hits):
     ctx, ann = r["context"], r.get("annotation") or {}
     applied = {x["code"] for x in r["criteria"] if x["status"] == "applied"}
+    applied.update(
+        c["code"] for c in r["criteria"] if c.get("proposed_strength")
+    )
     terms = set(ann.get("consequence", "").split("&"))
     code, weight, text = impact(ctx, ann, terms, applied)
     hints = {code: (weight, text)} if code else {}
@@ -90,7 +93,9 @@ def signals(r, state, data, hits):
         label = "exact" if weight == 0.5 else "par ancêtre informatif"
         hints["PP4"] = (weight, f"Recoupement HPO {label} au niveau du gène")
     for row in r["criteria"]:
-        if row.get("comparator_candidates") and not applied & {"PS1", "PM5"}:
+        candidates = row.get("comparator_candidates", [])
+        expert = any(not c.get("review_only") for c in candidates)
+        if expert and not applied & {"PS1", "PM5"}:
             hints[row["code"]] = (1, "Comparateur du panel à vérifier")
             break
     return regional_hint(hints, r.get("screening") or {})

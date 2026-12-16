@@ -137,6 +137,8 @@ def validation(sub):
     cmd.add_argument("--directory", default=default_folder())
     cmd.add_argument("--giab", help="Dossier contenant HG004 et HG006")
     cmd.add_argument("-o", "--output", required=True)
+    cmd.add_argument("--audit", action="store_true", help="Cibles manquées")
+    cmd.add_argument("--series", choices=("013", "014"), default="014")
     cmd.add_argument("--no-gnomad", action="store_true", help="Témoin seul")
     cmd.set_defaults(run=execute, prepare_giab=False)
 

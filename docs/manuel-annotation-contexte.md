@@ -194,6 +194,13 @@ Chaque objet décrit un **autre** allèle déjà classé sur preuves indépendan
 | `comparison_method`, `target_score`, `comparator_score` | `revel`, `grantham` ou `blosum62`, puis deux nombres | Pour PM5, score de la cible puis du comparateur. REVEL exige 0 ≤ comparateur ≤ cible ≤ 1 et la cohérence avec le REVEL de la cible s’il est disponible. Grantham exige 0 < comparateur ≤ cible ≤ 215. BLOSUM62 exige −4 ≤ cible ≤ comparateur ≤ 11. |
 | `mechanism_concordant` | Booléen | Pour PM5 dans un contexte de gain de fonction, la concordance du mécanisme doit être explicitement confirmée. |
 
+Les [profils de comparaison 0.14](exome.md#ps1-et-pm5) pour IDUA,
+BMPR2, OTC et GUCY2D exigent aussi le champ `inheritance` du comparateur.
+Ajouter `specification` pour OTC ou GUCY2D et `spliceai` pour la branche
+PM5 de GUCY2D. La comparaison d’impact du tableau concerne le chemin
+générique. Ces quatre profils vérifient directement les deux projections
+MANE et la classe du comparateur documenté selon le panel.
+
 ### Objet `functional_ps3` — essai protéique
 
 | Sous-champ | Type ou valeurs | Utilisation |

@@ -1,0 +1,27 @@
+{
+  "records": 1130,
+  "criteria": {
+    "PVS1": {
+      "reported": 265,
+      "proposed": 89,
+      "same": 89,
+      "suspended": 8,
+      "veto_strength": 7,
+      "veto_negative": 1
+    },
+    "PS1": {
+      "reported": 26,
+      "candidate": 7
+    },
+    "PM1": {
+      "reported": 68,
+      "proposed": 13,
+      "same": 12,
+      "unreported": 1
+    },
+    "PM5": {
+      "reported": 143,
+      "candidate": 128
+    }
+  }
+}

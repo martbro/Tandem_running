@@ -49,6 +49,9 @@ def choose(args):
     groups = select(args.clinvar, args.packets, args.pairs, args.expert)
     for gene, _, _ in json.loads(args.previous.read_text()):
         groups.pop(gene, None)
+    if args.exclude:
+        for gene, _, _ in json.loads(args.exclude.read_text()):
+            groups.pop(gene, None)
     pairs = []
     with closing(Classifier()) as engine:
         for gene in sorted(groups, key=digest):
@@ -68,6 +71,7 @@ if __name__ == "__main__":
     for key in ("clinvar", "packets", "expert", "previous"):
         p.add_argument("--" + key, type=Path, required=True)
     p.add_argument("--pairs", type=Path, nargs=2, required=True)
+    p.add_argument("--exclude", type=Path)
     p.add_argument("output", type=Path)
     args = p.parse_args()
     pairs = choose(args)

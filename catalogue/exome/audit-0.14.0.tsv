@@ -1,0 +1,64 @@
+gene	fond	rang	rang_complement	cause	alpha	revel	categorie	validite	mecanisme	priorite	effet	transcrit	proteine	motif	allele
+GALNS	HG006	824		non_selectionne	bas		primary	strong		0	missense_variant	NM_000512.5	p.(Arg61Gly)		chr16:88842769:G:C
+PLEC	HG006	127		sans_score			primary	limited		0	missense_variant	NM_201384.3	p.(Arg1973Trp)	bas	chr8:143924012:G:A
+AASS	HG004	601	21	budget	intermediaire		primary	moderate		0	missense_variant	NM_005763.4	p.(Arg132His)		chr7:122126452:C:T
+PYROXD1	HG006	619		non_selectionne	bas		primary	moderate		0	missense_variant	NM_024854.5	p.(Asn155Ser)		chr12:21452130:A:G
+DNA2	HG004	609		non_selectionne	bas		primary	moderate		0	missense_variant	NM_001080449.3	p.(Ser640Leu)		chr10:68431926:G:A
+APP	HG004	597	17	budget	intermediaire		primary	strong		0	missense_variant	NM_000484.4	p.(Ala713Thr)		chr21:25891796:C:T
+MTHFR	HG006	600		non_selectionne	bas		primary	strong		0	missense_variant	NM_005957.5	p.(Arg46Gln)		chr1:11802980:C:T
+NARS1	HG006	924		non_selectionne	bas		primary	moderate		0	missense_variant	NM_004539.4	p.(Thr17Met)		chr18:57620612:G:A
+CIC	HG006	660		sans_score			primary	supportive		0	missense_variant	NM_001386298.1	p.(Asn1136Ser)		chr19:42287642:A:G
+CHST3	HG004	601	21	budget	intermediaire		primary	strong		0	missense_variant	NM_004273.5	p.(Gly253Ser)		chr10:72007788:G:A
+VARS2	HG004	595	15	budget	intermediaire		primary	moderate		0	missense_variant	NM_020442.6	p.(Thr337Ile)		chr6:30918851:C:T
+PROKR2	HG004	722		non_selectionne	bas		primary	supportive		0	missense_variant	NM_144773.4	p.(Arg164Gln)		chr20:5302704:C:T
+TFR2	HG004	591		non_selectionne	bas		primary	strong	LOF	0	missense_variant	NM_003227.4	p.(Met172Lys)		chr7:100633515:A:T
+PIGO	HG006	805		non_selectionne	bas		primary	strong		0	missense_variant	NM_032634.4	p.(Arg119Trp)		chr9:35095211:G:A
+KIF22	HG006	765		non_selectionne	bas		primary	strong		0	missense_variant	NM_007317.3	p.(Arg149Gln)		chr16:29798644:G:A
+NEU1	HG004	829		non_selectionne	bas		primary	strong		0	missense_variant	NM_000434.4	p.(Gly328Ser)		chr6:31860081:C:T
+DNAI1	HG006	620		non_selectionne	bas		primary	strong		0	missense_variant	NM_012144.4	p.(Ala538Thr)		chr9:34514436:G:A
+MAPT	HG004	653		sans_score			primary	strong		0	missense_variant	NM_001377265.1	p.(Asn671Lys)	haut	chr17:46010324:T:G
+PNPLA1	HG004	691		sans_score			primary	moderate		0	missense_variant	NM_001374623.1	p.(Pro155Leu)	haut	chr6:36293086:C:T
+MMP21	HG004	604	24	budget	intermediaire		primary	supportive		0	missense_variant	NM_147191.1	p.(Glu215Lys)		chr10:125773885:C:T
+SERAC1	HG006	756		non_selectionne	bas		primary	definitive		0	missense_variant	NM_032861.4	p.(Ser608Thr)		chr6:158113455:A:T
+IMPDH1	HG004	698		sans_score			primary	moderate		0	missense_variant	NM_000883.4	p.(Leu270Arg)		chr7:128400160:A:C
+ATP1A1	HG004	791		non_selectionne	bas		primary	limited		0	missense_variant	NM_000701.8	p.(Ser207Phe)		chr1:116388756:C:T
+SLC19A3	HG006	756		non_selectionne	bas		primary	definitive		0	missense_variant	NM_025243.4	p.(Thr422Ala)		chr2:227688216:T:C
+MTFMT	HG004	751		non_selectionne	bas		primary	definitive		0	missense_variant	NM_139242.4	p.(Ser209Leu)		chr15:65021533:G:A
+VARS1	HG004	726		non_selectionne	bas		primary	strong	LOF	0	missense_variant	NM_006295.3	p.(Ser1061Leu)		chr6:31779714:G:A
+HLCS	HG006	679		sans_score			primary	strong	LOF	0	missense_variant	NM_001352514.2	p.(Gly388Ala)	intermediaire	chr21:36936723:C:G
+CACNA1C	HG006	631		sans_score			primary	limited		0	missense_variant	NM_000719.7	p.(Val1363Met)		chr12:2653847:G:A
+CRADD	HG004	958		non_selectionne	bas		primary	definitive		0	missense_variant	NM_003805.5	p.(Arg170His)		chr12:93850180:G:A
+ADAMTS13	HG004	707		sans_score			primary	strong		0	missense_variant	NM_139027.6	p.(Thr196Ile)	haut	chr9:133426246:C:T
+DEGS1	HG004	604	24	budget	intermediaire		primary	moderate		0	missense_variant	NM_003676.4	p.(Arg133Trp)		chr1:224189891:C:T
+ATP7B	HG006	135		non_selectionne	bas		primary	strong		0	missense_variant	NM_000053.4	p.(Ala1183Thr)		chr13:51941090:C:T
+TSEN54	HG004	609		non_selectionne	bas		primary	limited		0	missense_variant	NM_207346.3	p.(Pro407Leu)		chr17:75522301:C:T
+REEP6	HG004	594	14	budget	intermediaire		primary	strong		0	missense_variant	NM_001329556.3	p.(Leu135Pro)		chr19:1496340:T:C
+COLQ	HG004	594	14	budget	intermediaire		primary	strong		0	missense_variant	NM_005677.4	p.(Asp342Glu)		chr3:15456508:G:T
+CHST6	HG004	713		non_selectionne	bas		primary	strong		0	missense_variant	NM_021615.5	p.(Ala128Thr)		chr16:75479447:C:T
+RBM20	HG004	598	18	budget	intermediaire		primary	definitive		0	missense_variant	NM_001134363.3	p.(Pro638Leu)		chr10:110812310:C:T
+SLC34A1	HG004	598	18	budget	intermediaire		primary	supportive		0	missense_variant	NM_003052.5	p.(Arg495His)		chr5:177397850:G:A
+SRD5A2	HG006	801		non_selectionne	bas		primary	strong		0	missense_variant	NM_000348.4	p.(Tyr128Cys)		chr2:31533665:T:C
+EARS2	HG004	598	18	budget	intermediaire		primary	strong		0	missense_variant	NM_001083614.2	p.(Gly317Cys)		chr16:23534897:C:A
+FAH	HG006	737		non_selectionne	bas		primary	strong		0	missense_variant	NM_000137.4	p.(Gly337Ser)		chr15:80180172:G:A
+EZH2	HG006	714		sans_score			primary	strong		0	missense_variant	NM_004456.5	p.(Tyr741His)	haut	chr7:148807681:A:G
+ADPRS	HG004	597	17	budget	intermediaire		primary	strong		0	missense_variant	NM_017825.3	p.(Ser177Leu)		chr1:36091923:C:T
+RPGRIP1L	HG006	875		non_selectionne	bas		primary	strong		0	missense_variant	NM_015272.5	p.(Gln550Arg)		chr16:53656522:T:C
+COL27A1	HG004	597	17	budget	intermediaire		primary	strong		0	missense_variant	NM_032888.4	p.(Gly697Arg)		chr9:114195977:G:C
+CCDC39	HG006	875		non_selectionne	bas		primary	strong		0	missense_variant	NM_181426.2	p.(Asp117Gly)		chr3:180661868:T:C
+IGFALS	HG004	607		non_selectionne	bas		primary	strong		0	missense_variant	NM_004970.3	p.(Asn276Ser)		chr16:1791591:T:C
+PRNP	HG004	754		non_selectionne	bas		primary	strong		0	missense_variant	NM_000311.5	p.(Ala117Val)		chr20:4699570:C:T
+LIFR	HG004	803		non_selectionne	bas		primary	strong		0	missense_variant	NM_001127671.2	p.(Ala622Val)		chr5:38496402:G:A
+LRBA	HG006	702		sans_score			primary	strong	LOF	0	missense_variant	NM_001364905.1	p.(Ile2646Ser)	haut	chr4:150302705:A:C
+RCBTB1	HG004	844		non_selectionne	bas		primary	supportive		0	missense_variant	NM_018191.4	p.(His325Tyr)		chr13:49549530:G:A
+GSTZ1	HG006	644		sans_score			primary	moderate		0	missense_variant	NM_145870.3	p.(Val99Met)	bas	chr14:77327990:G:A
+KCNQ2	HG004	595	15	budget	intermediaire		primary	definitive		0	missense_variant	NM_172107.4	p.(Ala196Val)		chr20:63444762:G:A
+KDM4B	HG004	657		sans_score			primary	supportive		0	missense_variant	NM_015015.3	p.(His768Arg)	haut	chr19:5135556:A:G
+PSTPIP1	HG004	904		non_selectionne	bas		primary	strong		0	missense_variant	NM_003978.5	p.(Ala230Thr)		chr15:77031225:G:A
+IQSEC1	HG006	695		sans_score			primary	supportive		0	missense_variant	NM_001134382.3	p.(Arg321Gln)	bas	chr3:12936054:C:T
+TRPM1	HG006	644		sans_score			primary	strong		0	missense_variant	NM_001252024.2	p.(Arg646His)	intermediaire	chr15:31042101:C:T
+GPAA1	HG006	618	15	budget	intermediaire		primary	strong		0	missense_variant	NM_003801.4	p.(Leu291Pro)		chr8:144084471:T:C
+RMND1	HG004	609		non_selectionne	bas		primary	supportive		0	missense_variant	NM_017909.4	p.(Asn238Ser)		chr6:151430154:T:C
+NUP85	HG004	751		non_selectionne	bas		primary	supportive		0	missense_variant	NM_024844.5	p.(Arg645Trp)		chr17:75235641:C:T
+NOD2	HG004	649		sans_score			primary	strong		0	missense_variant	NM_001370466.1	p.(Arg307Trp)	bas	chr16:50710911:C:T
+PIBF1	HG006	748		non_selectionne	bas		primary	supportive		0	missense_variant	NM_006346.4	p.(Tyr503Cys)		chr13:72908550:A:G
+TRNT1	HG006	225	13	budget	intermediaire		primary	strong		0	missense_variant	NM_182916.3	p.(Ile223Thr)		chr3:3146489:T:C

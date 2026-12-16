@@ -9,6 +9,7 @@ from contextlib import closing
 from pathlib import Path
 
 from .rule_comparison import protein
+from .exome_windows import conserved
 
 
 def blocks(path):
@@ -52,18 +53,27 @@ def install(path, folder):
         output.replace(folder / output.name)
 
 
-def lookup(db, allele, ann, atlas):
-    if not db or allele.kind != "SNV" or not protein(ann):
-        return None
+def scores(db, allele, ann, atlas):
+    aa = protein(ann)
+    if not db or allele.kind != "SNV" or not aa:
+        return None, None
+    local = None
     region = ("chr" + allele.chrom, allele.pos // 4096)
     sql = "SELECT data FROM scores WHERE chrom=? AND bin=?"
     for (blob,) in db.execute(sql, region):
         data = json.loads(zlib.decompress(blob))
         item = data.get(f"{allele.pos}:{allele.ref}:{allele.alt}")
-        if item and item[1] == "".join(map(str, protein(ann))):
+        if not item:
+            continue
+        if item[1] == "".join(map(str, aa)):
             sql = "SELECT 1 FROM mapping WHERE tx=? AND uniprot=?"
             if atlas.db.execute(
                 sql, (ann.get("transcript"), item[0])
             ).fetchone():
-                return item[2]
-    return None
+                return item[2], None
+        local = conserved(ann, aa, item)
+    return None, local
+
+
+def lookup(db, allele, ann, atlas):
+    return scores(db, allele, ann, atlas)[0]

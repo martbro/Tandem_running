@@ -62,6 +62,10 @@ function explain(r,body = el("body")) {
   if (r.frequency_note) body.append(node("p",r.frequency_note));
   if (r.review_reason) body.append(node("p",
     "Revue hors Top 50 · " + r.review_reason + " · Aucun point ajouté."));
+  if (r.observations.mechanism_note)
+    body.append(node("p","Mécanisme · " + r.observations.mechanism_note));
+  if (r.observations.window_note)
+    body.append(node("p",r.observations.window_note + " · Hors score et tri."));
   missense(body,r);
   projection(body,r.annotation);
   if (r.observations.pvs1_review)
@@ -150,7 +154,7 @@ function publications(c) {
     "PMID " + x.pmid + (x.used ? " utilisé" : " à revoir"));
   const matches = (c.comparator_candidates || []).map(x =>
     "Comparateur à vérifier · " + x.allele + " " + x.classification +
-    " · " + x.url);
+    " · " + (x.check || "") + " " + x.url);
   return [...new Set([...papers,...matches])].join(" · ");
 }
 
@@ -200,6 +204,11 @@ async function detail(r) {
   for (const v of data.variants) explain(v);
   if (data.others.length) {
     const more = node("details","");
+    const scopes = new Set(data.variants.flatMap(
+      v => v.observations.panel_review || []
+    ));
+    for (const scope of scopes)
+      el("body").prepend(node("p","Indication à vérifier · " + scope));
     more.append(node("summary","Autres indications · " + data.others.length));
     el("body").append(more);
     for (const other of data.others) explain(other,more);

@@ -55,7 +55,8 @@ Leurs seuils et leurs exclusions font l’objet de tests logiciels séparés.
 L’analyse d’un exome ne nécessite pas les fonds de simulation. Pour ce test
 uniquement, préparer [AlphaMissense et les 24 index gnomAD v4.1.1](../../docs/exome.md#compléter-les-scores-de-faux-sens)
 dans `D:\Tandem\ressources`. Si les index existent déjà, les conserver.
-Dans le dossier du kit, la commande suivante télécharge une seule fois
+Avec le kit 0.14 ou ultérieur, utiliser `--series 013` comme indiqué ci-dessous.
+Avec le kit 0.13, omettre cette option. La commande suivante télécharge une seule fois
 les deux VCF GIAB (environ 254 Mio) et contrôle leur SHA-256.
 
 ```powershell
@@ -70,7 +71,7 @@ Lancer ensuite le calcul hors ligne, avec un nom de sortie inédit.
 Les fichiers temporaires sont créés à côté du rapport puis supprimés.
 
 ```powershell
-.\Tandem.cmd validate-missense -o D:\Tandem\validation-013.json
+.\Tandem.cmd validate-missense --series 013 -o D:\Tandem\validation-013.json
 ```
 
 Le calcul compare les mêmes simulations sans (`without`) puis avec
@@ -86,7 +87,7 @@ Pour reproduire uniquement le témoin publié, placer `alpha.sqlite` dans
 un dossier séparé sans index gnomAD. Utiliser la commande suivante.
 
 ```powershell
-.\Tandem.cmd validate-missense --no-gnomad --directory D:\Tandem\temoin --giab D:\Tandem\ressources\giab -o D:\Tandem\temoin-013.json
+.\Tandem.cmd validate-missense --series 013 --no-gnomad --directory D:\Tandem\temoin --giab D:\Tandem\ressources\giab -o D:\Tandem\temoin-013.json
 ```
 
 ## Reconstruire la sélection publique
