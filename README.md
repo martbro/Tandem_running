@@ -6,6 +6,13 @@ commande VCF utilisent le même moteur Python. Les fichiers sont lus sur le post
 de travail. Aucune connexion Internet ni installation de dépendances ne sont
 nécessaires à l’exécution.
 
+## Comparer Tandem et GeneBe en recherche
+
+[Protocole, mesures et commandes](catalogue/benchmark/README.md) pour
+10 462 classifications publiques et des injections de variants sur fonds
+GIAB. La collecte facultative GeneBe est séparée du traitement local.
+Les rapports se consultent et se recalculent hors ligne.
+
 ## Prioriser les variants d’un exome ou d’un génome
 
 La version **0.14.0** étend les mécanismes gène–maladie et les propositions

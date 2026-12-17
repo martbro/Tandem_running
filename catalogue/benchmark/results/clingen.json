@@ -1,0 +1,502 @@
+{
+  "first": {
+    "n": 5000,
+    "coverage": {
+      "n": 5000,
+      "hits": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.000768
+      ]
+    },
+    "vus": 0,
+    "positive_recall": {
+      "n": 2000,
+      "hits": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.001917
+      ]
+    },
+    "benign_recall": {
+      "n": 2000,
+      "hits": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.001917
+      ]
+    },
+    "missed_as_benign": 0,
+    "called_pathogenic": 0,
+    "group_agreement": {
+      "n": 5000,
+      "hits": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.000768
+      ]
+    },
+    "exact": {
+      "n": 5000,
+      "hits": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.000768
+      ]
+    },
+    "kappa_n": 0,
+    "kappa": null,
+    "matrix": {
+      "B": {
+        "NA": 1000
+      },
+      "LB": {
+        "NA": 1000
+      },
+      "LP": {
+        "NA": 1000
+      },
+      "P": {
+        "NA": 1000
+      },
+      "VUS": {
+        "NA": 1000
+      }
+    },
+    "status": {
+      "not_evaluable": 12,
+      "multiple_contexts": 4375,
+      "needs_context": 310,
+      "out_of_scope": 147,
+      "review_required": 156
+    },
+    "proposed": 225,
+    "with_assertion": 0,
+    "criteria": {
+      "PVS1": {
+        "expert": 694,
+        "applied": 46,
+        "recovered": 46,
+        "comparable": 46,
+        "same_strength": 46,
+        "unknown_output": 27
+      },
+      "PS1": {
+        "expert": 76,
+        "unknown_output": 7
+      },
+      "PS2": {
+        "expert": 153,
+        "unknown_output": 17
+      },
+      "PS3": {
+        "expert": 574,
+        "unknown_output": 44
+      },
+      "PS4": {
+        "expert": 730,
+        "unknown_output": 59
+      },
+      "PM1": {
+        "expert": 495,
+        "applied": 164,
+        "recovered": 164,
+        "comparable": 164,
+        "same_strength": 162,
+        "unknown_output": 32
+      },
+      "PM2": {
+        "expert": 2862,
+        "unknown_output": 207
+      },
+      "PM3": {
+        "expert": 957,
+        "unknown_output": 83
+      },
+      "PM4": {
+        "expert": 16,
+        "unknown_output": 1
+      },
+      "PM5": {
+        "expert": 367,
+        "unknown_output": 13
+      },
+      "PM6": {
+        "expert": 102,
+        "unknown_output": 15
+      },
+      "PP1": {
+        "expert": 451,
+        "unknown_output": 37
+      },
+      "PP2": {
+        "expert": 159,
+        "unknown_output": 34
+      },
+      "PP3": {
+        "expert": 1502,
+        "unknown_output": 86,
+        "applied": 8,
+        "recovered": 8,
+        "comparable": 8,
+        "same_strength": 8
+      },
+      "PP4": {
+        "expert": 1362,
+        "unknown_output": 92
+      },
+      "PP5": {},
+      "BA1": {
+        "expert": 819,
+        "unknown_output": 246
+      },
+      "BS1": {
+        "expert": 463,
+        "unknown_output": 81
+      },
+      "BS2": {
+        "expert": 537,
+        "unknown_output": 58
+      },
+      "BS3": {
+        "expert": 193,
+        "unknown_output": 16
+      },
+      "BS4": {
+        "expert": 20,
+        "unknown_output": 3
+      },
+      "BP1": {
+        "expert": 33
+      },
+      "BP2": {
+        "expert": 154,
+        "unknown_output": 77
+      },
+      "BP3": {},
+      "BP4": {
+        "expert": 1298,
+        "unknown_output": 269
+      },
+      "BP5": {
+        "expert": 159,
+        "unknown_output": 29
+      },
+      "BP6": {},
+      "BP7": {
+        "expert": 731,
+        "unknown_output": 201
+      }
+    },
+    "strata": {}
+  },
+  "second": {
+    "n": 5000,
+    "coverage": {
+      "n": 5000,
+      "hits": 5000,
+      "rate": 1.0,
+      "ci95": [
+        0.999232,
+        1.0
+      ]
+    },
+    "vus": 564,
+    "positive_recall": {
+      "n": 2000,
+      "hits": 1984,
+      "rate": 0.992,
+      "ci95": [
+        0.987044,
+        0.99507
+      ]
+    },
+    "benign_recall": {
+      "n": 2000,
+      "hits": 1963,
+      "rate": 0.9815,
+      "ci95": [
+        0.974605,
+        0.986549
+      ]
+    },
+    "missed_as_benign": 1,
+    "called_pathogenic": 8,
+    "group_agreement": {
+      "n": 5000,
+      "hits": 4467,
+      "rate": 0.8934,
+      "ci95": [
+        0.884542,
+        0.901654
+      ]
+    },
+    "exact": {
+      "n": 5000,
+      "hits": 2572,
+      "rate": 0.5144,
+      "ci95": [
+        0.500541,
+        0.528237
+      ]
+    },
+    "kappa_n": 5000,
+    "kappa": 0.888226,
+    "matrix": {
+      "B": {
+        "B": 941,
+        "LB": 47,
+        "P": 1,
+        "VUS": 6,
+        "LP": 5
+      },
+      "LB": {
+        "B": 868,
+        "LB": 107,
+        "VUS": 23,
+        "LP": 2
+      },
+      "LP": {
+        "P": 970,
+        "LP": 18,
+        "VUS": 11,
+        "LB": 1
+      },
+      "P": {
+        "P": 986,
+        "LP": 10,
+        "VUS": 4
+      },
+      "VUS": {
+        "VUS": 520,
+        "LP": 223,
+        "LB": 124,
+        "P": 129,
+        "B": 4
+      }
+    },
+    "status": {
+      "returned": 5000
+    },
+    "proposed": 0,
+    "with_assertion": 3981,
+    "criteria": {
+      "PVS1": {
+        "applied": 650,
+        "expert": 694,
+        "recovered": 615,
+        "comparable": 615,
+        "same_strength": 477,
+        "against_negative": 20
+      },
+      "PS1": {
+        "applied": 249,
+        "expert": 76,
+        "against_negative": 46,
+        "recovered": 36,
+        "comparable": 36,
+        "same_strength": 6
+      },
+      "PS2": {
+        "applied": 129,
+        "against_negative": 8,
+        "expert": 153,
+        "recovered": 104,
+        "comparable": 86,
+        "same_strength": 9
+      },
+      "PS3": {
+        "applied": 1043,
+        "expert": 574,
+        "recovered": 549,
+        "comparable": 549,
+        "same_strength": 203,
+        "against_negative": 157
+      },
+      "PS4": {
+        "applied": 1498,
+        "against_negative": 185,
+        "expert": 730,
+        "recovered": 527,
+        "comparable": 520,
+        "same_strength": 162
+      },
+      "PM1": {
+        "applied": 1536,
+        "against_negative": 226,
+        "expert": 495,
+        "recovered": 417,
+        "comparable": 417,
+        "same_strength": 232
+      },
+      "PM2": {
+        "applied": 3648,
+        "expert": 2862,
+        "recovered": 2821,
+        "comparable": 2821,
+        "same_strength": 611,
+        "against_negative": 601
+      },
+      "PM3": {
+        "expert": 957
+      },
+      "PM4": {
+        "applied": 10,
+        "expert": 16,
+        "recovered": 8,
+        "comparable": 8,
+        "same_strength": 7,
+        "against_negative": 1
+      },
+      "PM5": {
+        "applied": 923,
+        "against_negative": 274,
+        "expert": 367,
+        "recovered": 278,
+        "comparable": 278,
+        "same_strength": 160
+      },
+      "PM6": {
+        "applied": 161,
+        "expert": 102,
+        "recovered": 71,
+        "comparable": 71,
+        "same_strength": 14,
+        "against_negative": 18
+      },
+      "PP1": {
+        "applied": 682,
+        "expert": 451,
+        "recovered": 424,
+        "comparable": 424,
+        "same_strength": 155,
+        "against_negative": 97
+      },
+      "PP2": {
+        "applied": 293,
+        "expert": 159,
+        "recovered": 135,
+        "comparable": 135,
+        "same_strength": 135,
+        "against_negative": 17
+      },
+      "PP3": {
+        "applied": 1844,
+        "against_negative": 246,
+        "expert": 1502,
+        "recovered": 1465,
+        "comparable": 1465,
+        "same_strength": 425
+      },
+      "PP4": {
+        "expert": 1362
+      },
+      "PP5": {
+        "applied": 1994
+      },
+      "BA1": {
+        "expert": 819,
+        "applied": 240,
+        "recovered": 239,
+        "comparable": 239,
+        "same_strength": 239
+      },
+      "BS1": {
+        "applied": 146,
+        "expert": 463,
+        "against_negative": 31,
+        "recovered": 8,
+        "comparable": 8,
+        "same_strength": 8
+      },
+      "BS2": {
+        "applied": 852,
+        "expert": 537,
+        "recovered": 283,
+        "comparable": 283,
+        "same_strength": 225,
+        "against_negative": 189
+      },
+      "BS3": {
+        "applied": 215,
+        "expert": 193,
+        "recovered": 162,
+        "comparable": 162,
+        "same_strength": 80,
+        "against_negative": 35
+      },
+      "BS4": {
+        "expert": 20
+      },
+      "BP1": {
+        "expert": 33
+      },
+      "BP2": {
+        "expert": 154
+      },
+      "BP3": {},
+      "BP4": {
+        "applied": 1724,
+        "expert": 1298,
+        "recovered": 1134,
+        "comparable": 1133,
+        "same_strength": 132,
+        "against_negative": 255
+      },
+      "BP5": {
+        "expert": 159
+      },
+      "BP6": {
+        "applied": 1987
+      },
+      "BP7": {
+        "applied": 609,
+        "expert": 731,
+        "against_negative": 55,
+        "recovered": 477,
+        "comparable": 477,
+        "same_strength": 475
+      }
+    },
+    "strata": {}
+  },
+  "paired": {
+    "both": 0,
+    "first_only": 0,
+    "second_only": 4467,
+    "neither": 533,
+    "mcnemar_p": 0.0
+  },
+  "tx_mismatch": 138,
+  "sources": [
+    {
+      "tool": "Tandem",
+      "created": "2026-12-16T09:56:03.294503+00:00",
+      "sha256": "c4b7887e415780d37eb69a96e051e53093d5c99080cebc2826b7bbfcefcb1249",
+      "inputs": "28b0d672eccc3c363885370ccd42401ba0c6440f58d6c1b0dccf18af75763ebc",
+      "resources": {
+        "version": "0.14.0",
+        "gnomad": null
+      }
+    },
+    {
+      "tool": "GeneBe",
+      "created": "2026-12-16T09:56:27.802102+00:00",
+      "sha256": "c45e9127bdc798c5a9cee2ae16154f286651884ba74209fb2e7d0ced0de6be2c",
+      "inputs": "28b0d672eccc3c363885370ccd42401ba0c6440f58d6c1b0dccf18af75763ebc",
+      "resources": {
+        "url": "https://api.genebe.net/cloud/api-public/v1/variants?genome=hg38&useEnsembl=false",
+        "period": [
+          "2026-12-16T09:55:50.271597+00:00",
+          "2026-12-16T09:56:27.602046+00:00"
+        ]
+      }
+    }
+  ],
+  "cohort": "ec6cdb313588068b447735216d405450ad75c1b0c8ab47fda6a47a56008841d7"
+}

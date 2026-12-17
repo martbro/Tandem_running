@@ -1,0 +1,2990 @@
+{
+  "first": {
+    "n": 5000,
+    "coverage": {
+      "n": 5000,
+      "hits": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.000768
+      ]
+    },
+    "vus": 0,
+    "positive_recall": {
+      "n": 2473,
+      "hits": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.001551
+      ]
+    },
+    "benign_recall": {
+      "n": 1879,
+      "hits": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.00204
+      ]
+    },
+    "missed_as_benign": 0,
+    "called_pathogenic": 0,
+    "group_agreement": {
+      "n": 5000,
+      "hits": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.000768
+      ]
+    },
+    "exact": {
+      "n": 5000,
+      "hits": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.000768
+      ]
+    },
+    "kappa_n": 0,
+    "kappa": null,
+    "matrix": {
+      "B": {
+        "NA": 949
+      },
+      "LB": {
+        "NA": 930
+      },
+      "LP": {
+        "NA": 967
+      },
+      "P": {
+        "NA": 1506
+      },
+      "VUS": {
+        "NA": 648
+      }
+    },
+    "status": {
+      "screening_only": 1535,
+      "multiple_contexts": 3062,
+      "needs_context": 367,
+      "review_required": 5,
+      "out_of_scope": 31
+    },
+    "proposed": 3,
+    "with_assertion": 0,
+    "criteria": {
+      "PVS1": {},
+      "PS1": {},
+      "PS2": {},
+      "PS3": {},
+      "PS4": {},
+      "PM1": {},
+      "PM2": {},
+      "PM3": {},
+      "PM4": {},
+      "PM5": {},
+      "PM6": {},
+      "PP1": {},
+      "PP2": {},
+      "PP3": {},
+      "PP4": {},
+      "PP5": {},
+      "BA1": {},
+      "BS1": {},
+      "BS2": {},
+      "BS3": {},
+      "BS4": {},
+      "BP1": {},
+      "BP2": {},
+      "BP3": {},
+      "BP4": {},
+      "BP5": {},
+      "BP6": {},
+      "BP7": {}
+    },
+    "strata": {
+      "3_prime_UTR_variant": {
+        "n": 49,
+        "coverage": {
+          "n": 49,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.072698
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "benign_recall": {
+          "n": 44,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.080296
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 49,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.072698
+          ]
+        },
+        "exact": {
+          "n": 49,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.072698
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 30
+          },
+          "LB": {
+            "NA": 14
+          },
+          "VUS": {
+            "NA": 5
+          }
+        }
+      },
+      "5_prime_UTR_variant": {
+        "n": 110,
+        "coverage": {
+          "n": 110,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.033744
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 12,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.242494
+          ]
+        },
+        "benign_recall": {
+          "n": 85,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.043239
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 110,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.033744
+          ]
+        },
+        "exact": {
+          "n": 110,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.033744
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 24
+          },
+          "LB": {
+            "NA": 61
+          },
+          "LP": {
+            "NA": 6
+          },
+          "P": {
+            "NA": 6
+          },
+          "VUS": {
+            "NA": 13
+          }
+        }
+      },
+      "MNV": {
+        "n": 2,
+        "coverage": {
+          "n": 2,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.65762
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 2,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.65762
+          ]
+        },
+        "benign_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 2,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.65762
+          ]
+        },
+        "exact": {
+          "n": 2,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.65762
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "P": {
+            "NA": 2
+          }
+        }
+      },
+      "SNV": {
+        "n": 25,
+        "coverage": {
+          "n": 25,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.133192
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 3,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.561497
+          ]
+        },
+        "benign_recall": {
+          "n": 21,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.154639
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 25,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.133192
+          ]
+        },
+        "exact": {
+          "n": 25,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.133192
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 20
+          },
+          "LB": {
+            "NA": 1
+          },
+          "LP": {
+            "NA": 1
+          },
+          "P": {
+            "NA": 2
+          },
+          "VUS": {
+            "NA": 1
+          }
+        }
+      },
+      "frameshift_variant": {
+        "n": 764,
+        "coverage": {
+          "n": 764,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.005003
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 686,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.005569
+          ]
+        },
+        "benign_recall": {
+          "n": 3,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.561497
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 764,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.005003
+          ]
+        },
+        "exact": {
+          "n": 764,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.005003
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "LB": {
+            "NA": 3
+          },
+          "LP": {
+            "NA": 325
+          },
+          "P": {
+            "NA": 361
+          },
+          "VUS": {
+            "NA": 75
+          }
+        }
+      },
+      "genic_downstream_transcript_variant": {
+        "n": 2,
+        "coverage": {
+          "n": 2,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.65762
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 1,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793451
+          ]
+        },
+        "benign_recall": {
+          "n": 1,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793451
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 2,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.65762
+          ]
+        },
+        "exact": {
+          "n": 2,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.65762
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 1
+          },
+          "P": {
+            "NA": 1
+          }
+        }
+      },
+      "genic_upstream_transcript_variant": {
+        "n": 1,
+        "coverage": {
+          "n": 1,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793451
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "benign_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 1,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793451
+          ]
+        },
+        "exact": {
+          "n": 1,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793451
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "VUS": {
+            "NA": 1
+          }
+        }
+      },
+      "indel": {
+        "n": 93,
+        "coverage": {
+          "n": 93,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.039668
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 80,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.045818
+          ]
+        },
+        "benign_recall": {
+          "n": 7,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.35433
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 93,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.039668
+          ]
+        },
+        "exact": {
+          "n": 93,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.039668
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 6
+          },
+          "LB": {
+            "NA": 1
+          },
+          "LP": {
+            "NA": 15
+          },
+          "P": {
+            "NA": 65
+          },
+          "VUS": {
+            "NA": 6
+          }
+        }
+      },
+      "inframe_deletion": {
+        "n": 127,
+        "coverage": {
+          "n": 127,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.02936
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 63,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.057471
+          ]
+        },
+        "benign_recall": {
+          "n": 21,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.154639
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 127,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.02936
+          ]
+        },
+        "exact": {
+          "n": 127,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.02936
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 13
+          },
+          "LB": {
+            "NA": 8
+          },
+          "LP": {
+            "NA": 39
+          },
+          "P": {
+            "NA": 24
+          },
+          "VUS": {
+            "NA": 43
+          }
+        }
+      },
+      "inframe_indel": {
+        "n": 12,
+        "coverage": {
+          "n": 12,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.242494
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 8,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.324408
+          ]
+        },
+        "benign_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 12,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.242494
+          ]
+        },
+        "exact": {
+          "n": 12,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.242494
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "LP": {
+            "NA": 4
+          },
+          "P": {
+            "NA": 4
+          },
+          "VUS": {
+            "NA": 4
+          }
+        }
+      },
+      "inframe_insertion": {
+        "n": 46,
+        "coverage": {
+          "n": 46,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.077074
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 14,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.215311
+          ]
+        },
+        "benign_recall": {
+          "n": 11,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.258833
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 46,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.077074
+          ]
+        },
+        "exact": {
+          "n": 46,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.077074
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 7
+          },
+          "LB": {
+            "NA": 4
+          },
+          "LP": {
+            "NA": 9
+          },
+          "P": {
+            "NA": 5
+          },
+          "VUS": {
+            "NA": 21
+          }
+        }
+      },
+      "initiator_codon_variant": {
+        "n": 42,
+        "coverage": {
+          "n": 42,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.083799
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 29,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.11697
+          ]
+        },
+        "benign_recall": {
+          "n": 2,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.65762
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 42,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.083799
+          ]
+        },
+        "exact": {
+          "n": 42,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.083799
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 2
+          },
+          "LP": {
+            "NA": 7
+          },
+          "P": {
+            "NA": 22
+          },
+          "VUS": {
+            "NA": 11
+          }
+        }
+      },
+      "intron_variant": {
+        "n": 811,
+        "coverage": {
+          "n": 811,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.004714
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 61,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.059244
+          ]
+        },
+        "benign_recall": {
+          "n": 692,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.005521
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 811,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.004714
+          ]
+        },
+        "exact": {
+          "n": 811,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.004714
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 361
+          },
+          "LB": {
+            "NA": 331
+          },
+          "LP": {
+            "NA": 15
+          },
+          "P": {
+            "NA": 46
+          },
+          "VUS": {
+            "NA": 58
+          }
+        }
+      },
+      "missense_variant": {
+        "n": 1531,
+        "coverage": {
+          "n": 1531,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.002503
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 711,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.005374
+          ]
+        },
+        "benign_recall": {
+          "n": 460,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.008282
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 1531,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.002503
+          ]
+        },
+        "exact": {
+          "n": 1531,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.002503
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 339
+          },
+          "LB": {
+            "NA": 121
+          },
+          "LP": {
+            "NA": 350
+          },
+          "P": {
+            "NA": 361
+          },
+          "VUS": {
+            "NA": 360
+          }
+        }
+      },
+      "non-coding_transcript_variant": {
+        "n": 69,
+        "coverage": {
+          "n": 69,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.052737
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 13,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.228095
+          ]
+        },
+        "benign_recall": {
+          "n": 53,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.067582
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 69,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.052737
+          ]
+        },
+        "exact": {
+          "n": 69,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.052737
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 33
+          },
+          "LB": {
+            "NA": 20
+          },
+          "LP": {
+            "NA": 8
+          },
+          "P": {
+            "NA": 5
+          },
+          "VUS": {
+            "NA": 3
+          }
+        }
+      },
+      "nonsense": {
+        "n": 397,
+        "coverage": {
+          "n": 397,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.009583
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 387,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.009829
+          ]
+        },
+        "benign_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 397,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.009583
+          ]
+        },
+        "exact": {
+          "n": 397,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.009583
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "LP": {
+            "NA": 26
+          },
+          "P": {
+            "NA": 361
+          },
+          "VUS": {
+            "NA": 10
+          }
+        }
+      },
+      "splice_acceptor_variant": {
+        "n": 173,
+        "coverage": {
+          "n": 173,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.021723
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 166,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.022618
+          ]
+        },
+        "benign_recall": {
+          "n": 3,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.561497
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 173,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.021723
+          ]
+        },
+        "exact": {
+          "n": 173,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.021723
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 3
+          },
+          "LP": {
+            "NA": 65
+          },
+          "P": {
+            "NA": 101
+          },
+          "VUS": {
+            "NA": 4
+          }
+        }
+      },
+      "splice_donor_variant": {
+        "n": 241,
+        "coverage": {
+          "n": 241,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.01569
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 216,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.017474
+          ]
+        },
+        "benign_recall": {
+          "n": 5,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.434482
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 241,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.01569
+          ]
+        },
+        "exact": {
+          "n": 241,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.01569
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "LB": {
+            "NA": 5
+          },
+          "LP": {
+            "NA": 89
+          },
+          "P": {
+            "NA": 127
+          },
+          "VUS": {
+            "NA": 20
+          }
+        }
+      },
+      "stop_lost": {
+        "n": 17,
+        "coverage": {
+          "n": 17,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.184318
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 16,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.193608
+          ]
+        },
+        "benign_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 17,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.184318
+          ]
+        },
+        "exact": {
+          "n": 17,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.184318
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "LP": {
+            "NA": 6
+          },
+          "P": {
+            "NA": 10
+          },
+          "VUS": {
+            "NA": 1
+          }
+        }
+      },
+      "synonymous_variant": {
+        "n": 488,
+        "coverage": {
+          "n": 488,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.00781
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 5,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.434482
+          ]
+        },
+        "benign_recall": {
+          "n": 471,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.00809
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 488,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.00781
+          ]
+        },
+        "exact": {
+          "n": 488,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.00781
+          ]
+        },
+        "kappa_n": 0,
+        "kappa": null,
+        "matrix": {
+          "B": {
+            "NA": 110
+          },
+          "LB": {
+            "NA": 361
+          },
+          "LP": {
+            "NA": 2
+          },
+          "P": {
+            "NA": 3
+          },
+          "VUS": {
+            "NA": 12
+          }
+        }
+      }
+    }
+  },
+  "second": {
+    "n": 5000,
+    "coverage": {
+      "n": 5000,
+      "hits": 5000,
+      "rate": 1.0,
+      "ci95": [
+        0.999232,
+        1.0
+      ]
+    },
+    "vus": 272,
+    "positive_recall": {
+      "n": 2473,
+      "hits": 2473,
+      "rate": 1.0,
+      "ci95": [
+        0.998449,
+        1.0
+      ]
+    },
+    "benign_recall": {
+      "n": 1879,
+      "hits": 1868,
+      "rate": 0.994146,
+      "ci95": [
+        0.989547,
+        0.996728
+      ]
+    },
+    "missed_as_benign": 0,
+    "called_pathogenic": 4,
+    "group_agreement": {
+      "n": 5000,
+      "hits": 4606,
+      "rate": 0.9212,
+      "ci95": [
+        0.913405,
+        0.928349
+      ]
+    },
+    "exact": {
+      "n": 5000,
+      "hits": 2702,
+      "rate": 0.5404,
+      "ci95": [
+        0.526561,
+        0.554177
+      ]
+    },
+    "kappa_n": 5000,
+    "kappa": 0.904854,
+    "matrix": {
+      "B": {
+        "B": 885,
+        "VUS": 5,
+        "LP": 2,
+        "LB": 56,
+        "P": 1
+      },
+      "LB": {
+        "B": 881,
+        "LB": 46,
+        "LP": 1,
+        "VUS": 2
+      },
+      "LP": {
+        "P": 961,
+        "LP": 6
+      },
+      "P": {
+        "P": 1500,
+        "LP": 6
+      },
+      "VUS": {
+        "VUS": 265,
+        "LP": 212,
+        "P": 120,
+        "B": 9,
+        "LB": 42
+      }
+    },
+    "status": {
+      "returned": 5000
+    },
+    "proposed": 0,
+    "with_assertion": 4340,
+    "criteria": {
+      "PVS1": {
+        "applied": 1657
+      },
+      "PS1": {
+        "applied": 372
+      },
+      "PS2": {
+        "applied": 65
+      },
+      "PS3": {
+        "applied": 861
+      },
+      "PS4": {
+        "applied": 1527
+      },
+      "PM1": {
+        "applied": 1113
+      },
+      "PM2": {
+        "applied": 3874
+      },
+      "PM3": {},
+      "PM4": {
+        "applied": 248
+      },
+      "PM5": {
+        "applied": 667
+      },
+      "PM6": {
+        "applied": 75
+      },
+      "PP1": {
+        "applied": 759
+      },
+      "PP2": {
+        "applied": 79
+      },
+      "PP3": {
+        "applied": 1056
+      },
+      "PP4": {},
+      "PP5": {
+        "applied": 2461
+      },
+      "BA1": {
+        "applied": 262
+      },
+      "BS1": {
+        "applied": 182
+      },
+      "BS2": {
+        "applied": 483
+      },
+      "BS3": {
+        "applied": 187
+      },
+      "BS4": {},
+      "BP1": {},
+      "BP2": {},
+      "BP3": {
+        "applied": 11
+      },
+      "BP4": {
+        "applied": 1471
+      },
+      "BP5": {},
+      "BP6": {
+        "applied": 1879
+      },
+      "BP7": {
+        "applied": 868
+      }
+    },
+    "strata": {
+      "3_prime_UTR_variant": {
+        "n": 49,
+        "coverage": {
+          "n": 49,
+          "hits": 49,
+          "rate": 1.0,
+          "ci95": [
+            0.927302,
+            1.0
+          ]
+        },
+        "vus": 3,
+        "positive_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "benign_recall": {
+          "n": 44,
+          "hits": 44,
+          "rate": 1.0,
+          "ci95": [
+            0.919704,
+            1.0
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 49,
+          "hits": 47,
+          "rate": 0.959184,
+          "ci95": [
+            0.86287,
+            0.988734
+          ]
+        },
+        "exact": {
+          "n": 49,
+          "hits": 32,
+          "rate": 0.653061,
+          "ci95": [
+            0.513112,
+            0.770756
+          ]
+        },
+        "kappa_n": 49,
+        "kappa": 0.502033,
+        "matrix": {
+          "B": {
+            "B": 29,
+            "LB": 1
+          },
+          "LB": {
+            "B": 14
+          },
+          "VUS": {
+            "VUS": 3,
+            "B": 1,
+            "LB": 1
+          }
+        }
+      },
+      "5_prime_UTR_variant": {
+        "n": 110,
+        "coverage": {
+          "n": 110,
+          "hits": 110,
+          "rate": 1.0,
+          "ci95": [
+            0.966256,
+            1.0
+          ]
+        },
+        "vus": 7,
+        "positive_recall": {
+          "n": 12,
+          "hits": 12,
+          "rate": 1.0,
+          "ci95": [
+            0.757506,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 85,
+          "hits": 84,
+          "rate": 0.988235,
+          "ci95": [
+            0.936328,
+            0.99792
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 110,
+          "hits": 102,
+          "rate": 0.927273,
+          "ci95": [
+            0.86302,
+            0.96269
+          ]
+        },
+        "exact": {
+          "n": 110,
+          "hits": 40,
+          "rate": 0.363636,
+          "ci95": [
+            0.279752,
+            0.456723
+          ]
+        },
+        "kappa_n": 110,
+        "kappa": 0.77779,
+        "matrix": {
+          "B": {
+            "B": 24
+          },
+          "LB": {
+            "B": 56,
+            "LB": 4,
+            "VUS": 1
+          },
+          "LP": {
+            "P": 6
+          },
+          "P": {
+            "P": 6
+          },
+          "VUS": {
+            "LP": 3,
+            "VUS": 6,
+            "P": 1,
+            "B": 1,
+            "LB": 2
+          }
+        }
+      },
+      "MNV": {
+        "n": 2,
+        "coverage": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0,
+          "ci95": [
+            0.34238,
+            1.0
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0,
+          "ci95": [
+            0.34238,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0,
+          "ci95": [
+            0.34238,
+            1.0
+          ]
+        },
+        "exact": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0,
+          "ci95": [
+            0.34238,
+            1.0
+          ]
+        },
+        "kappa_n": 2,
+        "kappa": null,
+        "matrix": {
+          "P": {
+            "P": 2
+          }
+        }
+      },
+      "SNV": {
+        "n": 25,
+        "coverage": {
+          "n": 25,
+          "hits": 25,
+          "rate": 1.0,
+          "ci95": [
+            0.866808,
+            1.0
+          ]
+        },
+        "vus": 1,
+        "positive_recall": {
+          "n": 3,
+          "hits": 3,
+          "rate": 1.0,
+          "ci95": [
+            0.438503,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 21,
+          "hits": 21,
+          "rate": 1.0,
+          "ci95": [
+            0.845361,
+            1.0
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 25,
+          "hits": 25,
+          "rate": 1.0,
+          "ci95": [
+            0.866808,
+            1.0
+          ]
+        },
+        "exact": {
+          "n": 25,
+          "hits": 24,
+          "rate": 0.96,
+          "ci95": [
+            0.804559,
+            0.992904
+          ]
+        },
+        "kappa_n": 25,
+        "kappa": 0.985804,
+        "matrix": {
+          "B": {
+            "B": 20
+          },
+          "LB": {
+            "LB": 1
+          },
+          "LP": {
+            "LP": 1
+          },
+          "P": {
+            "LP": 1,
+            "P": 1
+          },
+          "VUS": {
+            "VUS": 1
+          }
+        }
+      },
+      "frameshift_variant": {
+        "n": 764,
+        "coverage": {
+          "n": 764,
+          "hits": 764,
+          "rate": 1.0,
+          "ci95": [
+            0.994997,
+            1.0
+          ]
+        },
+        "vus": 11,
+        "positive_recall": {
+          "n": 686,
+          "hits": 686,
+          "rate": 1.0,
+          "ci95": [
+            0.994431,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 3,
+          "hits": 3,
+          "rate": 1.0,
+          "ci95": [
+            0.438503,
+            1.0
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 764,
+          "hits": 700,
+          "rate": 0.91623,
+          "ci95": [
+            0.894442,
+            0.933854
+          ]
+        },
+        "exact": {
+          "n": 764,
+          "hits": 372,
+          "rate": 0.486911,
+          "ci95": [
+            0.451623,
+            0.52233
+          ]
+        },
+        "kappa_n": 764,
+        "kappa": 0.282187,
+        "matrix": {
+          "LB": {
+            "LB": 2,
+            "B": 1
+          },
+          "LP": {
+            "P": 324,
+            "LP": 1
+          },
+          "P": {
+            "P": 358,
+            "LP": 3
+          },
+          "VUS": {
+            "P": 32,
+            "LP": 32,
+            "VUS": 11
+          }
+        }
+      },
+      "genic_downstream_transcript_variant": {
+        "n": 2,
+        "coverage": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0,
+          "ci95": [
+            0.34238,
+            1.0
+          ]
+        },
+        "vus": 0,
+        "positive_recall": {
+          "n": 1,
+          "hits": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.206549,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 1,
+          "hits": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.206549,
+            1.0
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0,
+          "ci95": [
+            0.34238,
+            1.0
+          ]
+        },
+        "exact": {
+          "n": 2,
+          "hits": 2,
+          "rate": 1.0,
+          "ci95": [
+            0.34238,
+            1.0
+          ]
+        },
+        "kappa_n": 2,
+        "kappa": 1.0,
+        "matrix": {
+          "B": {
+            "B": 1
+          },
+          "P": {
+            "P": 1
+          }
+        }
+      },
+      "genic_upstream_transcript_variant": {
+        "n": 1,
+        "coverage": {
+          "n": 1,
+          "hits": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.206549,
+            1.0
+          ]
+        },
+        "vus": 1,
+        "positive_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "benign_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 1,
+          "hits": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.206549,
+            1.0
+          ]
+        },
+        "exact": {
+          "n": 1,
+          "hits": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.206549,
+            1.0
+          ]
+        },
+        "kappa_n": 1,
+        "kappa": null,
+        "matrix": {
+          "VUS": {
+            "VUS": 1
+          }
+        }
+      },
+      "indel": {
+        "n": 93,
+        "coverage": {
+          "n": 93,
+          "hits": 93,
+          "rate": 1.0,
+          "ci95": [
+            0.960332,
+            1.0
+          ]
+        },
+        "vus": 4,
+        "positive_recall": {
+          "n": 80,
+          "hits": 80,
+          "rate": 1.0,
+          "ci95": [
+            0.954182,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 7,
+          "hits": 7,
+          "rate": 1.0,
+          "ci95": [
+            0.64567,
+            1.0
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 93,
+          "hits": 91,
+          "rate": 0.978495,
+          "ci95": [
+            0.924945,
+            0.994083
+          ]
+        },
+        "exact": {
+          "n": 93,
+          "hits": 75,
+          "rate": 0.806452,
+          "ci95": [
+            0.714675,
+            0.873916
+          ]
+        },
+        "kappa_n": 93,
+        "kappa": 0.913003,
+        "matrix": {
+          "B": {
+            "B": 6
+          },
+          "LB": {
+            "B": 1
+          },
+          "LP": {
+            "P": 15
+          },
+          "P": {
+            "P": 65
+          },
+          "VUS": {
+            "VUS": 4,
+            "LP": 1,
+            "B": 1
+          }
+        }
+      },
+      "inframe_deletion": {
+        "n": 127,
+        "coverage": {
+          "n": 127,
+          "hits": 127,
+          "rate": 1.0,
+          "ci95": [
+            0.97064,
+            1.0
+          ]
+        },
+        "vus": 30,
+        "positive_recall": {
+          "n": 63,
+          "hits": 63,
+          "rate": 1.0,
+          "ci95": [
+            0.942529,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 21,
+          "hits": 21,
+          "rate": 1.0,
+          "ci95": [
+            0.845361,
+            1.0
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 127,
+          "hits": 114,
+          "rate": 0.897638,
+          "ci95": [
+            0.832728,
+            0.939198
+          ]
+        },
+        "exact": {
+          "n": 127,
+          "hits": 65,
+          "rate": 0.511811,
+          "ci95": [
+            0.425814,
+            0.597114
+          ]
+        },
+        "kappa_n": 127,
+        "kappa": 0.856826,
+        "matrix": {
+          "B": {
+            "B": 8,
+            "LB": 5
+          },
+          "LB": {
+            "LB": 4,
+            "B": 4
+          },
+          "LP": {
+            "P": 39
+          },
+          "P": {
+            "P": 23,
+            "LP": 1
+          },
+          "VUS": {
+            "VUS": 30,
+            "LP": 9,
+            "LB": 4
+          }
+        }
+      },
+      "inframe_indel": {
+        "n": 12,
+        "coverage": {
+          "n": 12,
+          "hits": 12,
+          "rate": 1.0,
+          "ci95": [
+            0.757506,
+            1.0
+          ]
+        },
+        "vus": 1,
+        "positive_recall": {
+          "n": 8,
+          "hits": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.675592,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 12,
+          "hits": 9,
+          "rate": 0.75,
+          "ci95": [
+            0.467695,
+            0.911058
+          ]
+        },
+        "exact": {
+          "n": 12,
+          "hits": 5,
+          "rate": 0.416667,
+          "ci95": [
+            0.19326,
+            0.680489
+          ]
+        },
+        "kappa_n": 12,
+        "kappa": 0.588235,
+        "matrix": {
+          "LP": {
+            "P": 4
+          },
+          "P": {
+            "P": 4
+          },
+          "VUS": {
+            "LP": 3,
+            "VUS": 1
+          }
+        }
+      },
+      "inframe_insertion": {
+        "n": 46,
+        "coverage": {
+          "n": 46,
+          "hits": 46,
+          "rate": 1.0,
+          "ci95": [
+            0.922926,
+            1.0
+          ]
+        },
+        "vus": 15,
+        "positive_recall": {
+          "n": 14,
+          "hits": 14,
+          "rate": 1.0,
+          "ci95": [
+            0.784689,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 11,
+          "hits": 11,
+          "rate": 1.0,
+          "ci95": [
+            0.741167,
+            1.0
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 46,
+          "hits": 40,
+          "rate": 0.869565,
+          "ci95": [
+            0.743341,
+            0.938822
+          ]
+        },
+        "exact": {
+          "n": 46,
+          "hits": 26,
+          "rate": 0.565217,
+          "ci95": [
+            0.422474,
+            0.697907
+          ]
+        },
+        "kappa_n": 46,
+        "kappa": 0.861772,
+        "matrix": {
+          "B": {
+            "B": 6,
+            "LB": 1
+          },
+          "LB": {
+            "B": 4
+          },
+          "LP": {
+            "P": 9
+          },
+          "P": {
+            "P": 5
+          },
+          "VUS": {
+            "LP": 5,
+            "VUS": 15,
+            "P": 1
+          }
+        }
+      },
+      "initiator_codon_variant": {
+        "n": 42,
+        "coverage": {
+          "n": 42,
+          "hits": 42,
+          "rate": 1.0,
+          "ci95": [
+            0.916201,
+            1.0
+          ]
+        },
+        "vus": 2,
+        "positive_recall": {
+          "n": 29,
+          "hits": 29,
+          "rate": 1.0,
+          "ci95": [
+            0.88303,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 2,
+          "hits": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.65762
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 1,
+        "group_agreement": {
+          "n": 42,
+          "hits": 30,
+          "rate": 0.714286,
+          "ci95": [
+            0.564328,
+            0.82833
+          ]
+        },
+        "exact": {
+          "n": 42,
+          "hits": 23,
+          "rate": 0.547619,
+          "ci95": [
+            0.399491,
+            0.687766
+          ]
+        },
+        "kappa_n": 42,
+        "kappa": 0.34411,
+        "matrix": {
+          "B": {
+            "VUS": 1,
+            "LP": 1
+          },
+          "LP": {
+            "P": 7
+          },
+          "P": {
+            "P": 22
+          },
+          "VUS": {
+            "P": 9,
+            "VUS": 1,
+            "LB": 1
+          }
+        }
+      },
+      "intron_variant": {
+        "n": 811,
+        "coverage": {
+          "n": 811,
+          "hits": 811,
+          "rate": 1.0,
+          "ci95": [
+            0.995286,
+            1.0
+          ]
+        },
+        "vus": 27,
+        "positive_recall": {
+          "n": 61,
+          "hits": 61,
+          "rate": 1.0,
+          "ci95": [
+            0.940756,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 692,
+          "hits": 692,
+          "rate": 1.0,
+          "ci95": [
+            0.994479,
+            1.0
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 811,
+          "hits": 780,
+          "rate": 0.961776,
+          "ci95": [
+            0.946255,
+            0.972942
+          ]
+        },
+        "exact": {
+          "n": 811,
+          "hits": 436,
+          "rate": 0.537608,
+          "ci95": [
+            0.503197,
+            0.571664
+          ]
+        },
+        "kappa_n": 811,
+        "kappa": 0.808311,
+        "matrix": {
+          "B": {
+            "B": 356,
+            "LB": 5
+          },
+          "LB": {
+            "B": 323,
+            "LB": 8
+          },
+          "LP": {
+            "P": 15
+          },
+          "P": {
+            "P": 45,
+            "LP": 1
+          },
+          "VUS": {
+            "VUS": 27,
+            "LB": 16,
+            "P": 4,
+            "LP": 8,
+            "B": 3
+          }
+        }
+      },
+      "missense_variant": {
+        "n": 1531,
+        "coverage": {
+          "n": 1531,
+          "hits": 1531,
+          "rate": 1.0,
+          "ci95": [
+            0.997497,
+            1.0
+          ]
+        },
+        "vus": 155,
+        "positive_recall": {
+          "n": 711,
+          "hits": 711,
+          "rate": 1.0,
+          "ci95": [
+            0.994626,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 460,
+          "hits": 454,
+          "rate": 0.986957,
+          "ci95": [
+            0.971839,
+            0.994009
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 1,
+        "group_agreement": {
+          "n": 1531,
+          "hits": 1315,
+          "rate": 0.858916,
+          "ci95": [
+            0.840579,
+            0.875456
+          ]
+        },
+        "exact": {
+          "n": 1531,
+          "hits": 831,
+          "rate": 0.542782,
+          "ci95": [
+            0.517753,
+            0.567598
+          ]
+        },
+        "kappa_n": 1531,
+        "kappa": 0.883588,
+        "matrix": {
+          "B": {
+            "B": 291,
+            "LB": 43,
+            "VUS": 4,
+            "P": 1
+          },
+          "LB": {
+            "B": 94,
+            "LB": 26,
+            "VUS": 1
+          },
+          "LP": {
+            "P": 347,
+            "LP": 3
+          },
+          "P": {
+            "P": 361
+          },
+          "VUS": {
+            "VUS": 150,
+            "LP": 136,
+            "LB": 13,
+            "P": 61
+          }
+        }
+      },
+      "non-coding_transcript_variant": {
+        "n": 69,
+        "coverage": {
+          "n": 69,
+          "hits": 69,
+          "rate": 1.0,
+          "ci95": [
+            0.947263,
+            1.0
+          ]
+        },
+        "vus": 2,
+        "positive_recall": {
+          "n": 13,
+          "hits": 13,
+          "rate": 1.0,
+          "ci95": [
+            0.771905,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 53,
+          "hits": 53,
+          "rate": 1.0,
+          "ci95": [
+            0.932418,
+            1.0
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 69,
+          "hits": 68,
+          "rate": 0.985507,
+          "ci95": [
+            0.922369,
+            0.997437
+          ]
+        },
+        "exact": {
+          "n": 69,
+          "hits": 39,
+          "rate": 0.565217,
+          "ci95": [
+            0.447884,
+            0.675672
+          ]
+        },
+        "kappa_n": 69,
+        "kappa": 0.895928,
+        "matrix": {
+          "B": {
+            "B": 32,
+            "LB": 1
+          },
+          "LB": {
+            "B": 20
+          },
+          "LP": {
+            "P": 8
+          },
+          "P": {
+            "P": 5
+          },
+          "VUS": {
+            "LP": 1,
+            "VUS": 2
+          }
+        }
+      },
+      "nonsense": {
+        "n": 397,
+        "coverage": {
+          "n": 397,
+          "hits": 397,
+          "rate": 1.0,
+          "ci95": [
+            0.990417,
+            1.0
+          ]
+        },
+        "vus": 2,
+        "positive_recall": {
+          "n": 387,
+          "hits": 387,
+          "rate": 1.0,
+          "ci95": [
+            0.990171,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 397,
+          "hits": 389,
+          "rate": 0.979849,
+          "ci95": [
+            0.960746,
+            0.989755
+          ]
+        },
+        "exact": {
+          "n": 397,
+          "hits": 363,
+          "rate": 0.914358,
+          "ci95": [
+            0.882706,
+            0.938068
+          ]
+        },
+        "kappa_n": 397,
+        "kappa": 0.440937,
+        "matrix": {
+          "LP": {
+            "P": 26
+          },
+          "P": {
+            "P": 361
+          },
+          "VUS": {
+            "LP": 5,
+            "P": 3,
+            "VUS": 2
+          }
+        }
+      },
+      "splice_acceptor_variant": {
+        "n": 173,
+        "coverage": {
+          "n": 173,
+          "hits": 173,
+          "rate": 1.0,
+          "ci95": [
+            0.978277,
+            1.0
+          ]
+        },
+        "vus": 2,
+        "positive_recall": {
+          "n": 166,
+          "hits": 166,
+          "rate": 1.0,
+          "ci95": [
+            0.977382,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 3,
+          "hits": 2,
+          "rate": 0.666667,
+          "ci95": [
+            0.20766,
+            0.938508
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 1,
+        "group_agreement": {
+          "n": 173,
+          "hits": 170,
+          "rate": 0.982659,
+          "ci95": [
+            0.950263,
+            0.994085
+          ]
+        },
+        "exact": {
+          "n": 173,
+          "hits": 105,
+          "rate": 0.606936,
+          "ci95": [
+            0.532588,
+            0.676639
+          ]
+        },
+        "kappa_n": 173,
+        "kappa": 0.516724,
+        "matrix": {
+          "B": {
+            "LP": 1,
+            "B": 2
+          },
+          "LP": {
+            "P": 65
+          },
+          "P": {
+            "P": 101
+          },
+          "VUS": {
+            "LP": 2,
+            "VUS": 2
+          }
+        }
+      },
+      "splice_donor_variant": {
+        "n": 241,
+        "coverage": {
+          "n": 241,
+          "hits": 241,
+          "rate": 1.0,
+          "ci95": [
+            0.98431,
+            1.0
+          ]
+        },
+        "vus": 5,
+        "positive_recall": {
+          "n": 216,
+          "hits": 216,
+          "rate": 1.0,
+          "ci95": [
+            0.982526,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 5,
+          "hits": 4,
+          "rate": 0.8,
+          "ci95": [
+            0.375535,
+            0.963776
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 1,
+        "group_agreement": {
+          "n": 241,
+          "hits": 225,
+          "rate": 0.93361,
+          "ci95": [
+            0.894889,
+            0.958725
+          ]
+        },
+        "exact": {
+          "n": 241,
+          "hits": 133,
+          "rate": 0.551867,
+          "ci95": [
+            0.488757,
+            0.61335
+          ]
+        },
+        "kappa_n": 241,
+        "kappa": 0.468739,
+        "matrix": {
+          "LB": {
+            "LP": 1,
+            "LB": 1,
+            "B": 3
+          },
+          "LP": {
+            "P": 89
+          },
+          "P": {
+            "P": 127
+          },
+          "VUS": {
+            "VUS": 5,
+            "P": 9,
+            "LP": 6
+          }
+        }
+      },
+      "stop_lost": {
+        "n": 17,
+        "coverage": {
+          "n": 17,
+          "hits": 17,
+          "rate": 1.0,
+          "ci95": [
+            0.815682,
+            1.0
+          ]
+        },
+        "vus": 1,
+        "positive_recall": {
+          "n": 16,
+          "hits": 16,
+          "rate": 1.0,
+          "ci95": [
+            0.806392,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 0,
+          "hits": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 17,
+          "hits": 17,
+          "rate": 1.0,
+          "ci95": [
+            0.815682,
+            1.0
+          ]
+        },
+        "exact": {
+          "n": 17,
+          "hits": 12,
+          "rate": 0.705882,
+          "ci95": [
+            0.468669,
+            0.8672
+          ]
+        },
+        "kappa_n": 17,
+        "kappa": 0.589372,
+        "matrix": {
+          "LP": {
+            "P": 5,
+            "LP": 1
+          },
+          "P": {
+            "P": 10
+          },
+          "VUS": {
+            "VUS": 1
+          }
+        }
+      },
+      "synonymous_variant": {
+        "n": 488,
+        "coverage": {
+          "n": 488,
+          "hits": 488,
+          "rate": 1.0,
+          "ci95": [
+            0.99219,
+            1.0
+          ]
+        },
+        "vus": 3,
+        "positive_recall": {
+          "n": 5,
+          "hits": 5,
+          "rate": 1.0,
+          "ci95": [
+            0.565518,
+            1.0
+          ]
+        },
+        "benign_recall": {
+          "n": 471,
+          "hits": 471,
+          "rate": 1.0,
+          "ci95": [
+            0.99191,
+            1.0
+          ]
+        },
+        "missed_as_benign": 0,
+        "called_pathogenic": 0,
+        "group_agreement": {
+          "n": 488,
+          "hits": 479,
+          "rate": 0.981557,
+          "ci95": [
+            0.965325,
+            0.990268
+          ]
+        },
+        "exact": {
+          "n": 488,
+          "hits": 116,
+          "rate": 0.237705,
+          "ci95": [
+            0.202078,
+            0.277429
+          ]
+        },
+        "kappa_n": 488,
+        "kappa": 0.27407,
+        "matrix": {
+          "B": {
+            "B": 110
+          },
+          "LB": {
+            "B": 361
+          },
+          "LP": {
+            "P": 2
+          },
+          "P": {
+            "P": 3
+          },
+          "VUS": {
+            "B": 3,
+            "LP": 1,
+            "LB": 5,
+            "VUS": 3
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "both": 0,
+    "first_only": 0,
+    "second_only": 4606,
+    "neither": 394,
+    "mcnemar_p": 0.0
+  },
+  "tx_mismatch": 38,
+  "sources": [
+    {
+      "tool": "Tandem",
+      "created": "2026-12-16T09:56:41.167900+00:00",
+      "sha256": "e58f97e8a09f4479be97fbd9feec5748f0c1808d882a6caad901a93960d0c5d6",
+      "inputs": "2e38dcc70218d2694d8aaf4b78a93e718733bcef46badad72fbb90e004f3b814",
+      "resources": {
+        "version": "0.14.0",
+        "gnomad": null
+      }
+    },
+    {
+      "tool": "GeneBe",
+      "created": "2026-12-17T08:53:00.482380+00:00",
+      "sha256": "e9f5bc33b2a96d8c648a0623540b262d2c7002ec639c85abba93d40f1c512a78",
+      "inputs": "2e38dcc70218d2694d8aaf4b78a93e718733bcef46badad72fbb90e004f3b814",
+      "resources": {
+        "url": "https://api.genebe.net/cloud/api-public/v1/variants?genome=hg38&useEnsembl=false",
+        "period": [
+          "2026-12-16T09:56:44.686325+00:00",
+          "2026-12-17T08:52:59.764039+00:00"
+        ]
+      }
+    }
+  ],
+  "cohort": "dd7459f2b82dfde2d7da8b12213acf8ae68994c84c0a9f0401ba8c918e7ff463"
+}
