@@ -6,10 +6,17 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from acmg_snv import __version__
 from acmg_snv.annotations import readonly_db
 from acmg_snv.engine import Classifier
 from acmg_snv.exome import analyze
+from acmg_snv.exome_compare import coverage
+from acmg_snv.exome_data import Research
+from acmg_snv.exome_gnomad import LATEST, release
 from acmg_snv.exome_input import alleles, parse_options
+from acmg_snv.exome_population import inventory
+from acmg_snv.exome_rank import unpack
+from acmg_snv.exome_research import eligible
 from catalogue.exome.pair_trial import choose
 from catalogue.exome.replay import site
 from catalogue.exome.validation import (
@@ -17,9 +24,9 @@ from catalogue.exome.validation import (
     NEW,
     NEW_SHA,
     checked,
+    digest,
     inputs,
     read_labels,
-    resources,
     write_vcf,
 )
 
@@ -90,7 +97,13 @@ def details(db, directory, calls):
     }
 
 
-def analyze_group(engine, calls, directory, expected, targets=False):
+class Control(Research):
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.population.lookup = lambda a: None
+
+
+def analyze_group(engine, calls, directory, expected, targets=False, off=False):
     with TemporaryDirectory() as work:
         path = Path(work)
         rows = {k: (allele(k), gt, None, [], []) for k, gt in calls.items()}
@@ -99,30 +112,59 @@ def analyze_group(engine, calls, directory, expected, targets=False):
             (path / "spikes.vcf").open() as stream,
             closing(sqlite3.connect(path / "scores.db")) as db,
         ):
-            stats = analyze(db, engine, stream, dict(directory=directory))
+            provider = Control if off else Research
+            stats = analyze(
+                db, engine, stream, dict(directory=directory), provider=provider
+            )
             if stats["gnomad"] != expected:
                 raise ValueError("Index gnomAD modifiés pendant le calcul.")
+            stats["exploratory"] = eligible(db, unpack)
             if targets:
                 stats["details"] = details(db, directory, calls)
             return score(db), stats
 
 
-def local(study, directory, no_gnomad):
-    meta = resources(directory, no_gnomad)
-    meta.update(
-        targets_sha256=fingerprint(study["cases"]), study=fingerprint(study)
+def metadata(study, directory, off):
+    status = inventory(directory)
+    if not off and (
+        status["release"] != release(LATEST) or not coverage(status)
+    ):
+        raise ValueError("Les 24 index complets gnomAD v4.1.1 sont requis.")
+    alpha = directory / "alpha.sqlite"
+    return dict(
+        gnomad=status,
+        population_disabled=off,
+        alpha_sha256=digest(alpha) if alpha.is_file() else None,
+        version=__version__,
+        targets_sha256=fingerprint(study["cases"]),
+        study=fingerprint(study),
     )
+
+
+def local(study, directory, no_gnomad, cache=None):
+    meta = metadata(study, directory, no_gnomad)
+    cache = {} if cache is None else cache
     results, logs = {}, {}
     with closing(Classifier()) as engine:
         if engine.resources:
             raise ValueError("Manifeste privé interdit.")
         for name, calls in study["groups"].items():
             print(name, flush=True)
-            result, logs[name] = analyze_group(
-                engine, calls, directory, meta["gnomad"], name == "spikes"
+            key = fingerprint(
+                [name, calls, no_gnomad, meta["gnomad"], str(directory)]
             )
-            for key in calls:
-                results.setdefault(key, {})[name] = result.get(key)
+            if key not in cache:
+                cache[key] = analyze_group(
+                    engine,
+                    calls,
+                    directory,
+                    meta["gnomad"],
+                    name == "spikes",
+                    no_gnomad,
+                )
+            result, logs[name] = cache[key]
+            for code in calls:
+                results.setdefault(code, {})[name] = result.get(code)
     return snapshot("Tandem rank", variants(study), results, logs=logs, **meta)
 
 

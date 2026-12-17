@@ -10,6 +10,11 @@ POPULATION_CODES = ("BA1", "BS1", "PM2")
 
 def counts(annotation):
     """Require an eligible group and a quality assessment at this site."""
+    if annotation.get("population_eligible") is True:
+        return observed_counts(annotation)
+
+
+def observed_counts(annotation):
     source = annotation.get("population_source")
     group = annotation.get("population_group")
     count = annotation.get("population_ac")
@@ -17,8 +22,6 @@ def counts(annotation):
     if not token(source) or not token(group):
         return None
     if annotation.get("population_pass") is not True:
-        return None
-    if annotation.get("population_eligible") is not True:
         return None
     if type(count) is not int or type(total) is not int:
         return None
@@ -79,7 +82,9 @@ def rarity(annotation, context, values, bs1, observation):
         if context.get("pm2_rare_compatible") is True:
             why = f"{summary}. Rareté compatible, fréquence ≤ BS1/10."
             return result(why, "moderate", source, (evidence_id,))
-        return result("Compatibilité de la rareté avec la maladie à valider.")
+        return result(
+            "Compatibilité de la rareté avec la maladie à valider."
+        )
     if bs1 is None:
         return result("Seuil BS1 absent pour interpréter la rareté.")
     return result("Fréquence supérieure à BS1/10.", applicable=False)
@@ -89,8 +94,7 @@ def assess_population(annotation, context):
     """Prefer BA1 over BS1 and count each frequency observation once."""
     values = counts(annotation)
     if values is None:
-        why = "Données de fréquence, groupe ou qualité non documentés."
-        return {code: result(why) for code in POPULATION_CODES}
+        return unqualified(annotation)
     freq, observation = describe(values, context)
     ba1, bs1 = benign_thresholds(context)
     rows = {"BA1": compare_frequency(freq, ba1, "standalone", observation)}
@@ -120,3 +124,14 @@ def describe(values, context):
     freq = Fraction(count, total)
     summary = f"{count}/{total} ({float(freq):.8g}), groupe {group}"
     return freq, (source, evidence_id, summary)
+
+
+def unqualified(annotation):
+    why = "Données de fréquence, groupe ou qualité non documentés."
+    source = None
+    if annotation.get("population_eligible") is False:
+        values = observed_counts(annotation)
+        if values:
+            _, (source, _, summary) = describe(values, {})
+            why = f"{summary}. Groupe à valider pour cette maladie."
+    return {code: result(why, source=source) for code in POPULATION_CODES}

@@ -238,7 +238,7 @@ def inventory(folder):
 
 class Population:
     def __init__(self, folder):
-        self.folder = Path(folder)
+        self.root = self.folder = Path(folder)
         self.status = inventory(self.folder)
         if self.status["release"] == release(LATEST):
             self.folder = location(self.folder, LATEST)

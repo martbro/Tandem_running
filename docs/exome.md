@@ -646,3 +646,81 @@ protéines du même gène. Le changement d’acides aminés et l’allèle
 génomique doivent correspondre. Cette information ne modifie ni PP3,
 ni BP4, ni le classement. Les index AlphaMissense existants restent
 utilisables. [Résultats et limites](../catalogue/exome/calibration-0.14.0.md).
+
+### Comparaison sur SSD
+
+Le kit Windows SSD contient les cinq séries publiques et les sorties
+GeneBe figées. Il utilise le Python fourni. Fermer Tandem et extraire le
+ZIP dans un dossier accessible en écriture. Conserver les VCF de sites
+dans `D:\Gnomad.exomes.v4.1.1`. Les fichiers sources restent en lecture seule.
+
+1. Lancer `Verifier-SSD.cmd`. Le contrôle vérifie le kit, les empreintes des
+   cohortes et des réponses GeneBe, les noms et la taille des 24 VCF.
+2. Lancer `Comparer-SSD.cmd`. Le premier passage vérifie les MD5 et construit
+   les index dans `D:\Tandem\ressources`. Une interruption de l’import permet
+   une reprise par chromosome. Garder le SSD branché et éviter la mise en
+   veille pendant les calculs.
+3. Ouvrir `D:\Tandem\bench-015\bilan.html`. Si le dossier existe déjà, le
+   lanceur ajoute un suffixe et affiche le nouveau chemin en fin de calcul.
+
+Les index locaux ClinVar/HPO, AlphaMissense et SpliceAI restent facultatifs.
+Leur absence peut affecter le tri. Pour reproduire les essais publiés,
+utiliser les mêmes versions de `research.sqlite` et `alpha.sqlite` sans
+ajouter de SpliceAI. Le bilan JSON enregistre les empreintes ou les absences
+et les nombres de correspondances PASS. Aucune base du laboratoire ni
+aucun HPO de patient ne sont nécessaires. Aucun appel réseau n’est effectué.
+
+Dans un kit standard, mettre les deux fichiers `references.json` et
+`genebe.json` du lot figé dans chaque sous-dossier `pilot`, `external`,
+`exome`, `clingen` et `clinvar` de `D:\bench`. Les sorties d’une nouvelle
+collecte GeneBe ne sont pas interchangeables avec ces instantanés.
+Exemples pour contrôler les sources, exécuter les cinq séries, puis rejouer
+seulement deux séries avec les index complets existants.
+
+```powershell
+.\Tandem.cmd benchmark-ssd --bench D:\bench --check
+.\Tandem.cmd benchmark-ssd --bench D:\bench -o D:\Tandem\essai-1
+.\Tandem.cmd benchmark-ssd --bench D:\bench --indexed --series pilot external -o D:\Tandem\essai-2
+```
+
+L’option `--indexed` vérifie les métadonnées des 24 index sans relire les
+VCF. Les extraits sont refusés. Pour créer le kit Windows SSD depuis le
+dépôt et le lot figé, utiliser
+`python packaging/build_kit.py windows-x64 --output dist --bench D:\bench`.
+
+Chaque série contient deux comparaisons. Dans `effet`, A et B désignent
+Tandem sans puis avec l’index gnomAD du SSD, annotations VEP de cet index
+comprises. Les mesures embarquées dans le kit restent disponibles des deux
+côtés. Dans `genebe`, A désigne Tandem avec index et B l’instantané GeneBe.
+Pour les SNV isolés, `criteres.tsv` compte les statuts par contexte clinique.
+La ligne `proposed` est une information complémentaire qui peut recouper
+un statut. Pour les exomes simulés, consulter `rangs.tsv` et les bornes
+des ex æquo. Les [résultats de développement](../catalogue/benchmark/README.md)
+sont distincts de cette mesure locale.
+
+### Pistes de recherche dans la revue
+
+Depuis la version 0.15, le Top 50 peut inclure trois allèles exclusivement
+en recherche aux rangs 20, 35 et 50, ou en fin de liste si elle est courte.
+Le filtre **Recherche dans la revue** et les champs TSV `exploratory` et
+`review_reason` les identifient. Une entrée peut décaler une hypothèse
+clinique au-delà de la limite. Consulter la liste complète pour la retrouver.
+
+Le transcrit et la référence doivent être vérifiables. Une alerte qualité,
+un conflit de projection, une fréquence élevée, une classe B/LB ou un
+critère BA1, BS1, BS3 ou BP4 retenu bloquent cette remontée.
+Pour les faux-sens, pertes de fonction potentielles et petits indels en
+phase, Tandem recherche en priorité une assertion P/LP concordante.
+Sinon, il faut un indice de tri PP3 ou PVS1 associé à deux copies ou à une
+origine de novo possible. La sélection conserve la priorité existante
+puis le départage entre candidats du même groupe. Aucune association
+gène–maladie ni aucun point ACMG ne sont créés par ce déplacement.
+
+Pour un SNV saisi dans le navigateur ou via `classify` et pour `vcf`, le
+kit consulte aussi les index locaux de population et de prédiction.
+Le paramètre `--directory` remplace le chemin par défaut. Un manifeste
+de ressources explicite reste prioritaire. Le champ JSON `local_index`
+signale la version, l’empreinte de la source, la couverture du chromosome
+et la correspondance exacte. Un allèle introuvable ne démontre pas son
+absence au sens de PM2. L’éligibilité du groupe et les seuils propres
+à l’indication restent à documenter pour les règles qui les exigent.

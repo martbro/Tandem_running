@@ -60,6 +60,12 @@ def build(args, tmp):
     required = root / ("runtime/python.exe" if windows else "runtime/bin/python3")
     if not required.is_file():
         raise ValueError(f"Interpréteur manquant : {required}")
+    if args.bench:
+        if not windows:
+            raise ValueError("Le lanceur SSD nécessite le kit Windows.")
+        from ssd_kit import include
+
+        include(root, args.bench)
     inventory = {"platform": args.platform, "revision": revision, "files": {}, "links": {}}
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root).as_posix()
@@ -87,6 +93,7 @@ if __name__ == "__main__":
     parser.add_argument("platform", choices=["windows-x64", "linux-x86_64"])
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--linux-runtime", type=Path, help="Archive CPython épinglée, déjà téléchargée")
+    parser.add_argument("--bench", type=Path, help="Séries figées du kit SSD")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temporary:

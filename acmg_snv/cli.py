@@ -17,7 +17,8 @@ from .annotations import (
     parse_annotation,
 )
 from .ann_mane import build_mane_db
-from .engine import Classifier
+from .exome_local import InstalledClassifier
+from .exome_data import default_folder
 from .exome_cli import commands as exome_commands
 from .review_queue import ranked, write_queue, calibrate
 from .screening import COUNT_MODES
@@ -33,7 +34,11 @@ from .vcf import Batch, BgzfWriter, annotate_vcf
 
 @contextmanager
 def _classifier(args):
-    classifier = Classifier(
+    directory = None
+    if args.command in ("classify", "web", "vcf"):
+        directory = args.directory or default_folder()
+    classifier = InstalledClassifier(
+        directory=directory,
         annotation_db=args.annotation_db,
         reference=args.reference,
         mane_db=args.mane_db,
@@ -257,6 +262,7 @@ def _common_context(parser):
 
 def _classify_parser(commands):
     command = commands.add_parser("classify", help="Évaluer un SNV")
+    command.add_argument("--directory", help="Index exome locaux")
     _resources(command)
     _common_context(command)
     command.add_argument("--variant", required=True, help="1-123-A-G (GRCh38)")
@@ -267,6 +273,7 @@ def _classify_parser(commands):
 
 def _vcf_parser(commands):
     command = commands.add_parser("vcf", help="Évaluer les ALT d’un flux VCF")
+    command.add_argument("--directory", help="Index exome locaux")
     _resources(command)
     _common_context(command)
     command.add_argument("input", help="VCF, VCF.gz ou - pour stdin")
@@ -286,6 +293,7 @@ def _port(value):
 
 def _web_parser(commands):
     command = commands.add_parser("web", help="Ouvrir l’interface locale")
+    command.add_argument("--directory", help="Index exome locaux")
     _resources(command)
     command.add_argument("--port", type=_port, default=8765, help="0 pour auto")
     command.add_argument("--no-browser", action="store_true")

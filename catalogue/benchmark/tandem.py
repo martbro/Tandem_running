@@ -1,10 +1,10 @@
 """Run unmodified local variant classification without passing the labels."""
 
+from collections import Counter
 from contextlib import closing
 
 from acmg_snv import __version__
-from acmg_snv.engine import Classifier
-from acmg_snv.exome_population import Population, annotation
+from acmg_snv.exome_local import InstalledClassifier
 from acmg_snv.model import Variant
 
 from .common import allele, snapshot
@@ -43,35 +43,45 @@ def resolve(report):
     return result
 
 
-def predict(engine, key, pop):
+def tally(raw, counts):
+    for report in raw.get("disease_reports", [raw]):
+        for row in report["criteria"]:
+            counter = counts.setdefault(row["code"], Counter())
+            counter[row["status"]] += 1
+            if row.get("proposed_strength"):
+                counter["proposed"] += 1
+
+
+def predict(engine, key, counts):
     if allele(key).kind != "SNV":
         return dict(status="screening_only", prediction=None, criteria=None)
-    v = Variant.parse(key)
-    site = pop.lookup(v) if pop else None
-    return resolve(
-        engine.classify(
-            v,
-            {},
-            local_population=annotation(site),
-            local_site=site,
-        )
+    raw = engine.classify(Variant.parse(key), {})
+    tally(raw, counts)
+    result = resolve(raw)
+    if "local_index" in raw:
+        result["gnomad_hit"] = raw["local_index"]["matched"]
+    return result
+
+
+def classify(variants, directory=None, without_population=False):
+    engine = InstalledClassifier(
+        directory, without_population=without_population
     )
-
-
-def classify(variants, directory=None):
-    pop = Population(directory) if directory else None
-    try:
-        with closing(Classifier()) as engine:
-            if engine.resources:
-                raise ValueError("Lancer sans manifeste de ressources privé.")
-            calls = {k: predict(engine, k, pop) for k in variants}
-            return snapshot(
-                "Tandem",
-                variants,
-                calls,
-                version=__version__,
-                gnomad=pop.status if pop else None,
-            )
-    finally:
-        if pop:
-            pop.close()
+    with closing(engine):
+        if engine.resources:
+            raise ValueError("Lancer sans manifeste de ressources privé.")
+        counts = {}
+        calls = {k: predict(engine, k, counts) for k in variants}
+        data = engine.installed
+        status = (
+            data.population.status if data and not without_population else None
+        )
+        return snapshot(
+            "Tandem",
+            variants,
+            calls,
+            version=__version__,
+            by_context=counts,
+            gnomad=status,
+            hits=sum(bool(r.get("gnomad_hit")) for r in calls.values()),
+        )

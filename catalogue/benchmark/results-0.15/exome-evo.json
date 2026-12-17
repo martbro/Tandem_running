@@ -1,0 +1,975 @@
+{
+  "collisions": 17,
+  "ranks": {
+    "B/LB": {
+      "first": {
+        "n": 214,
+        "unranked": 0,
+        "k95": 4691,
+        "recall": {
+          "10": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "20": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "50": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "60": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "100": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          }
+        }
+      },
+      "second": {
+        "n": 214,
+        "unranked": 0,
+        "k95": 4694,
+        "recall": {
+          "10": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "20": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "50": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "60": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "100": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          }
+        }
+      },
+      "paired": {
+        "10": {
+          "both": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 214,
+          "mcnemar_p": 1.0
+        },
+        "20": {
+          "both": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 214,
+          "mcnemar_p": 1.0
+        },
+        "50": {
+          "both": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 214,
+          "mcnemar_p": 1.0
+        },
+        "60": {
+          "both": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 214,
+          "mcnemar_p": 1.0
+        },
+        "100": {
+          "both": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 214,
+          "mcnemar_p": 1.0
+        }
+      }
+    },
+    "P/LP": {
+      "first": {
+        "n": 214,
+        "unranked": 0,
+        "k95": 3,
+        "recall": {
+          "10": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "20": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "50": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "60": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "100": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          }
+        }
+      },
+      "second": {
+        "n": 214,
+        "unranked": 0,
+        "k95": 3,
+        "recall": {
+          "10": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "20": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "50": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "60": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "100": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          }
+        }
+      },
+      "paired": {
+        "10": {
+          "both": 214,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 0,
+          "mcnemar_p": 1.0
+        },
+        "20": {
+          "both": 214,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 0,
+          "mcnemar_p": 1.0
+        },
+        "50": {
+          "both": 214,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 0,
+          "mcnemar_p": 1.0
+        },
+        "60": {
+          "both": 214,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 0,
+          "mcnemar_p": 1.0
+        },
+        "100": {
+          "both": 214,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 0,
+          "mcnemar_p": 1.0
+        }
+      }
+    }
+  },
+  "present": {
+    "B/LB": {
+      "first": {
+        "n": 214,
+        "unranked": 0,
+        "k95": 4691,
+        "recall": {
+          "10": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "20": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "50": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "60": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "100": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          }
+        }
+      },
+      "second": {
+        "n": 214,
+        "unranked": 0,
+        "k95": 4694,
+        "recall": {
+          "10": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "20": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "50": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "60": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          },
+          "100": {
+            "n": 214,
+            "hits": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.017634
+            ]
+          }
+        }
+      },
+      "paired": {
+        "10": {
+          "both": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 214,
+          "mcnemar_p": 1.0
+        },
+        "20": {
+          "both": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 214,
+          "mcnemar_p": 1.0
+        },
+        "50": {
+          "both": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 214,
+          "mcnemar_p": 1.0
+        },
+        "60": {
+          "both": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 214,
+          "mcnemar_p": 1.0
+        },
+        "100": {
+          "both": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 214,
+          "mcnemar_p": 1.0
+        }
+      }
+    },
+    "P/LP": {
+      "first": {
+        "n": 214,
+        "unranked": 0,
+        "k95": 3,
+        "recall": {
+          "10": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "20": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "50": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "60": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "100": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          }
+        }
+      },
+      "second": {
+        "n": 214,
+        "unranked": 0,
+        "k95": 3,
+        "recall": {
+          "10": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "20": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "50": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "60": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          },
+          "100": {
+            "n": 214,
+            "hits": 214,
+            "rate": 1.0,
+            "ci95": [
+              0.982366,
+              1.0
+            ]
+          }
+        }
+      },
+      "paired": {
+        "10": {
+          "both": 214,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 0,
+          "mcnemar_p": 1.0
+        },
+        "20": {
+          "both": 214,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 0,
+          "mcnemar_p": 1.0
+        },
+        "50": {
+          "both": 214,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 0,
+          "mcnemar_p": 1.0
+        },
+        "60": {
+          "both": 214,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 0,
+          "mcnemar_p": 1.0
+        },
+        "100": {
+          "both": 214,
+          "first_only": 0,
+          "second_only": 0,
+          "neither": 0,
+          "mcnemar_p": 1.0
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "tool": "Tandem rank",
+      "created": "2026-12-16T10:01:17.424709+00:00",
+      "sha256": "140b5774be85658f0a440212628c531fc92e98ed277ca68ed6c563ffe0c2c0eb",
+      "inputs": "eef0abd5fb2b900220355081c68aff5a7b0881b745a7ef8936634f9042d6358d",
+      "resources": {
+        "logs": {
+          "HG004": {
+            "internal": false,
+            "public_index": true,
+            "alpha_index": true,
+            "gnomad": {
+              "release": "gnomAD exomes v4.1.1 GRCh38",
+              "files": {},
+              "missing": [
+                "1",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "2",
+                "20",
+                "21",
+                "22",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "X",
+                "Y"
+              ]
+            },
+            "ontology": null,
+            "sources": [
+              [
+                "hpo",
+                "47aa59aca9a62f2b66981429cd7a177af6b054c96570385882caea924443ef92",
+                333072
+              ],
+              [
+                "clinvar",
+                "cfdad8dd8215e51d385a34184fd20699dc840924182c14224bdf66d572e295e6",
+                4378894
+              ]
+            ],
+            "alternatives": 19707,
+            "SNV": 19707
+          },
+          "HG006": {
+            "internal": false,
+            "public_index": true,
+            "alpha_index": true,
+            "gnomad": {
+              "release": "gnomAD exomes v4.1.1 GRCh38",
+              "files": {},
+              "missing": [
+                "1",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "2",
+                "20",
+                "21",
+                "22",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "X",
+                "Y"
+              ]
+            },
+            "ontology": null,
+            "sources": [
+              [
+                "hpo",
+                "47aa59aca9a62f2b66981429cd7a177af6b054c96570385882caea924443ef92",
+                333072
+              ],
+              [
+                "clinvar",
+                "cfdad8dd8215e51d385a34184fd20699dc840924182c14224bdf66d572e295e6",
+                4378894
+              ]
+            ],
+            "alternatives": 19489,
+            "SNV": 19489
+          },
+          "spikes": {
+            "internal": false,
+            "public_index": true,
+            "alpha_index": true,
+            "gnomad": {
+              "release": "gnomAD exomes v4.1.1 GRCh38",
+              "files": {},
+              "missing": [
+                "1",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "2",
+                "20",
+                "21",
+                "22",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "X",
+                "Y"
+              ]
+            },
+            "ontology": null,
+            "sources": [
+              [
+                "hpo",
+                "47aa59aca9a62f2b66981429cd7a177af6b054c96570385882caea924443ef92",
+                333072
+              ],
+              [
+                "clinvar",
+                "cfdad8dd8215e51d385a34184fd20699dc840924182c14224bdf66d572e295e6",
+                4378894
+              ]
+            ],
+            "alternatives": 428,
+            "SNV": 428
+          }
+        },
+        "gnomad": {
+          "release": "gnomAD exomes v4.1.1 GRCh38",
+          "files": {},
+          "missing": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "2",
+            "20",
+            "21",
+            "22",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "X",
+            "Y"
+          ]
+        },
+        "alpha_sha256": "e70e785ef471083e3bd0e584f69e13f4099b50fab263f94213949b54fe6d60cb",
+        "targets_sha256": "f38349eff1f8b9904f64367817e5f05f891f09127eda787a1dde60aab6eb7a04",
+        "giab": {
+          "HG004": "13c113d93eb2884ebb97573cbe558554d3fb0a8748a6d2263cf4616312ac14ff",
+          "HG006": "dde81deeebbd2601421ca3682f98b06987dbd3aef80b6a1a379ab77adfc96805"
+        },
+        "version": "0.14.0",
+        "study": "85039aa048bf9b9eeec3b29d211b8abdb5264044da8226c03640eaccc2365e02"
+      }
+    },
+    {
+      "tool": "Tandem rank",
+      "created": "2026-12-17T09:35:17.648511+00:00",
+      "sha256": "017ced4ddb3cd8e93b1891ea60f825df7b85081ea0315e64b058a1750b08292d",
+      "inputs": "eef0abd5fb2b900220355081c68aff5a7b0881b745a7ef8936634f9042d6358d",
+      "resources": {
+        "logs": {
+          "HG004": {
+            "internal": false,
+            "public_index": true,
+            "alpha_index": true,
+            "gnomad": {
+              "release": "gnomAD exomes v4.1.1 GRCh38",
+              "files": {},
+              "missing": [
+                "1",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "2",
+                "20",
+                "21",
+                "22",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "X",
+                "Y"
+              ]
+            },
+            "ontology": null,
+            "sources": [
+              [
+                "hpo",
+                "47aa59aca9a62f2b66981429cd7a177af6b054c96570385882caea924443ef92",
+                333072
+              ],
+              [
+                "clinvar",
+                "cfdad8dd8215e51d385a34184fd20699dc840924182c14224bdf66d572e295e6",
+                4378894
+              ]
+            ],
+            "alternatives": 19707,
+            "SNV": 19707
+          },
+          "HG006": {
+            "internal": false,
+            "public_index": true,
+            "alpha_index": true,
+            "gnomad": {
+              "release": "gnomAD exomes v4.1.1 GRCh38",
+              "files": {},
+              "missing": [
+                "1",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "2",
+                "20",
+                "21",
+                "22",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "X",
+                "Y"
+              ]
+            },
+            "ontology": null,
+            "sources": [
+              [
+                "hpo",
+                "47aa59aca9a62f2b66981429cd7a177af6b054c96570385882caea924443ef92",
+                333072
+              ],
+              [
+                "clinvar",
+                "cfdad8dd8215e51d385a34184fd20699dc840924182c14224bdf66d572e295e6",
+                4378894
+              ]
+            ],
+            "alternatives": 19489,
+            "SNV": 19489
+          },
+          "spikes": {
+            "internal": false,
+            "public_index": true,
+            "alpha_index": true,
+            "gnomad": {
+              "release": "gnomAD exomes v4.1.1 GRCh38",
+              "files": {},
+              "missing": [
+                "1",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "2",
+                "20",
+                "21",
+                "22",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "X",
+                "Y"
+              ]
+            },
+            "ontology": null,
+            "sources": [
+              [
+                "hpo",
+                "47aa59aca9a62f2b66981429cd7a177af6b054c96570385882caea924443ef92",
+                333072
+              ],
+              [
+                "clinvar",
+                "cfdad8dd8215e51d385a34184fd20699dc840924182c14224bdf66d572e295e6",
+                4378894
+              ]
+            ],
+            "alternatives": 428,
+            "SNV": 428
+          }
+        },
+        "gnomad": {
+          "release": "gnomAD exomes v4.1.1 GRCh38",
+          "files": {},
+          "missing": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "2",
+            "20",
+            "21",
+            "22",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "X",
+            "Y"
+          ]
+        },
+        "population_disabled": true,
+        "alpha_sha256": "e70e785ef471083e3bd0e584f69e13f4099b50fab263f94213949b54fe6d60cb",
+        "version": "0.15.0",
+        "targets_sha256": "f38349eff1f8b9904f64367817e5f05f891f09127eda787a1dde60aab6eb7a04",
+        "study": "85039aa048bf9b9eeec3b29d211b8abdb5264044da8226c03640eaccc2365e02"
+      }
+    }
+  ],
+  "cohort": "85039aa048bf9b9eeec3b29d211b8abdb5264044da8226c03640eaccc2365e02"
+}
