@@ -236,8 +236,12 @@ def display(x):
     )
 
 
+def label(source):
+    return escape(source["resources"].get("label", source["tool"]))
+
+
 def page(out, data):
-    tools = "".join(f"<th>{escape(s['tool'])}" for s in data["sources"])
+    tools = "".join(f"<th>{label(s)}" for s in data["sources"])
     body = ""
     for name, group in cells(data):
         body += "<tr><th>" + escape(name)
@@ -273,8 +277,10 @@ def legend(data):
 
 def notes(data):
     if "ranks" in data:
-        return (
-            "Le rang GeneBe est dérivé du score ACMG. Le rappel B/LB "
+        gene = any(s["tool"] == "GeneBe" for s in data["sources"])
+        prefix = "Rang GeneBe dérivé du score ACMG. " if gene else ""
+        return prefix + (
+            "Le rappel B/LB "
             "mesure la remontée de témoins. Hors index signifie absent "
             "du seul index ClinVar de Tandem. "
             '<a href="rangs.tsv">Rangs et bornes des ex æquo</a>'
@@ -288,7 +294,7 @@ def notes(data):
         if k not in data:
             continue
         r = data[k]
-        tool = escape(data["sources"][i]["tool"])
+        tool = label(data["sources"][i])
         text.append(
             f"{tool} · {r['vus']} VUS · {r['proposed']} propositions "
             f"à revoir · {r['with_assertion']} avec PP5 ou BP6"

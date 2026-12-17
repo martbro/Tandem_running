@@ -46,6 +46,7 @@ def export(db, path, stats, options):
     ]
     extra = supplement(db, rows, n + m)
     stats["missense_extra"] = len(extra)
+    stats["exploratory"] = sum(bool(r.get("exploratory")) for r in rows)
     exports = [("revue", short), ("complet", rows), ("faux_sens", extra)]
     for name, entries in exports:
         with (path / f"{name}.tsv").open(
@@ -144,6 +145,9 @@ def validation(sub):
 
 
 def commands(sub, resources, nonnegative):
+    from catalogue.benchmark.ssd import register
+
+    register(sub)
     installers(sub)
     validation(sub)
     cmd = sub.add_parser("exome", help="Trier les hypothèses du proposant")

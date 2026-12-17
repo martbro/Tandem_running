@@ -8,6 +8,43 @@ champs GRCh38 de chaque allèle public, sans classe, contexte ni génotype.
 Ne jamais envoyer de données du laboratoire. Consulter les conditions
 d’accès de [GeneBe](https://genebe.net/api) avant des séries volumineuses.
 
+## Tandem 0.15.0
+
+[Exécuter le test sur le SSD](../../docs/exome.md#comparaison-sur-ssd).
+Les chiffres ci-dessous mesurent le changement du tri **sans index gnomAD
+complet**, sur les mêmes deux fonds GIAB, avec les mêmes index ClinVar et
+AlphaMissense et le même départage que pour la version 0.14.0.
+
+| Cibles du Phenopacket Store | Top 10 | Top 20 | Top 50 | Top 100 |
+|---|---:|---:|---:|---:|
+| Tandem 0.14 sur 244 | 185 | 194 | 200 | 205 |
+| Tandem 0.15 sur 244 | 185 | 214 | 222 | 227 |
+| Score GeneBe sur 244 | 182 | 198 | 221 | 235 |
+| Tandem 0.14 sur les 44 hors index ClinVar | 28 | 32 | 34 | 37 |
+| Tandem 0.15 sur ces 44 | 28 | 32 | 35 | 38 |
+| Score GeneBe sur ces 44 | 18 | 19 | 31 | 40 |
+
+[Évolution de Tandem](results-0.15/external-evo.json) ·
+[Comparaison au score GeneBe](results-0.15/external-gene.json)
+
+Chaque injection met un seul allèle en concurrence avec les candidats du
+fond, y compris les six ou huit pistes de recherche éligibles. Les triplets
+de score des indications principales sont identiques entre versions.
+Le nombre de cibles sans rang passe de 27 à 5. Au Top 20, 21 entrent et
+DST passe du rang 20 au rang 21. Au Top 50, 22 entrent et aucune ne sort.
+Parmi ces gains, 21 ont une assertion P/LP et un seul est absent de
+l’index ClinVar. Il faut 126 rangs pour atteindre 95 % avec ce départage.
+
+Le choix des places a été étudié sur cette série. Ces mesures décrivent
+le développement du tri, sans validation indépendante ni preuve de
+supériorité sur GeneBe. Les classes de référence ne sont pas fournies au
+moteur mais des assertions publiques peuvent les recouper. Sur le
+[jeu des faux-sens connus](results-0.15/exome-evo.json), les deux versions
+retrouvent 214/214 cibles P/LP au Top 10 et 0/214 témoins B/LB au Top 100.
+[Comparaison sur ce jeu](results-0.15/exome-gene.json).
+La sensibilité en diagnostic et le nombre de faux positifs par patient
+restent à mesurer sur d’autres séries.
+
 ## Résultats de Tandem 0.14.0
 
 Expériences des 16 et 17 décembre 2026, moteur du commit `939aaa9`.
@@ -147,8 +184,8 @@ python -m catalogue.benchmark prepare D:/bench/external external --study D:/benc
   la première archive ainsi que les allèles ClinGen et des séries 0.13 et
   0.14. Ces injections sur deux fonds publics restent des simulations.
 - Préparer les [index locaux](../../docs/exome.md) dont AlphaMissense.
-  Pour le bras sans gnomAD, utiliser un répertoire avec `research.sqlite`
-  et `alpha.sqlite`, sans index gnomAD, puis ajouter `--no-gnomad` à
+  Avec `research.sqlite` et `alpha.sqlite` dans le même répertoire,
+  désactiver les index gnomAD supplémentaires avec `--no-gnomad` ajouté à
   la commande `tandem` de tri. Pour le bras complet, les 24 index v4.1.1
   sont vérifiés avant le calcul. Désigner le répertoire des index préparés,
   distinct de celui des VCF bruts.

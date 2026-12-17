@@ -43,7 +43,7 @@ def learn(args, refs):
             raise ValueError("--directory requis pour le tri exomique.")
         result = exomes.local(refs, args.directory, args.no_gnomad)
     else:
-        result = tandem.classify(keys(refs), args.directory)
+        result = tandem.classify(keys(refs), args.directory, args.no_gnomad)
     save(args.output or args.folder / "tandem.json", result)
 
 

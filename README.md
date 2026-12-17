@@ -15,7 +15,17 @@ Les rapports se consultent et se recalculent hors ligne.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
-La version **0.14.0** étend les mécanismes gène–maladie et les propositions
+La version **0.15.0** utilise aussi les index locaux gnomAD lors de la
+saisie d’un SNV. Elle réserve jusqu’à trois rangs dans la liste principale
+à des candidats de recherche sans indication établie. Sur 244 simulations
+de développement sans index gnomAD complet, le Top 50 passe de 200 à 222
+cibles retrouvées. La plupart des gains concernent des allèles connus.
+Les points ACMG restent indépendants de cette règle de tri.
+
+[Comparer avec et sans les 24 index](docs/exome.md#comparaison-sur-ssd) ·
+[Résultats et limites](catalogue/benchmark/README.md#tandem-0150)
+
+La version 0.14.0 étend les mécanismes gène–maladie et les propositions
 PVS1, PS1, PM5 et PM1. Les discordances avec les archives ClinGen sont
 signalées pour revue. Sur 214 simulations par groupe sans index gnomAD
 complet, le Top 50 complété par dix faux-sens retrouve 151 cibles P/LP

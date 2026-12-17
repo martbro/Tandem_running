@@ -3,6 +3,8 @@
 from bisect import bisect_left
 from math import ceil, isfinite
 
+from acmg_snv.exome_research import positions, selection, shifted
+
 from .common import fingerprint
 from .metrics import paired, rate
 
@@ -32,19 +34,35 @@ def ranks(study, snapshot, bounds=None):
         if name != "spikes":
             scores = (order(snapshot, name, k) for k in calls)
             backgrounds[name] = sorted(s for s in scores if s is not None)
-    result = {}
-    for row in study["cases"]:
-        key, name = row["key"], row["base"]
-        score = order(snapshot, "spikes", key)
-        if bounds is not None and score:
-            bounds[key] = [
-                1 + bisect_left(backgrounds[name], (*score[:-1], end))
-                for end in ("", "~")
-            ]
-        result[key] = (
-            1 + bisect_left(backgrounds[name], score) if score else None
-        )
-    return result
+    logs = snapshot.get("meta", {}).get("logs", {})
+    return {
+        r["key"]: locate(snapshot, logs, r, backgrounds[r["base"]], bounds)
+        for r in study["cases"]
+    }
+
+
+def locate(snapshot, logs, row, base, bounds):
+    key = row["key"]
+    score = order(snapshot, "spikes", key)
+    pool = logs.get(row["base"], {}).get("exploratory", {}).copy()
+    spike = logs.get("spikes", {}).get("exploratory", {}).get(key)
+    if spike:
+        pool[key] = spike
+    chosen = selection(pool)
+    slots = positions(len(base) + int(bool(score)), len(chosen))
+    if key in chosen:
+        rank = slots[chosen.index(key)]
+        if bounds is not None:
+            bounds[key] = [rank, rank]
+        return rank
+    if not score:
+        return None
+    if bounds is not None:
+        bounds[key] = [
+            shifted(1 + bisect_left(base, (*score[:-1], end)), slots)
+            for end in ("", "~")
+        ]
+    return shifted(1 + bisect_left(base, score), slots)
 
 
 def success(rank, k):

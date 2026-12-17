@@ -7,6 +7,7 @@ from collections import defaultdict
 from itertools import combinations
 
 from .exome_review import review_fields
+from .exome_research import eligible, insert
 
 COLUMNS = (
     "rank",
@@ -41,6 +42,7 @@ COLUMNS = (
     "partner_classification",
     "tie",
     "review_reason",
+    "exploratory",
     "alphamissense",
     "mechanism_note",
     "panel_review",
@@ -315,7 +317,8 @@ def ranked_cases(db):
         rows.append(make_row(item, grouped))
         if rows[-1]["partner"]:
             rows.append(make_row(item, {}))
-    yield from distinct(sorted(rows, key=order))
+    ranked = list(distinct(sorted(rows, key=order)))
+    yield from insert(ranked, eligible(db, unpack))
 
 
 def distinct(rows):

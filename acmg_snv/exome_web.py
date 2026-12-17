@@ -12,16 +12,16 @@ from urllib.parse import unquote
 
 from .exome import analyze
 from .exome_data import default_folder
-from .exome_shortlist import supplement
 from .exome_rank import (
     details,
-    review_pairs,
     ranked_cases,
+    review_pairs,
     summary,
     tabular,
     unpack,
     write_pairs,
 )
+from .exome_shortlist import supplement
 
 ALLOWED = {
     "sample",
@@ -70,6 +70,11 @@ def receive(handler, folder):
 def upload(handler):
     server = handler.server
     settings = options(handler)
+    installed = getattr(server.classifier, "installed", None)
+    if installed:
+        settings["directory"] = installed.population.root
+        if settings.get("internal"):
+            settings["internal"] = installed.population.root / "interne.tsv"
     with tempfile.TemporaryDirectory() as work:
         folder = Path(work)
         path = folder / "case.sqlite"
@@ -81,6 +86,7 @@ def upload(handler):
             rows = list(ranked_cases(db))
             extra = supplement(db, rows)
             stats["missense_extra"] = len(extra)
+            stats["exploratory"] = sum(bool(r.get("exploratory")) for r in rows)
             rows.extend(extra)
         path.replace(Path(server.exome_tmp.name) / "case.sqlite")
     server.case_rows = rows
@@ -92,6 +98,8 @@ def visible(r, category):
     if category in {"top", "extra"}:
         low, high = (0, 20) if category == "top" else (20, 50)
         return r["category"] == "primary" and low < r["rank"] <= high
+    if category == "exploratory":
+        return bool(r.get("exploratory"))
     if category == "all":
         return r["category"] != "missense"
     return r["category"] == category

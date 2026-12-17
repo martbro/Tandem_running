@@ -15,6 +15,7 @@ def aggregate(folder, series):
         meta = item["resources"]
         for log in meta.get("logs", {}).values():
             log.pop("details", None)
+            log.pop("exploratory", None)
         batches = meta.pop("batches", [])
         if batches:
             dates = [entry[0] for entry in batches]

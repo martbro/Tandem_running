@@ -61,7 +61,7 @@ function explain(r,body = el("body")) {
   population(body,r.observations.gnomad);
   if (r.frequency_note) body.append(node("p",r.frequency_note));
   if (r.review_reason) body.append(node("p",
-    "Revue hors Top 50 · " + r.review_reason + " · Aucun point ajouté."));
+    "Revue · " + r.review_reason + " · Aucun point ajouté."));
   if (r.observations.mechanism_note)
     body.append(node("p","Mécanisme · " + r.observations.mechanism_note));
   if (r.observations.window_note)
@@ -218,7 +218,8 @@ async function detail(r) {
 }
 
 function renderRow(r) {
-  const tr = fill(el("rows"), [r.rank,labels[r.category],r.gene || "—",
+  const list = r.exploratory ? "Recherche · revue" : labels[r.category];
+  const tr = fill(el("rows"), [r.rank,list,r.gene || "—",
     [r.allele,r.partner].filter(Boolean).join(" + "),
     r.protein || r.effect || "—",r.gt,r.mode || "—",
     classification(r),
@@ -282,6 +283,7 @@ function showStats(s) {
         "extrait") + " · " + counted(s.gnomad_hits || 0,"allèle"),
     s.spliceai ? "Index SpliceAI chargé" : "Sans index SpliceAI",
     s.missense_extra + " faux-sens hors Top 50",
+    (s.exploratory || 0) + " pistes de recherche dans la revue",
     "Tri expérimental"].join(" · ");
 }
 
