@@ -4,6 +4,8 @@ from .engine import Classifier
 from .exome import alpha_provider
 from .exome_data import Research
 from .exome_input import Allele
+from .exome_indicators import describe
+from .exome_predict import lookup as alpha_score
 from .exome_population import annotation
 from .exome_splice import lookup
 
@@ -71,6 +73,12 @@ class InstalledClassifier(Classifier):
             local_splice=lookup(data.splice, a, ""),
             local_alpha=alpha_provider(self, data, a),
         )
+        for sub in result.get("disease_reports", [result]):
+            ann = sub.get("annotation") or {}
+            alpha = None
+            if data.alpha and ann.get("alphamissense") is None:
+                alpha = alpha_score(data.alpha, a, ann, self.pm1_atlas)
+            describe(sub, site, alpha)
         if not self.without_population:
             explain(result, provenance(data.population, a.chrom, site))
         return result

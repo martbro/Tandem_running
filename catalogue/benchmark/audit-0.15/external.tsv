@@ -1,0 +1,87 @@
+﻿allele	gene	fond	A	A_min	A_max	B	categories	clinvar	motif
+chr5:115832606:T:G	ATG12	HG006	131	131	131	2	primary		au_dela
+chr19:47260703:C:T	CCDC9	HG004				121	research		recherche
+chr5:138198225:T:C	CDC23	HG006				2	research		recherche
+chr5:138198223:G:A	CDC23	HG006				2	research		recherche
+chr9:87969194:C:T	CDK20	HG004	133	117	220	5	primary		au_dela
+chr16:58115429:C:T	CFAP20	HG006	83	40	131	2	primary		ex_aequo
+chr1:223004096:G:A	DISP1	HG004	84	39	117	48	primary		ex_aequo
+chr1:223004630:G:A	DISP1	HG006	85	40	131	127	primary		ex_aequo
+chr1:223004654:C:G	DISP1	HG004	54	39	117	47	primary		ex_aequo
+chr1:50421190:C:G	DMRTA2	HG004				4	research		recherche
+chr2:3194126:G:A	EIPR1	HG006				2	research		recherche
+chr2:3194007:G:C	EIPR1	HG006				2	research		recherche
+chr2:3192568:G:C	EIPR1	HG006				2	research		recherche
+chr2:3214246:A:T	EIPR1	HG004				7	research		recherche
+chr2:3354629:C:T	EIPR1	HG004				2	research		recherche
+chr1:216677138:C:T	ESRRG	HG004				4	research		recherche
+chr1:216677102:T:C	ESRRG	HG004				4	research		recherche
+chr1:216651023:C:T	ESRRG	HG006				2	research		recherche
+chr1:216651012:G:A	ESRRG	HG006				1	research		recherche
+chr1:216506970:A:C	ESRRG	HG004				5	research		recherche
+chr5:128338074:C:T	FBN2	HG004	83	39	117	3	primary		ex_aequo
+chr5:128335227:A:C	FBN2	HG006	111	40	131	8	primary		ex_aequo
+chr9:105471973:T:G	FSD1L	HG006	131	131	131	8	primary		au_dela
+chr17:44558989:G:T	FZD2	HG006	58	40	131	1	primary		ex_aequo
+chr7:44149789:T:A	GCK	HG006	116	40	131	2	primary		ex_aequo
+chr3:50252400:C:G	GNAI2	HG006	83	40	131	30	primary		ex_aequo
+chr3:50252118:A:C	GNAI2	HG006	99	40	131	8	primary		ex_aequo
+chr3:50236448:T:G	GNAI2	HG004	60	39	117	26	primary		ex_aequo
+chr13:51374698:G:A	INTS6	HG004				1	research		recherche
+chr13:51451092:G:A	INTS6	HG004				78	research		recherche
+chr13:51430313:G:A	INTS6	HG006				2	research		recherche
+chr13:51382105:T:C	INTS6	HG006				2	research		recherche
+chr1:209792283:A:T	IRF6	HG006	110	40	131	37	primary		ex_aequo
+chr1:209792278:A:G	IRF6	HG004	105	39	117	55	primary		ex_aequo
+chr16:30519870:T:A	ITGAL	HG006				91	research		recherche
+chr19:49398101:G:A	KASH5	HG006				209	research		recherche
+chr1:110603893:C:T	KCNA2	HG006	68	40	131	1	primary		ex_aequo
+chr1:110603569:G:A	KCNA2	HG004	105	39	117	1	primary		ex_aequo
+chr1:110603995:A:G	KCNA2	HG006	118	40	131	1	primary		ex_aequo
+chr1:110603889:C:A	KCNA2	HG006	100	40	131	1	primary		ex_aequo
+chr1:110603588:C:T	KCNA2	HG006	76	40	131	1	primary		ex_aequo
+chr1:110603894:G:A	KCNA2	HG004	92	39	117	2	primary		ex_aequo
+chr1:110604034:A:C	KCNA2	HG004	95	39	117	4	primary		ex_aequo
+chr1:110603797:C:T	KCNA2	HG006	113	40	131	2	primary		ex_aequo
+chr10:32037522:G:T	KIF5B	HG006	99	40	131	2	primary		ex_aequo
+chr10:32037264:C:A	KIF5B	HG004	84	39	117	11	primary		ex_aequo
+chr10:32040400:T:C	KIF5B	HG006	73	40	131	2	primary		ex_aequo
+chr12:25245348:C:A	KRAS	HG006	98	40	131	1	primary		ex_aequo
+chr22:41745931:T:A	MEI1	HG004	117	117	117	33	primary		au_dela
+chr18:13681618:A:G	MIMS1	HG006				5	research		recherche
+chr18:13671971:C:T	MIMS1	HG004				21	research		recherche
+chr1:11157173:C:T	MTOR	HG006	92	40	131	1	primary		ex_aequo
+chr16:30377877:G:A	MYL11	HG004	107	39	117	3	primary		ex_aequo
+chr16:30376146:C:T	MYL11	HG004	100	39	117	35	primary		ex_aequo
+chr4:102567003:G:T	NFKB1	HG004	96	39	117	13	primary		ex_aequo
+chr4:102582873:C:G	NFKB1	HG004	77	39	117	20	primary		ex_aequo
+chr4:102566988:T:G	NFKB1	HG006	70	40	131	2	primary		ex_aequo
+chr4:102576938:G:C	NFKB1	HG006	101	40	131	72	primary		ex_aequo
+chr4:102582881:G:C	NFKB1	HG006	103	40	131	8	primary		ex_aequo
+chr4:102582915:G:C	NFKB1	HG006	103	40	131	76	primary		ex_aequo
+chr4:102582886:T:A	NFKB1	HG004	100	39	117	13	primary		ex_aequo
+chr5:173233011:G:A	NKX2-5	HG006	85	40	131	1	primary		ex_aequo
+chr5:177135624:T:A	NSD1	HG004	105	39	117	36	primary		ex_aequo
+chr14:56802340:G:C	OTX2	HG006	99	40	131	2	primary		ex_aequo
+chr14:56802335:T:A	OTX2	HG006	115	40	131	2	primary		ex_aequo
+chr17:4945988:A:G	PFN1	HG004	84	39	117	32	primary		ex_aequo
+chr19:3660998:C:T	PIP5K1C	HG006	73	40	131	27	primary		ex_aequo
+chr19:3656412:T:C	PIP5K1C	HG004	84	39	117	11	primary		ex_aequo
+chr19:45494855:C:T	RTN2	HG006	83	40	131	374	primary		ex_aequo
+chr19:45494748:G:T	RTN2	HG006	73	40	131	61	primary		ex_aequo
+chr17:63943017:T:C	SCN4A	HG004	77	39	117	1	primary		ex_aequo
+chr4:71534360:T:C	SLC4A4	HG004	84	39	117	11	primary		ex_aequo
+chr16:11255114:C:T	SOCS1	HG006	103	40	131	37	primary		ex_aequo
+chr16:11255271:C:G	SOCS1	HG004	278	239	290	35	primary		au_dela
+chr1:43930139:C:T	ST3GAL3	HG004	117	117	117	17	primary		au_dela
+chr14:55428868:A:G	TBPL2	HG004				16	research		recherche
+chr12:109798768:T:C	TRPV4	HG004	98	39	117	3	primary		ex_aequo
+chr12:109792695:C:T	TRPV4	HG006	70	40	131	1	primary		ex_aequo
+chr12:109788462:C:A	TRPV4	HG006	72	40	131	1	primary		ex_aequo
+chr12:109800639:C:T	TRPV4	HG004	99	39	117	7	primary		ex_aequo
+chr12:109792379:C:T	TRPV4	HG006	75	40	131	8	primary		ex_aequo
+chr12:109788483:G:T	TRPV4	HG006	72	40	131	60	primary		ex_aequo
+chr12:109786716:C:T	TRPV4	HG006	92	40	131	8	primary		ex_aequo
+chr12:109784385:C:T	TRPV4	HG006	118	40	131	1	primary		ex_aequo
+chr12:109792403:G:T	TRPV4	HG006	83	40	131	1	primary		ex_aequo
+chr12:109792704:T:C	TRPV4	HG006	117	40	131	2	primary		ex_aequo
