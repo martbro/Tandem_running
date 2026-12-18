@@ -15,7 +15,15 @@ Les rapports se consultent et se recalculent hors ligne.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
-La version **0.16.0** prépare ClinVar, les associations HPO et AlphaMissense
+La version **0.17.0** évalue des seuils de fréquence propres à neuf
+indications ClinGen. Elle signale les forces discordantes et suspend les
+propositions incompatibles avec une expertise archivée du même contexte.
+Les index SSD 0.16 sont réutilisables sans téléchargement supplémentaire.
+
+[Profils et limites](docs/exome.md#fréquences-par-indication-en-017) ·
+[Résultats et protocole](catalogue/benchmark/audit-0.17.md)
+
+La version 0.16.0 prépare ClinVar, les associations HPO et AlphaMissense
 en une fois avec `setup-ssd`. La comparaison peut réutiliser les 24 index
 gnomAD et masquer les assertions ClinVar locales. Un filtre montre les
 ex æquo au seuil du Top 50. Le calcul des points reste inchangé.

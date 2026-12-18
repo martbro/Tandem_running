@@ -1,4 +1,4 @@
-# Prioriser un exome GRCh38 avec Tandem 0.16.0
+# Prioriser un exome GRCh38 avec Tandem 0.17.0
 
 **Usage de recherche.** La liste initiale organise la revue. Un rang bas ou
 une liste vide ne permettent pas d’écarter un diagnostic. Sur 91 paires de réplication,
@@ -238,6 +238,52 @@ Vérifier la prévalence dans la population, la plateforme, la représentativit�
 et les preuves discordantes, notamment avant une conclusion fondée sur BS1.
 La validation du profil complet reste nécessaire. Les sources CSpec
 versionnées sont indiquées dans le détail des critères.
+
+### Fréquences par indication en 0.17
+
+Les profils partiels utilisent uniquement des sites PASS observés sur un
+chromosome complet gnomAD exomes 4.1.1 GRCh38. Le moteur vérifie l’allèle,
+la référence, le gène, la maladie, la transmission, la version CSpec,
+le jeu de règles et son empreinte. Un profil de laboratoire est prioritaire.
+Une absence de ligne PASS ne déclenche jamais PM2. Les données des anciens
+index restent utilisables. Il suffit de relancer le benchmark.
+
+AF est AC/AN du groupe maximal. FAF est la fréquence filtrante maximale
+à 95 % avec son propre groupe et son propre AN. Les seuils sont des fractions
+et les comparaisons portent sur les valeurs non arrondies. Les seuils de
+la colonne BA1/BS1 s’appliquent dans cet ordre. BA1 est autonome, BS1 fort.
+
+| Gène | CSpec | MONDO | Mode | BA1 / BS1 | PM2 |
+|---|---|---|---|---|---|
+| RUNX1 | GN008@3.1 | 0011071 | AD | AF ≥ 0,0015 / ≥ 0,00015 | FAF ≤ 0,00005, revue 20× |
+| PAH | GN006@2.1 | 0009861 | AR | AF ≥ 0,015 / ≥ 0,002 | AF < 0,0002 |
+| GAA | GN010@2.0 | 0009290 | AR | AF > 0,01 / > 0,005 | AF < 0,001, modéré |
+| ACADVL | GN021@2.2 | 0008723 | AR | AF ≥ 0,007 / ≥ 0,0035 | AF < 0,001 |
+| IDUA | GN091@1.2 | 0001586 | AR | FAF > 0,005 / > 0,0025 | AF < 0,00025 |
+| HNF1A | GN017@3.1 | 0015967 | AD | FAF ≥ 0,0001 / ≥ 0,000033 | FAF ≤ 0,000003 |
+| HNF4A | GN085@4.0 | 0015967 | AD | FAF ≥ 0,0001 / ≥ 0,000033 | FAF ≤ 0,000003 |
+| GCK | GN086@3.1 | 0015967 | semi-dominant | FAF ≥ 0,0001 / ≥ 0,00004 | FAF ≤ 0,000003 |
+| MYOC | GN019@2.1 | 0005338 | AD | AF ≥ 0,01 / ≥ 0,001 | AF ≤ 0,0001 |
+
+PM2 est d’appui sauf mention contraire. Pour RUNX1, BA1 et BS1 exigent
+AN ≥ 2 000 et AC ≥ 5. Le contrôle 20× manque dans les index de sites,
+donc la branche PM2 de RUNX1 reste en revue. Pour les autres profils,
+Tandem impose AN > 2 000 par prudence. Les seuls groupes acceptés sont
+afr, amr, eas, nfe et sas. Cette sélection conservatrice et l’utilisation
+du maximum fourni par gnomAD ne reconstituent pas chaque sous-population.
+Pour HNF1A et GAA le catalogue ne précise pas le mode, Tandem le restreint
+respectivement à AD et AR. Toute exception BA1 déclarée ou comparabilité
+explicitement refusée bloque les nouvelles cotations de fréquence.
+
+Pour les faux-sens de PAH, GAA, HNF1A, HNF4A et GCK, les tests REVEL
+sont dans [les profils](../acmg_snv/data/frequency-specifications.json).
+Pour PAH, la plage non spécifiée entre 0,733 et 0,773 reste sans décision
+PP3. BP4 requiert aussi une prédiction d’épissage rassurante, par prudence
+SpliceAI ≤ 0,1 et strictement < 0,1 pour PAH. Vérifier les effets d’ARN et
+l’indépendance des arguments. Une force différente de l’archive est signalée
+dans la justification. Un rejet explicite ou une preuve bénigne face à une
+classification P/LP du même contexte suspend la proposition avant cotation.
+Les classifications restent soumises à la revue VCEP.
 
 ### Préparer l’épissage
 
@@ -665,7 +711,7 @@ dans `D:\Gnomad.exomes.v4.1.1`. Les fichiers sources restent en lecture seule.
    aucune de ces trois sources et ne transmet aucun variant.
 2. Hors connexion, lancer `Comparer-indexes.cmd`. Il contrôle les 24 index
    gnomAD existants dans `D:\Tandem\ressources` sans relire les VCF.
-3. Ouvrir `D:\Tandem\bench-016\bilan.html`. Le lanceur affiche le chemin
+3. Ouvrir `D:\Tandem\bench-017\bilan.html`. Le lanceur affiche le chemin
    utilisé si le dossier existait déjà. L’ancienne analyse est conservée.
 
 `Installer-ressources.cmd` lance `setup-ssd`. Le cache se trouve dans
@@ -695,7 +741,7 @@ par ancêtres HPO reste facultative et demande `index-hpo`.
    les index dans `D:\Tandem\ressources`. Une interruption de l’import permet
    une reprise par chromosome. Garder le SSD branché et éviter la mise en
    veille pendant les calculs.
-3. Ouvrir `D:\Tandem\bench-016\bilan.html`. Si le dossier existe déjà, le
+3. Ouvrir `D:\Tandem\bench-017\bilan.html`. Si le dossier existe déjà, le
    lanceur ajoute un suffixe et affiche le nouveau chemin en fin de calcul.
 
 Les index locaux ClinVar/HPO, AlphaMissense et SpliceAI restent facultatifs.

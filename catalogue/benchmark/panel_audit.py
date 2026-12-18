@@ -1,0 +1,46 @@
+"""Public aggregate counts, keeping suspended proposals visible."""
+
+from collections import Counter
+
+from acmg_snv.panel_frequency import policies
+
+from .criteria import audit
+from .metrics import evaluate
+from .report import scoped
+
+CODES = ("BA1", "BS1", "PM2", "PP3", "BP4", "PM1", "PVS1")
+
+
+def restored(call):
+    if call["criteria"] is None or not call.get("panel_suspended"):
+        return call
+    return dict(call, criteria=call["criteria"] | call["panel_suspended"])
+
+
+def clinical(call):
+    if call.get("criteria") is not None:
+        return call.get("prediction") or call.get("provisional")
+
+
+def subset(refs, calls):
+    selected = {r["key"]: calls[r["key"]] for r in refs}
+    proposed = {k: restored(c) for k, c in selected.items()}
+    active = audit(refs, selected)
+    raw = audit(refs, proposed)
+    predictions = {
+        key: dict(prediction=clinical(c)) for key, c in selected.items()
+    }
+    classes = Counter(c["prediction"] or "NA" for c in predictions.values())
+    return dict(
+        n=len(refs),
+        scoped_with_provisional=classes,
+        scoped_matrix=evaluate(refs, predictions)["matrix"] if refs else {},
+        before_panel_guard={k: raw[k] for k in CODES},
+        retained={k: active[k] for k in CODES},
+    )
+
+
+def compare(refs, after):
+    calls = {r["key"]: scoped(r, after["calls"][r["key"]]) for r in refs}
+    subset_refs = [r for r in refs if r["gene"] in policies()]
+    return dict(all=subset(refs, calls), panel_genes=subset(subset_refs, calls))

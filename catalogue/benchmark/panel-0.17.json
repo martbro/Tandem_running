@@ -1,0 +1,147 @@
+{
+  "n": 1663,
+  "scoped_with_provisional": {
+    "NA": 1085,
+    "VUS": 505,
+    "B": 62,
+    "LP": 11
+  },
+  "scoped_matrix": {
+    "B": {
+      "NA": 103,
+      "B": 60,
+      "VUS": 13
+    },
+    "LB": {
+      "NA": 378,
+      "VUS": 29,
+      "B": 2
+    },
+    "LP": {
+      "VUS": 171,
+      "NA": 171,
+      "LP": 1
+    },
+    "P": {
+      "VUS": 145,
+      "NA": 114,
+      "LP": 10
+    },
+    "VUS": {
+      "NA": 319,
+      "VUS": 147
+    }
+  },
+  "before_panel_guard": {
+    "BA1": {
+      "expert": 158,
+      "unknown_output": 70,
+      "applied": 68,
+      "recovered": 62,
+      "comparable": 62,
+      "same_strength": 62,
+      "against_negative": 1
+    },
+    "BS1": {
+      "applied": 57,
+      "expert": 93,
+      "recovered": 39,
+      "comparable": 39,
+      "same_strength": 39,
+      "unknown_output": 29,
+      "against_negative": 13
+    },
+    "PM2": {
+      "expert": 1153,
+      "applied": 304,
+      "recovered": 295,
+      "comparable": 295,
+      "same_strength": 136,
+      "unknown_output": 56,
+      "against_negative": 7
+    },
+    "PP3": {
+      "applied": 211,
+      "expert": 528,
+      "recovered": 195,
+      "comparable": 195,
+      "same_strength": 139,
+      "against_negative": 15,
+      "unknown_output": 6
+    },
+    "BP4": {
+      "expert": 572,
+      "unknown_output": 106
+    },
+    "PM1": {
+      "applied": 148,
+      "expert": 192,
+      "recovered": 141,
+      "comparable": 141,
+      "same_strength": 139,
+      "unknown_output": 6
+    },
+    "PVS1": {
+      "expert": 215,
+      "applied": 35,
+      "recovered": 35,
+      "comparable": 35,
+      "same_strength": 35,
+      "unknown_output": 1
+    }
+  },
+  "retained": {
+    "BA1": {
+      "expert": 158,
+      "unknown_output": 70,
+      "applied": 66,
+      "recovered": 62,
+      "comparable": 62,
+      "same_strength": 62
+    },
+    "BS1": {
+      "applied": 43,
+      "expert": 93,
+      "recovered": 39,
+      "comparable": 39,
+      "same_strength": 39,
+      "unknown_output": 29
+    },
+    "PM2": {
+      "expert": 1153,
+      "applied": 297,
+      "recovered": 295,
+      "comparable": 295,
+      "same_strength": 136,
+      "unknown_output": 56
+    },
+    "PP3": {
+      "applied": 196,
+      "expert": 528,
+      "recovered": 195,
+      "comparable": 195,
+      "same_strength": 139,
+      "unknown_output": 6
+    },
+    "BP4": {
+      "expert": 572,
+      "unknown_output": 106
+    },
+    "PM1": {
+      "applied": 148,
+      "expert": 192,
+      "recovered": 141,
+      "comparable": 141,
+      "same_strength": 139,
+      "unknown_output": 6
+    },
+    "PVS1": {
+      "expert": 215,
+      "applied": 35,
+      "recovered": 35,
+      "comparable": 35,
+      "same_strength": 35,
+      "unknown_output": 1
+    }
+  }
+}

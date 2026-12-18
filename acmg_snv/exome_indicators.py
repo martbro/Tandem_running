@@ -27,6 +27,8 @@ def describe(report, site=None, alpha=None):
         if row["status"] != "not_evaluable":
             continue
         code = row["code"]
+        if row.get("origin") == "frequency_panel":
+            continue
         if site and code in {"BA1", "BS1", "PM2"}:
             why = frequency(code, site)
             source = site.get("source", "gnomAD")

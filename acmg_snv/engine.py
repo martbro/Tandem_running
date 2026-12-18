@@ -33,6 +33,7 @@ from .functional import functional_evidence, load_ps3
 from .model import STRENGTHS
 from .offline_evidence import Evidence, clinvar_records, enrich
 from .offline_sources import add_predictions, annotate_vep, population, read_resources
+from .panel_frequency import evaluate_panel
 from .panel_reference import PanelReference
 from .rules import assess
 from .rule_prediction import splice_effect_predicted
@@ -130,7 +131,13 @@ class Classifier:
         else:
             rows = self.annotations(variant, annotation)
         notes = add_predictions(variant, rows, self.resources.get("predictions", [])) if rows else []
+        panel_site = None
         if local_population and "gnomad" not in self.resources:
+            if not any(
+                k.startswith(("population_", "popmax_"))
+                for row in rows for k in row
+            ):
+                panel_site = local_site
             rows = [
                 row if any(k.startswith(("population_", "popmax_"))
                            for k in row)
@@ -169,7 +176,9 @@ class Classifier:
             report["alerts"].extend(notes)
             if self.resources:
                 report["resource_release"] = self.resources["release"]
-            self._classify(variant, clinical, rows, report, overrides, ps3)
+            self._classify(
+                variant, clinical, rows, report, overrides, ps3, panel_site
+            )
             if not report["criteria"]:
                 report["criteria"] = list(fill_records({}).values())
             if report["annotation"] and report["context"].get("disease"):
@@ -213,7 +222,9 @@ class Classifier:
             summary["screening_best"] = dict(best["screening"], context=best["context"])
         return summary
 
-    def _classify(self, variant, context, rows, report, overrides, ps3):
+    def _classify(
+        self, variant, context, rows, report, overrides, ps3, site=None
+    ):
         catalogue = get_gene_catalog()
         if not rows:
             self.prefill(report, catalogue, [])
@@ -265,7 +276,9 @@ class Classifier:
         if leads:
             report["clinvar_observations"] = leads
         decisions = enrich(report, selected, records)
-        return self.evaluate(report, selected, overrides, (ps3, self.ps3), decisions)
+        return self.evaluate(
+            report, selected, overrides, (ps3, self.ps3), decisions, site
+        )
 
     @staticmethod
     def prefill(report, catalogue, transcripts):
@@ -297,7 +310,10 @@ class Classifier:
         pasted = pasted or []
         return combine_annotations(combine_annotations(mane, database), pasted)
 
-    def evaluate(self, report, annotation, overrides, laboratory_tables, decisions):
+    def evaluate(
+        self, report, annotation, overrides, laboratory_tables, decisions,
+        site=None,
+    ):
         context = report["context"]
         card = report["gene_catalog"]
         disease = card["canonical_disease"] or context.get("disease")
@@ -324,6 +340,9 @@ class Classifier:
         curated_decisions(report, rows, decisions, allowed)
         evaluate_precomputed(report, clinical_annotation, rows, allowed,
                              self.experts if self.precalc else None, self.missense_specs)
+        evaluate_panel(
+            report, clinical_annotation, rows, allowed, site, self.experts
+        )
         store = self.panel_mane or self.mane
         compare(spec, store, report, clinical_annotation, rows, allowed)
         self.pm1_atlas.evaluate(report, clinical_annotation, rows, allowed)

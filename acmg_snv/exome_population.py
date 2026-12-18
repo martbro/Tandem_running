@@ -263,6 +263,8 @@ class Population:
             info = dict(zip(FIELDS, row[3:]), source=self.status["release"])
             if len(row) > 12 and row[12]:
                 info.update(json.loads(row[12]))
+            info["key"] = a.key
+            info["extract"] = self.status["files"][a.chrom]["extract"]
             return info
 
     def close(self):

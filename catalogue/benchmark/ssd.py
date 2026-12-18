@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from acmg_snv import __version__
 from acmg_snv.exome_compare import coverage
 from acmg_snv.exome_data import default_folder
 from acmg_snv.exome_gnomad import DEFAULT, LATEST, identity, sources
@@ -11,7 +12,7 @@ from acmg_snv.exome_population import build, shards
 from acmg_snv.exome_setup import missing
 from catalogue.exome.validation import digest
 
-from . import exomes, review, tandem
+from . import exomes, panel_audit, review, tandem
 from .common import fingerprint, keys, read, save
 from .public import pinned
 from .report import report, tsv, validate
@@ -99,15 +100,22 @@ def paired(refs, other, directory, stage, cache):
     change = report(stage / "effet", refs, before, after)
     comparison = report(stage / "genebe", refs, after, other)
     if isinstance(refs, list):
-        criteria_table(stage, before, after)
-        review.experts(stage, comparison)
-        return dict(change, audit=review.clinical(change["second"]))
+        return clinical(stage, refs, before, after, comparison, change)
     audit = review.audit(stage / "genebe")
     if not (directory / "research.sqlite").exists():
         return dict(change, audit=audit)
     return dict(change, audit=audit, masked=mask(
         stage, refs, directory, cache, after
     ))
+
+
+def clinical(stage, refs, before, after, comparison, change):
+    criteria_table(stage, before, after)
+    review.experts(stage, comparison)
+    stats = review.clinical(change["second"])
+    if refs and all("met" in r for r in refs):
+        stats["clingen"] = panel_audit.compare(refs, after)
+    return dict(change, audit=stats)
 
 
 def mask(stage, refs, directory, cache, after):
@@ -170,7 +178,8 @@ def run(args):
             stage.rename(output / name)
     if hashes != resources(args.directory):
         raise ValueError("Index modifiés pendant le calcul. Refaire le test.")
-    save(output / "bilan.json", dict(resources=hashes, series=results))
+    data = dict(version=__version__, resources=hashes, series=results)
+    save(output / "bilan.json", data)
     landing(output, results)
 
 
