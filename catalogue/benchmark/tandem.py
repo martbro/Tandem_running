@@ -22,6 +22,10 @@ def decision(report):
         status=report["status"],
         provisional=report.get("provisional_classification"),
         criteria=applied,
+        panel_suspended={
+            r["code"]: r["proposed_strength"] for r in report["criteria"]
+            if r.get("panel_suspended") and r["status"] == "not_evaluable"
+        },
         score=report["score"],
         gene=ctx.get("gene"),
         transcript=ctx.get("transcript"),

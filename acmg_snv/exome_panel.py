@@ -42,6 +42,8 @@ def splice_guard(ann, gene):
     score = value(ann, "spliceai")
     if score is None or score > (0.20 if gene == "RUNX1" else 0.1):
         return False
+    if gene == "PAH" and score >= 0.1:
+        return False
     if ann.get("spliceai_complete") is False:
         return False
     if ann.get("splice_effect_predicted"):

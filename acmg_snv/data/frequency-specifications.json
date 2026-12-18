@@ -1,0 +1,424 @@
+{
+  "RUNX1": {
+    "key": "GN008@3.1",
+    "rule_set": "135640813",
+    "sha256": "52a141c9591c734fbc2c95a953592fae26967041d6cd88b7765026ebd0fb3d9e",
+    "disease": "MONDO:0011071",
+    "mode": "AD",
+    "catalog_mode": "AD",
+    "minimum_an": 2000,
+    "minimum_ac": 5,
+    "tests": {
+      "BA1": [
+        "AF",
+        ">=",
+        0.0015,
+        "standalone"
+      ],
+      "BS1": [
+        "AF",
+        ">=",
+        0.00015,
+        "strong"
+      ],
+      "PM2": [
+        "FAF95",
+        "<=",
+        5e-05,
+        "supporting"
+      ]
+    }
+  },
+  "PAH": {
+    "key": "GN006@2.1",
+    "rule_set": "135640693",
+    "sha256": "8018fd8c9a2acede260242b50dbe8a8b3d341d5e49ba3a9e3290a877743da073",
+    "disease": "MONDO:0009861",
+    "mode": "AR",
+    "catalog_mode": "AR",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "AF",
+        ">=",
+        0.015,
+        "standalone"
+      ],
+      "BS1": [
+        "AF",
+        ">=",
+        0.002,
+        "strong"
+      ],
+      "PM2": [
+        "AF",
+        "<",
+        0.0002,
+        "supporting"
+      ]
+    },
+    "predictors": {
+      "PP3": [
+        {
+          "strength": "strong",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              ">=",
+              0.932
+            ]
+          }
+        },
+        {
+          "strength": "moderate",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              ">=",
+              0.773
+            ]
+          }
+        },
+        {
+          "strength": "supporting",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              ">=",
+              0.644,
+              0.733
+            ]
+          }
+        }
+      ],
+      "BP4": [
+        {
+          "strength": "supporting",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              ">=",
+              0.183,
+              0.29
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "GAA": {
+    "key": "GN010@2.0",
+    "rule_set": "135640933",
+    "sha256": "8cbf007981d0cadde3a0f11810e9f307426532f3f4146f8fef5b252c1a8e8e07",
+    "disease": "MONDO:0009290",
+    "mode": "AR",
+    "catalog_mode": "",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "AF",
+        ">",
+        0.01,
+        "standalone"
+      ],
+      "BS1": [
+        "AF",
+        ">",
+        0.005,
+        "strong"
+      ],
+      "PM2": [
+        "AF",
+        "<",
+        0.001,
+        "moderate"
+      ]
+    },
+    "predictors": {
+      "PP3": [
+        {
+          "strength": "supporting",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              ">",
+              0.7
+            ]
+          }
+        }
+      ],
+      "BP4": [
+        {
+          "strength": "supporting",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              "<",
+              0.5
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "ACADVL": {
+    "key": "GN021@2.2",
+    "rule_set": "639509377",
+    "sha256": "e539e61f01ddbd23a2585d93c404fbbc205284a48caa52b916307a4b2a8965a6",
+    "disease": "MONDO:0008723",
+    "mode": "AR",
+    "catalog_mode": "AR",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "AF",
+        ">=",
+        0.007,
+        "standalone"
+      ],
+      "BS1": [
+        "AF",
+        ">=",
+        0.0035,
+        "strong"
+      ],
+      "PM2": [
+        "AF",
+        "<",
+        0.001,
+        "supporting"
+      ]
+    }
+  },
+  "IDUA": {
+    "key": "GN091@1.2",
+    "rule_set": "1529725542",
+    "sha256": "c4eda989a3a88d687c7ff7ef66b19993bc9c94ba86b1cfc1fd5d55faacb10ab6",
+    "disease": "MONDO:0001586",
+    "mode": "AR",
+    "catalog_mode": "AR",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "FAF95",
+        ">",
+        0.005,
+        "standalone"
+      ],
+      "BS1": [
+        "FAF95",
+        ">",
+        0.0025,
+        "strong"
+      ],
+      "PM2": [
+        "AF",
+        "<",
+        0.00025,
+        "supporting"
+      ]
+    }
+  },
+  "HNF1A": {
+    "key": "GN017@3.1",
+    "rule_set": "467903870",
+    "sha256": "90d90f7724511caa84953761afa8a202464fadaad060fa2e412f65a3b567f3b4",
+    "disease": "MONDO:0015967",
+    "mode": "AD",
+    "catalog_mode": "",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "FAF95",
+        ">=",
+        0.0001,
+        "standalone"
+      ],
+      "BS1": [
+        "FAF95",
+        ">=",
+        3.3e-05,
+        "strong"
+      ],
+      "PM2": [
+        "FAF95",
+        "<=",
+        3e-06,
+        "supporting"
+      ]
+    },
+    "predictors": {
+      "PP3": [
+        {
+          "strength": "supporting",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              ">=",
+              0.7
+            ]
+          }
+        }
+      ],
+      "BP4": [
+        {
+          "strength": "supporting",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              "<=",
+              0.15
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "HNF4A": {
+    "key": "GN085@4.0",
+    "rule_set": "1528338164",
+    "sha256": "6acc68d3e4e5e18f11d3fa516d6058d635c3f2316517454c69d5dbf23527bb5c",
+    "disease": "MONDO:0015967",
+    "mode": "AD",
+    "catalog_mode": "AD",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "FAF95",
+        ">=",
+        0.0001,
+        "standalone"
+      ],
+      "BS1": [
+        "FAF95",
+        ">=",
+        3.3e-05,
+        "strong"
+      ],
+      "PM2": [
+        "FAF95",
+        "<=",
+        3e-06,
+        "supporting"
+      ]
+    },
+    "predictors": {
+      "PP3": [
+        {
+          "strength": "supporting",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              ">=",
+              0.7
+            ]
+          }
+        }
+      ],
+      "BP4": [
+        {
+          "strength": "supporting",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              "<=",
+              0.15
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "GCK": {
+    "key": "GN086@3.1",
+    "rule_set": "1528339124",
+    "sha256": "f92735a541aeb2ce52611c755ef06fbf874f728331089e3814380090f763ede8",
+    "disease": "MONDO:0015967",
+    "mode": "SEMIDOMINANT",
+    "catalog_mode": "SEMIDOMINANT",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "FAF95",
+        ">=",
+        0.0001,
+        "standalone"
+      ],
+      "BS1": [
+        "FAF95",
+        ">=",
+        4e-05,
+        "strong"
+      ],
+      "PM2": [
+        "FAF95",
+        "<=",
+        3e-06,
+        "supporting"
+      ]
+    },
+    "predictors": {
+      "PP3": [
+        {
+          "strength": "supporting",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              ">=",
+              0.7
+            ]
+          }
+        }
+      ],
+      "BP4": [
+        {
+          "strength": "supporting",
+          "minimum": 1,
+          "tests": {
+            "revel": [
+              "<=",
+              0.15
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "MYOC": {
+    "key": "GN019@2.1",
+    "rule_set": "635003681",
+    "sha256": "55daa5736396d24c3fc248a3e701e8f32f1cf2ccb32ae66ad66b867a0cdf4d08",
+    "disease": "MONDO:0005338",
+    "mode": "AD",
+    "catalog_mode": "AD",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "AF",
+        ">=",
+        0.01,
+        "standalone"
+      ],
+      "BS1": [
+        "AF",
+        ">=",
+        0.001,
+        "strong"
+      ],
+      "PM2": [
+        "AF",
+        "<=",
+        0.0001,
+        "supporting"
+      ]
+    }
+  }
+}

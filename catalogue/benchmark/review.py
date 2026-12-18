@@ -41,6 +41,11 @@ def audit(folder):
     )
     tsv(folder / "manques.tsv", fields + " motif", missed)
     result = {"P/LP": limits(cases)}
+    result["missed_targets"] = [
+        dict(allele=r["allele"], gene=r["gene"], rank=r["A"] or None,
+             reason=outcome(r), background=r["fond"])
+        for r in cases if outcome(r) != "retenu"
+    ]
     if controls:
         result["B/LB"] = limits(controls)
     return result
@@ -53,6 +58,42 @@ def clinical(metrics):
     return dict(classes=dict(calls), vus=metrics["vus"], n=metrics["n"])
 
 
+def scope_text(data):
+    counts = data["scoped_with_provisional"]
+    values = " · ".join(
+        f"{code} {counts.get(code, 0)}"
+        for code in ("P", "LP", "VUS", "LB", "B")
+    )
+    return (
+        f"<p>Indication de référence, propositions provisoires incluses "
+        f"· {values} · sans proposition {counts.get('NA', 0)}. "
+        "Ces chiffres ne valent pas validation clinique.</p>"
+    )
+
+
+def table(stats):
+    if "clingen" not in stats:
+        return ""
+    data = stats["clingen"]["all"]
+    rows = [
+        "<h3>Comparaison aux mentions ClinGen</h3>", scope_text(data),
+        "<table cellpadding=5><tr><th>Code<th>Experts +<th>Retrouvés"
+        "<th>Même force<th>Suspensions<th>Contre avis négatif avant revue"
+    ]
+    for code, item in data["retained"].items():
+        raw = data["before_panel_guard"][code]
+        n = raw.get("applied", 0) - item.get("applied", 0)
+        rows.append(
+            f"<tr><td>{code}<td>{item.get('expert', 0)}"
+            f"<td>{item.get('recovered', 0)}"
+            f"<td>{item.get('same_strength', 0)}<td>{n}"
+            f"<td>{raw.get('against_negative', 0)}"
+        )
+    rows.append("</table><p>Le contrôle utilise les avis ClinGen archivés. "
+                "Cette comparaison est descriptive et non indépendante.</p>")
+    return "".join(rows)
+
+
 def display(name, data):
     if "classes" in data["audit"]:
         count = data["audit"]["classes"]
@@ -61,6 +102,7 @@ def display(name, data):
         return (
             f"<p>{n - missing}/{n} classes rendues dont "
             f"{count.get('VUS', 0)} VUS. {missing} sans classe.</p>"
+            + table(data["audit"])
         )
     text = panel(name, "genebe", data["audit"], "Tandem avec index")
     if "masked" in data:

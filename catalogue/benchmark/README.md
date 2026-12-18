@@ -8,6 +8,13 @@ champs GRCh38 de chaque allèle public, sans classe, contexte ni génotype.
 Ne jamais envoyer de données du laboratoire. Consulter les conditions
 d’accès de [GeneBe](https://genebe.net/api) avant des séries volumineuses.
 
+## Tandem 0.17.0
+
+[Bilan SSD 0.16 et essai ciblé des règles 0.17](audit-0.17.md).
+Le nouveau bilan sépare les propositions avant contrôle des discordances
+et les critères retenus. Les identifiants des cibles publiques manquées
+sont inclus pour permettre l’analyse à partir du seul bilan.
+
 ## Tandem 0.16.0
 
 L’[audit de la version 0.15 avec gnomAD complet](audit-0.15/README.md)

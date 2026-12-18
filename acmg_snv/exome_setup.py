@@ -2,6 +2,8 @@
 
 import argparse
 import hashlib
+import ssl
+import urllib.error
 import tempfile
 import urllib.request
 from contextlib import closing
@@ -101,8 +103,22 @@ def acquire(cache, todo, offline):
             raise ValueError(f"Fichier manquant hors ligne ({path}).")
         else:
             print(f"Téléchargement de {url}", flush=True)
-            with urllib.request.urlopen(url, timeout=180) as src:
-                used = transfer(src, path, used)
+            used = download(url, path, used)
+
+
+def download(url, path, used):
+    try:
+        with urllib.request.urlopen(url, timeout=180) as src:
+            return transfer(src, path, used)
+    except urllib.error.URLError as exc:
+        if not isinstance(exc.reason, ssl.SSLCertVerificationError):
+            raise
+        raise ValueError(
+            f"Certificat HTTPS refusé pour {url}. "
+            f"Télécharger depuis un navigateur de confiance dans {path}, "
+            "sans ignorer d’alerte de certificat, puis relancer. "
+            "Les téléchargements terminés sont conservés."
+        ) from exc
 
 
 def prepare(args):
