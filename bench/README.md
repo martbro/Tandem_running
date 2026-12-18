@@ -1,7 +1,7 @@
-# Benchmark hors ligne du kit Windows 0.16.0
+# Benchmark hors ligne du kit Windows 0.17.0
 
 Cette branche de distribution contient les cinq séries publiques figées.
-Le moteur correspond à la révision `c5e03d8`. Lancer les commandes
+Le moteur correspond à la révision `faf38e9099a5`. Lancer les commandes
 Windows décrites dans [le guide](../LIRE-AVANT-DE-COMMENCER.txt).
 
 | Dossier | Référence | Allèles distincts dans la série, fonds compris |
