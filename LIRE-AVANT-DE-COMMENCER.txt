@@ -1,17 +1,30 @@
-Tandem Running 0.15.0 • Windows x64 • Recherche non commerciale
+Tandem Running 0.16.0 • Windows x64 • Recherche non commerciale
 
-1. Extraire entièrement le ZIP dans un dossier accessible en écriture.
-2. Fermer Tandem. Vérifier la présence des 24 VCF de sites gnomAD exomes
-   v4.1.1 GRCh38 sur le SSD dans D:\Gnomad.exomes.v4.1.1.
-3. Double-cliquer sur Verifier-SSD.cmd pour contrôler les fichiers.
-4. Si le contrôle réussit, double-cliquer sur Comparer-SSD.cmd.
-   Le premier passage indexe les VCF, puis analyse les cinq séries.
-   En cas d’interruption de l’indexation, relancer la même commande.
-5. Ouvrir D:\Tandem\bench-015\bilan.html. Si le dossier existait déjà,
-   le nom du nouveau dossier est affiché en fin de calcul.
+Extraire entièrement le ZIP dans un nouveau dossier accessible en écriture.
+Fermer les autres instances de Tandem. Le kit inclut Python et les cinq
+séries de test publiques avec les prédictions GeneBe figées.
 
-Tandem.cmd ouvre l’interface d’analyse locale. Python est fourni.
-La comparaison n’exige ni compte GeneBe, ni VCF de patient, ni réseau.
-Les 24 VCF gnomAD et les index facultatifs du SSD ne sont pas inclus.
-Consulter docs/exome.md pour les options et bench/README.md pour les sources.
-Ne pas utiliser ce benchmark comme validation clinique.
+Si les 24 index gnomAD v4.1.1 sont déjà dans D:\Tandem\ressources
+
+1. Vérifier les conditions d’utilisation d’AlphaMissense pour le projet
+   (CC BY-NC-SA 4.0, https://github.com/google-deepmind/alphamissense).
+   Double-cliquer sur Installer-ressources.cmd une fois avec Internet.
+   Prévoir environ 866 Mo de sources et 4 Go disponibles. Les index
+   déjà présents sont conservés. Une alternative sans réseau est
+   documentée dans docs/exome.md, section « Comparaison sur SSD ».
+2. Hors connexion, double-cliquer sur Comparer-indexes.cmd.
+   Ce lanceur réutilise les 24 index sans relire les VCF gnomAD.
+3. Ouvrir D:\Tandem\bench-016\bilan.html. Si le dossier existait déjà,
+   lire le nouveau chemin dans la fenêtre en fin de calcul.
+
+Lors de la première indexation de gnomAD
+
+Placer les 24 VCF de sites gnomAD exomes 4.1.1 GRCh38 dans
+D:\Gnomad.exomes.v4.1.1. Après l’étape 1, lancer Verifier-SSD.cmd puis
+Comparer-SSD.cmd à la place de Comparer-indexes.cmd. En cas d’interruption
+de l’indexation, relancer Comparer-SSD.cmd.
+
+Tandem.cmd ouvre l’interface d’analyse locale. Le benchmark fonctionne
+sans compte GeneBe et sans données du laboratoire. Aucun résultat n’est
+transmis. Les rangs servent à organiser la revue. Ils ne constituent pas
+une validation clinique.
