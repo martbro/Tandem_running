@@ -219,7 +219,10 @@ async function detail(r) {
 
 function renderRow(r) {
   const list = r.exploratory ? "Recherche · revue" : labels[r.category];
-  const tr = fill(el("rows"), [r.rank,list,r.gene || "—",
+  const rank = r.boundary_tie
+    ? r.rank + " (égalité " + r.tie_first + "–" + r.tie_last + ")"
+    : r.rank;
+  const tr = fill(el("rows"), [rank,list,r.gene || "—",
     [r.allele,r.partner].filter(Boolean).join(" + "),
     r.protein || r.effect || "—",r.gt,r.mode || "—",
     classification(r),
@@ -282,6 +285,7 @@ function showStats(s) {
       counted(Object.values(s.gnomad.files).filter(f=>f.extract).length,
         "extrait") + " · " + counted(s.gnomad_hits || 0,"allèle"),
     s.spliceai ? "Index SpliceAI chargé" : "Sans index SpliceAI",
+    (s.tied_outside || 0) + " hors Top 50 à égalité au seuil",
     s.missense_extra + " faux-sens hors Top 50",
     (s.exploratory || 0) + " pistes de recherche dans la revue",
     "Tri expérimental"].join(" · ");

@@ -4,7 +4,7 @@ import csv
 import json
 import zlib
 from collections import defaultdict
-from itertools import combinations
+from itertools import combinations, groupby
 
 from .exome_review import review_fields
 from .exome_research import eligible, insert
@@ -79,6 +79,9 @@ COLUMNS = (
     "spliceai",
     "spliceai_donor_loss",
     "spliceai_source",
+    "tie_first",
+    "tie_last",
+    "boundary_tie",
 )
 
 
@@ -306,6 +309,26 @@ def order(row):
         row["disease"],
         row["mode"],
     )
+
+
+def mark_ties(rows, cut=50):
+    """Describe tied retained hypotheses, excluding fixed research slots."""
+    main = (
+        r for r in rows
+        if r["category"] == "primary" and not r.get("exploratory")
+    )
+    outside = 0
+    for _, group in groupby(main, key=lambda row: order(row)[:3]):
+        tied = list(group)
+        if len(tied) < 2:
+            continue
+        first, last = tied[0]["rank"], tied[-1]["rank"]
+        crossing = first <= cut < last
+        for row in tied:
+            row.update(tie_first=first, tie_last=last, boundary_tie=crossing)
+            if crossing:
+                outside += row["rank"] > cut
+    return outside
 
 
 def ranked_cases(db):

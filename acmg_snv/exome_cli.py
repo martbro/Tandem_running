@@ -15,6 +15,7 @@ from .exome_predict import install as install_alpha
 from .exome_rank import (
     details,
     export_pairs,
+    mark_ties,
     ranked_cases,
     summary,
     tabular,
@@ -41,6 +42,7 @@ def export(db, path, stats, options):
     rows = list(ranked_cases(db))
     export_pairs(db, path)
     n, m = options["top"], options["extra"]
+    stats["tied_outside"] = mark_ties(rows, n + m)
     short = [
         r for r in rows if r["category"] == "primary" and r["rank"] <= n + m
     ]
@@ -109,6 +111,9 @@ def population_installers(sub):
 
 
 def installers(sub):
+    from .exome_setup import register
+
+    register(sub)
     population_installers(sub)
     hpo = sub.add_parser("index-hpo", help="Préparer la similarité HPO")
     hpo.add_argument("--directory", default=default_folder())

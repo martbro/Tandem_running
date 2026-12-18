@@ -9,6 +9,7 @@ from .exome_data import Research, default_folder
 from .exome_effects import reports
 from .exome_frequency import frequency_note
 from .exome_input import alleles, parse_options
+from .exome_indicators import describe
 from .exome_mechanism import mechanism_note, panel_review
 from .exome_windows import explain
 from .exome_missense import observations, support
@@ -138,6 +139,7 @@ def evaluate(db, engine, resources, item, options, stats):
         gene = report["context"].get("gene")
         hits = resources.hits.get(gene, [])
         values = enrich(engine, resources, a, report, data)
+        describe(report, values["gnomad"], values["alpha"])
         r = assessment(report, calls, state, warnings, values, hits, options)
         r["frequency_note"] = frequency_note(
             r["mode"], r["weights"], values.get("gnomad")

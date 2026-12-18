@@ -97,13 +97,20 @@ def details(db, directory, calls):
     }
 
 
-class Control(Research):
-    def __init__(self, *args):
-        super().__init__(*args)
-        self.population.lookup = lambda a: None
+def provider_for(off, masked):
+    class Control(Research):
+        def __init__(self, *args):
+            super().__init__(*args)
+            if off:
+                self.population.lookup = lambda a: None
+            if masked and self.db:
+                self.db.close()
+                self.db = None
+
+    return Control
 
 
-def analyze_group(engine, calls, directory, expected, targets=False, off=False):
+def analyze_group(engine, calls, directory, expected, targets, provider):
     with TemporaryDirectory() as work:
         path = Path(work)
         rows = {k: (allele(k), gt, None, [], []) for k, gt in calls.items()}
@@ -112,7 +119,6 @@ def analyze_group(engine, calls, directory, expected, targets=False, off=False):
             (path / "spikes.vcf").open() as stream,
             closing(sqlite3.connect(path / "scores.db")) as db,
         ):
-            provider = Control if off else Research
             stats = analyze(
                 db, engine, stream, dict(directory=directory), provider=provider
             )
@@ -141,26 +147,25 @@ def metadata(study, directory, off):
     )
 
 
-def local(study, directory, no_gnomad, cache=None):
+def local(study, directory, no_gnomad, cache=None, *, masked=False):
     meta = metadata(study, directory, no_gnomad)
+    if masked:
+        meta["clinvar_masked"] = True
     cache = {} if cache is None else cache
     results, logs = {}, {}
+    provider = provider_for(no_gnomad, masked)
     with closing(Classifier()) as engine:
         if engine.resources:
             raise ValueError("Manifeste privé interdit.")
         for name, calls in study["groups"].items():
             print(name, flush=True)
-            key = fingerprint(
-                [name, calls, no_gnomad, meta["gnomad"], str(directory)]
-            )
+            key = fingerprint([
+                name, calls, no_gnomad, masked, meta["gnomad"], str(directory)
+            ])
             if key not in cache:
                 cache[key] = analyze_group(
-                    engine,
-                    calls,
-                    directory,
-                    meta["gnomad"],
-                    name == "spikes",
-                    no_gnomad,
+                    engine, calls, directory, meta["gnomad"],
+                    name == "spikes", provider,
                 )
             result, logs[name] = cache[key]
             for code in calls:
