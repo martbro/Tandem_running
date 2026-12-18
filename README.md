@@ -15,7 +15,15 @@ Les rapports se consultent et se recalculent hors ligne.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
-La version **0.15.0** utilise aussi les index locaux gnomAD lors de la
+La version **0.16.0** prépare ClinVar, les associations HPO et AlphaMissense
+en une fois avec `setup-ssd`. La comparaison peut réutiliser les 24 index
+gnomAD et masquer les assertions ClinVar locales. Un filtre montre les
+ex æquo au seuil du Top 50. Le calcul des points reste inchangé.
+
+[Installer et comparer sur SSD](docs/exome.md#comparaison-sur-ssd) ·
+[Audit des 86 cibles manquées](catalogue/benchmark/audit-0.15/README.md)
+
+La version 0.15.0 utilise aussi les index locaux gnomAD lors de la
 saisie d’un SNV. Elle réserve jusqu’à trois rangs dans la liste principale
 à des candidats de recherche sans indication établie. Sur 244 simulations
 de développement sans index gnomAD complet, le Top 50 passe de 200 à 222

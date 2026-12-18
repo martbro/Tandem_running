@@ -8,9 +8,10 @@ from acmg_snv.exome_compare import coverage
 from acmg_snv.exome_data import default_folder
 from acmg_snv.exome_gnomad import DEFAULT, LATEST, identity, sources
 from acmg_snv.exome_population import build, shards
+from acmg_snv.exome_setup import missing
 from catalogue.exome.validation import digest
 
-from . import exomes, tandem
+from . import exomes, review, tandem
 from .common import fingerprint, keys, read, save
 from .public import pinned
 from .report import report, tsv, validate
@@ -49,6 +50,8 @@ def inputs(folder, name):
 
 
 def install(args):
+    if missing(args.directory):
+        print("Index facultatifs manquants. Voir Installer-ressources.cmd.")
     if not args.indexed:
         paths = sources([args.source])
         if identity(paths[0])[0] != LATEST:
@@ -94,10 +97,26 @@ def paired(refs, other, directory, stage, cache):
     save(stage / "sans.json", before)
     save(stage / "avec.json", after)
     change = report(stage / "effet", refs, before, after)
-    report(stage / "genebe", refs, after, other)
+    comparison = report(stage / "genebe", refs, after, other)
     if isinstance(refs, list):
         criteria_table(stage, before, after)
-    return change
+        review.experts(stage, comparison)
+        return dict(change, audit=review.clinical(change["second"]))
+    audit = review.audit(stage / "genebe")
+    if not (directory / "research.sqlite").exists():
+        return dict(change, audit=audit)
+    return dict(change, audit=audit, masked=mask(
+        stage, refs, directory, cache, after
+    ))
+
+
+def mask(stage, refs, directory, cache, after):
+    print("Contrôle sans les assertions ClinVar locales", flush=True)
+    masked = exomes.local(refs, directory, False, cache, masked=True)
+    masked["meta"]["label"] = "Tandem avec gnomAD, ClinVar local masqué"
+    save(stage / "masque.json", masked)
+    report(stage / "masque", refs, masked, after)
+    return review.audit(stage / "masque")
 
 
 def counts(data):
@@ -108,6 +127,11 @@ def counts(data):
 
 
 def summary(data):
+    extra = {k: data[k] for k in ("audit", "masked") if k in data}
+    return measures(data) | extra
+
+
+def measures(data):
     if "ranks" in data:
         groups = data["ranks"]["P/LP"]
         return {k: groups[k]["recall"] for k in ("first", "second")}
@@ -155,23 +179,30 @@ def landing(output, results):
         "<!doctype html><html lang=fr><meta charset=utf-8>",
         "<title>Tandem · gnomAD</title><h1>Comparaisons hors ligne</h1>",
         "<p>A et B désignent respectivement la première et la deuxième "
-        "colonne dans chaque rapport.</p>",
+        "colonne dans chaque rapport. Le témoin masqué conserve gnomAD et "
+        "retire les assertions ClinVar locales pour tous les allèles. "
+        "Les rangs sont des priorités de revue, sans portée diagnostique.</p>",
     ]
     for name in results:
-        body.append(
-            f"<h2>{name}</h2>"
-            f'<a href="{name}/effet/rapport.html">Tandem sans / avec '
-            f'index gnomAD</a> · <a href="{name}/genebe/rapport.html">'
-            "Tandem avec index / GeneBe</a>"
-        )
-        if (output / name / "criteres.tsv").exists():
-            body.append(
-                f' · <a href="{name}/criteres.tsv">Critères par contexte</a>'
-            )
+        body.extend(links(output, name, results[name]))
     body.append('<p><a href="bilan.json">Mesures et index</a></p></html>')
     path = output / "bilan.html"
     path.write_text("\n".join(body), encoding="utf-8")
     print(f"Rapports disponibles dans {path}", flush=True)
+
+
+def links(output, name, data):
+    yield (
+        f"<h2>{name}</h2>"
+        f'<a href="{name}/effet/rapport.html">Tandem sans / avec '
+        f'index gnomAD</a> · <a href="{name}/genebe/rapport.html">'
+        "Tandem avec index / GeneBe</a>"
+    )
+    yield review.display(name, data)
+    if (output / name / "criteres.tsv").exists():
+        yield f'<a href="{name}/criteres.tsv">Critères par contexte</a>'
+    if (output / name / "experts.tsv").exists():
+        yield f' · <a href="{name}/experts.tsv">Accord avec ClinGen</a>'
 
 
 def criteria_table(stage, before, after):

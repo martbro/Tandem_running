@@ -78,6 +78,28 @@ def verify_resources(config):
             verify_tracks(entry["coverage"]["file"], entry["executable"])
 
 
+def verify_examples(engine):
+    report = engine.classify(Variant.parse("22-19724087-C-T"), {})
+    if not report["reference_checked"] or not any(
+        r["annotation"].get("gene") == "GP1BB" and r.get("expert_observations")
+        for r in report.get("disease_reports", [])
+    ):
+        raise ValueError("Échec du témoin GRCh38 GP1BB / ClinGen.")
+    print("Classification témoin réussie : GP1BB, 22-19724087-C-T (GRCh38).")
+    report = engine.classify(Variant.parse("13-20189481-A-G"), {})
+    if not any(
+        r["context"].get("disease") == "MONDO:0019497"
+        and r["context"].get("inheritance") == "AR"
+        and {
+            c["code"]: c["points"]
+            for c in r["criteria"] if c["status"] == "applied"
+        } == {"PS4": 4, "PM3": 2, "PP1": 4, "PP3": 1}
+        for r in report.get("disease_reports", [])
+    ):
+        raise ValueError("Échec du témoin GJB2 / surdité récessive.")
+    print("GJB2, 13-20189481-A-G : PS4, PM3, PP1 et PP3 vérifiés.")
+
+
 def verify_main(root, argv):
     parser = argparse.ArgumentParser(description="Contrôler le kit et les ressources hors ligne.")
     parser.add_argument("--resources", help="Manifeste GRCh38 du laboratoire")
@@ -91,28 +113,23 @@ def verify_main(root, argv):
                 print(f"Configuration ouverte : {config['release']}.")
                 print("Ressources déclarées : " + ", ".join(sorted(config.keys() - {"release", "assembly"})))
             else:
-                report = engine.classify(Variant.parse("22-19724087-C-T"), {})
-                if not report["reference_checked"] or not any(
-                    r["annotation"].get("gene") == "GP1BB" and r.get("expert_observations")
-                    for r in report.get("disease_reports", [])
-                ):
-                    raise ValueError("Échec du témoin GRCh38 GP1BB / ClinGen.")
-                print("Classification témoin réussie : GP1BB, 22-19724087-C-T (GRCh38).")
-                report = engine.classify(Variant.parse("13-20189481-A-G"), {})
-                if not any(
-                    r["context"].get("disease") == "MONDO:0019497" and r["context"].get("inheritance") == "AR"
-                    and {c["code"]: c["points"] for c in r["criteria"] if c["status"] == "applied"}
-                    == {"PS4": 4, "PM3": 2, "PP1": 4, "PP3": 1}
-                    for r in report.get("disease_reports", [])
-                ):
-                    raise ValueError("Échec du témoin GJB2 / surdité récessive.")
-                print("GJB2, 13-20189481-A-G : PS4, PM3, PP1 et PP3 vérifiés.")
+                verify_examples(engine)
             print(f"Index des mesures ouvert : {engine.track_release}.")
         print("Socle inclus : exons MANE et flancs, gènes–maladies, ClinGen, Varaico et articles relus.")
-        for label, key in [("FASTA complet", "reference"), ("VEP", "vep"), ("VCF gnomAD supplémentaire", "gnomad"),
-                           ("VCF prédictifs supplémentaires", "predictions"), ("ClinVar local", "clinvar_db")]:
-            print(f"{label} : {'configuré' if config.get(key) else 'non configuré'}.")
+        verify_labels(config)
     except (ValueError, KeyError, TypeError, OSError, EOFError, sqlite3.Error) as exc:
         print(f"Échec du contrôle : {exc}", file=sys.stderr)
         return 2
     return 0
+
+
+def verify_labels(config):
+    for label, key in [
+        ("FASTA complet", "reference"),
+        ("VEP", "vep"),
+        ("VCF gnomAD supplémentaire", "gnomad"),
+        ("VCF prédictifs supplémentaires", "predictions"),
+        ("ClinVar du manifeste SNV", "clinvar_db"),
+    ]:
+        state = "configuré" if config.get(key) else "non configuré"
+        print(f"{label} : {state}.")

@@ -8,6 +8,13 @@ champs GRCh38 de chaque allèle public, sans classe, contexte ni génotype.
 Ne jamais envoyer de données du laboratoire. Consulter les conditions
 d’accès de [GeneBe](https://genebe.net/api) avant des séries volumineuses.
 
+## Tandem 0.16.0
+
+L’[audit de la version 0.15 avec gnomAD complet](audit-0.15/README.md)
+détaille les cibles manquées, les témoins bénins et les critères ClinGen.
+Le [protocole SSD](../../docs/exome.md#comparaison-sur-ssd) ajoute une
+comparaison avec masquage des assertions ClinVar locales.
+
 ## Tandem 0.15.0
 
 [Exécuter le test sur le SSD](../../docs/exome.md#comparaison-sur-ssd).

@@ -1,4 +1,4 @@
-# Prioriser un exome GRCh38 avec Tandem 0.14.0
+# Prioriser un exome GRCh38 avec Tandem 0.16.0
 
 **Usage de recherche.** La liste initiale organise la revue. Un rang bas ou
 une liste vide ne permettent pas d’écarter un diagnostic. Sur 91 paires de réplication,
@@ -17,8 +17,10 @@ Extraire le [kit Windows x64](kit-portable.md) dans un dossier accessible en
 ```
 
 Le test synthétique doit afficher deux hypothèses principales. Choisir un
-nouveau dossier de résultat à chaque essai. Pour préparer les ressources
-complémentaires sur le poste connecté, exécuter une fois la commande suivante.
+nouveau dossier de résultat à chaque essai. Pour
+[préparer le SSD en un clic](#comparaison-sur-ssd), utiliser le kit SSD
+ou la commande `setup-ssd`. Pour installer uniquement ClinVar et les
+associations HPO sur un poste connecté, exécuter la commande suivante.
 
 ```powershell
 .\Tandem.cmd setup-exome
@@ -654,13 +656,46 @@ GeneBe figées. Il utilise le Python fourni. Fermer Tandem et extraire le
 ZIP dans un dossier accessible en écriture. Conserver les VCF de sites
 dans `D:\Gnomad.exomes.v4.1.1`. Les fichiers sources restent en lecture seule.
 
+#### Si les 24 index sont déjà prêts
+
+1. Vérifier les [conditions AlphaMissense](https://github.com/google-deepmind/alphamissense)
+   pour la recherche non commerciale. Sur le poste connecté, lancer une fois
+   `Installer-ressources.cmd`. Compter environ 866 Mo de sources, plus 1,4 Go
+   d’index. Prévoir 4 Go disponibles pour la construction. Le kit n’embarque
+   aucune de ces trois sources et ne transmet aucun variant.
+2. Hors connexion, lancer `Comparer-indexes.cmd`. Il contrôle les 24 index
+   gnomAD existants dans `D:\Tandem\ressources` sans relire les VCF.
+3. Ouvrir `D:\Tandem\bench-016\bilan.html`. Le lanceur affiche le chemin
+   utilisé si le dossier existait déjà. L’ancienne analyse est conservée.
+
+`Installer-ressources.cmd` lance `setup-ssd`. Le cache se trouve dans
+`D:\Tandem\sources` par défaut. Les téléchargements sont limités à 1 Go
+par lancement. Un fichier déjà fourni est réutilisé. Pour une préparation
+sans réseau ou si ce plafond est dépassé, fournir les trois fichiers
+[ClinVar](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz),
+[HPO](https://purl.obolibrary.org/obo/hp/hpoa/genes_to_phenotype.txt)
+et [AlphaMissense](https://storage.googleapis.com/dm_alphamissense/AlphaMissense_hg38.tsv.gz)
+sous leurs noms d’origine dans le cache, puis lancer la commande suivante.
+
+```powershell
+.\Tandem.cmd setup-ssd --offline --sources D:\Tandem\sources
+```
+
+La commande vérifie l’empreinte AlphaMissense. ClinVar et HPO évoluent.
+Leur format est vérifié lors de l’import, leurs empreintes sont enregistrées.
+Les index déjà présents sont ouverts et conservés. Pour les remplacer,
+utiliser les commandes séparées `setup-exome` ou `index-alpha`. La similarité
+par ancêtres HPO reste facultative et demande `index-hpo`.
+
+#### Première indexation gnomAD
+
 1. Lancer `Verifier-SSD.cmd`. Le contrôle vérifie le kit, les empreintes des
    cohortes et des réponses GeneBe, les noms et la taille des 24 VCF.
 2. Lancer `Comparer-SSD.cmd`. Le premier passage vérifie les MD5 et construit
    les index dans `D:\Tandem\ressources`. Une interruption de l’import permet
    une reprise par chromosome. Garder le SSD branché et éviter la mise en
    veille pendant les calculs.
-3. Ouvrir `D:\Tandem\bench-015\bilan.html`. Si le dossier existe déjà, le
+3. Ouvrir `D:\Tandem\bench-016\bilan.html`. Si le dossier existe déjà, le
    lanceur ajoute un suffixe et affiche le nouveau chemin en fin de calcul.
 
 Les index locaux ClinVar/HPO, AlphaMissense et SpliceAI restent facultatifs.
@@ -688,7 +723,7 @@ VCF. Les extraits sont refusés. Pour créer le kit Windows SSD depuis le
 dépôt et le lot figé, utiliser
 `python packaging/build_kit.py windows-x64 --output dist --bench D:\bench`.
 
-Chaque série contient deux comparaisons. Dans `effet`, A et B désignent
+Chaque série contient au moins deux comparaisons. Dans `effet`, A et B désignent
 Tandem sans puis avec l’index gnomAD du SSD, annotations VEP de cet index
 comprises. Les mesures embarquées dans le kit restent disponibles des deux
 côtés. Dans `genebe`, A désigne Tandem avec index et B l’instantané GeneBe.
@@ -697,6 +732,24 @@ La ligne `proposed` est une information complémentaire qui peut recouper
 un statut. Pour les exomes simulés, consulter `rangs.tsv` et les bornes
 des ex æquo. Les [résultats de développement](../catalogue/benchmark/README.md)
 sont distincts de cette mesure locale.
+
+Quand ClinVar local est installé, le dossier `masque` des séries d’exomes
+compare A sans ces assertions à B avec ces assertions, gnomAD actif dans
+les deux cas. Cibles et fonds subissent le même masquage. L’appartenance
+à ClinVar est relevée séparément après le calcul. Les références intégrées
+et les autres sources peuvent se recouper. Ce témoin mesure uniquement
+l’effet des assertions de l’index local. Dans `masque` et `genebe`,
+`manques.tsv` recense les cibles P/LP hors Top 50 du bras A. Dans `clingen`,
+`experts.tsv` compare l’attribution et la force à l’avis des panels.
+
+Le filtre **Ex æquo au seuil du Top 50** affiche les hypothèses principales
+à priorité, départage et score identiques qui chevauchent la limite.
+Les emplacements de recherche réservés ne participent pas aux égalités.
+Les colonnes `tie_first`, `tie_last` et `boundary_tie` se rapportent aux
+hypothèses retenues après regroupement des paires. En ligne de commande,
+la limite est la somme de `--top` et `--extra`. `tied_outside` compte les
+ex æquo hors limite. Le groupe reste consultable dans `complet.tsv`.
+Aucune place ni aucun point clinique n’est ajouté.
 
 ### Pistes de recherche dans la revue
 

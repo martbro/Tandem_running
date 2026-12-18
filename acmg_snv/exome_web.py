@@ -14,6 +14,7 @@ from .exome import analyze
 from .exome_data import default_folder
 from .exome_rank import (
     details,
+    mark_ties,
     ranked_cases,
     review_pairs,
     summary,
@@ -76,14 +77,14 @@ def upload(handler):
         if settings.get("internal"):
             settings["internal"] = installed.population.root / "interne.tsv"
     with tempfile.TemporaryDirectory() as work:
-        folder = Path(work)
-        path = folder / "case.sqlite"
+        path = Path(work) / "case.sqlite"
         with (
-            receive(handler, folder) as stream,
+            receive(handler, path.parent) as stream,
             closing(sqlite3.connect(path)) as db,
         ):
             stats = analyze(db, server.classifier, stream, settings)
             rows = list(ranked_cases(db))
+            stats["tied_outside"] = mark_ties(rows)
             extra = supplement(db, rows)
             stats["missense_extra"] = len(extra)
             stats["exploratory"] = sum(bool(r.get("exploratory")) for r in rows)
@@ -98,6 +99,8 @@ def visible(r, category):
     if category in {"top", "extra"}:
         low, high = (0, 20) if category == "top" else (20, 50)
         return r["category"] == "primary" and low < r["rank"] <= high
+    if category == "ties":
+        return bool(r.get("boundary_tie"))
     if category == "exploratory":
         return bool(r.get("exploratory"))
     if category == "all":

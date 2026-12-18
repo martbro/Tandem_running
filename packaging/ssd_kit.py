@@ -7,17 +7,28 @@ START = r"""@echo off
 setlocal
 call "%~dp0Tandem.cmd" verifier
 if errorlevel 1 goto done
-set "out=D:\Tandem\bench-015"
-if exist "%out%" set "out=%out%-%RANDOM%"
-call "%~dp0Tandem.cmd" benchmark-ssd --bench "%~dp0bench" ^
- --source "D:\Gnomad.exomes.v4.1.1" ^
- --directory "D:\Tandem\ressources" -o "%out%" {option}
+set "data=D:\Tandem\ressources"
+{action}
 :done
 set "rc=%ERRORLEVEL%"
 if "%rc%"=="0" echo OK
 pause
 exit /b %rc%
 """
+COMPARE = r"""set "out=D:\Tandem\bench-016"
+if exist "%out%" set "out=%out%-%RANDOM%"
+call "%~dp0Tandem.cmd" benchmark-ssd --bench "%~dp0bench" ^
+ --source "D:\Gnomad.exomes.v4.1.1" ^
+ --directory "%data%" -o "%out%" {option}"""
+ACTIONS = {
+    "Verifier-SSD": COMPARE.format(option="--check"),
+    "Comparer-SSD": COMPARE.format(option="").rstrip(),
+    "Comparer-indexes": COMPARE.format(option="--indexed"),
+    "Installer-ressources": (
+        "echo Recherche non commerciale. AlphaMissense CC BY-NC-SA 4.0.\n"
+        'call "%~dp0Tandem.cmd" setup-ssd --directory "%data%"'
+    ),
+}
 
 
 def include(root, folder):
@@ -30,7 +41,7 @@ def include(root, folder):
         dest.mkdir(parents=True)
         for f in ("references.json", "genebe.json"):
             shutil.copyfile(folder / name / f, dest / f)
-    for name, option in (("Verifier", "--check"), ("Comparer", "")):
-        path = root / f"{name}-SSD.cmd"
-        text = START.format(option=option).replace("\n", "\r\n")
+    for name, action in ACTIONS.items():
+        path = root / f"{name}.cmd"
+        text = START.format(action=action).replace("\n", "\r\n")
         path.write_bytes(text.encode("ascii"))
