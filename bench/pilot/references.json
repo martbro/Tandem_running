@@ -1,0 +1,2774 @@
+[
+  {
+    "key": "chr16:89101315:G:A",
+    "gene": "ACSF3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:89100686:T:C",
+    "gene": "ACSF3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:68715720:C:T",
+    "gene": "NUP107",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:68692017:G:A",
+    "gene": "NUP107",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:23536573:T:C",
+    "gene": "SOX5",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:23575765:G:A",
+    "gene": "SOX5",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:88842769:G:C",
+    "gene": "GALNS",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:88842751:G:T",
+    "gene": "GALNS",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:57796549:G:A",
+    "gene": "TSFM",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:57782806:C:T",
+    "gene": "TSFM",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:143924012:G:A",
+    "gene": "PLEC",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:143919775:G:A",
+    "gene": "PLEC",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:71649180:G:C",
+    "gene": "MCCC2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:71652725:G:C",
+    "gene": "MCCC2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:101232967:A:G",
+    "gene": "IMPG2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:101291491:T:G",
+    "gene": "IMPG2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:67490383:G:A",
+    "gene": "AIP",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:67490352:C:A",
+    "gene": "AIP",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:126777777:G:C",
+    "gene": "LMNB1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:126811780:A:G",
+    "gene": "LMNB1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:27212710:A:G",
+    "gene": "TEK",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:27183600:C:T",
+    "gene": "TEK",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:122126452:C:T",
+    "gene": "AASS",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:122076556:C:T",
+    "gene": "AASS",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:119422166:C:A",
+    "gene": "HSD3B2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:119419576:G:T",
+    "gene": "HSD3B2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:189562125:C:T",
+    "gene": "SLC40A1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:189563875:G:A",
+    "gene": "SLC40A1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:44881723:G:A",
+    "gene": "EIF2B3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:44941521:C:G",
+    "gene": "EIF2B3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:1461461:A:G",
+    "gene": "CLCN7",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:1465307:T:A",
+    "gene": "CLCN7",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:21452130:A:G",
+    "gene": "PYROXD1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:21455251:A:G",
+    "gene": "PYROXD1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:24955722:T:C",
+    "gene": "NEFL",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:24955510:G:C",
+    "gene": "NEFL",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:68431926:G:A",
+    "gene": "DNA2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:68437072:C:A",
+    "gene": "DNA2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:13611847:G:A",
+    "gene": "GRIN2B",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:13563187:T:C",
+    "gene": "GRIN2B",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:43517313:C:T",
+    "gene": "POLR1C",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:43520406:A:G",
+    "gene": "POLR1C",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:139161018:A:G",
+    "gene": "IFT56",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:139181151:G:A",
+    "gene": "IFT56",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr21:25891796:C:T",
+    "gene": "APP",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr21:26021879:T:A",
+    "gene": "APP",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:177607445:C:A",
+    "gene": "B4GALT7",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:177607477:A:G",
+    "gene": "B4GALT7",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:210639196:A:G",
+    "gene": "CPS1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:210591913:A:G",
+    "gene": "CPS1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:128481833:A:C",
+    "gene": "GATA2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:128486323:C:T",
+    "gene": "GATA2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:11802980:C:T",
+    "gene": "MTHFR",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:11790819:T:C",
+    "gene": "MTHFR",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:50323685:C:T",
+    "gene": "KCNC3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:50320656:G:A",
+    "gene": "KCNC3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:74720648:G:A",
+    "gene": "HEXB",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:74689411:T:G",
+    "gene": "HEXB",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr18:57620612:G:A",
+    "gene": "NARS1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr18:57605919:T:C",
+    "gene": "NARS1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:43043376:G:T",
+    "gene": "UBR1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:42977933:T:G",
+    "gene": "UBR1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:63959270:G:A",
+    "gene": "SCN4A",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:63972750:C:A",
+    "gene": "SCN4A",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:38710286:A:G",
+    "gene": "ACTN4",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:38729366:C:A",
+    "gene": "ACTN4",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:42287642:A:G",
+    "gene": "CIC",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:42290626:C:T",
+    "gene": "CIC",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:123352464:G:A",
+    "gene": "ADCY5",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:123318027:C:T",
+    "gene": "ADCY5",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:68780704:C:T",
+    "gene": "CPT1A",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:68775362:G:A",
+    "gene": "CPT1A",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:72007788:G:A",
+    "gene": "CHST3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:72008191:G:A",
+    "gene": "CHST3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:118723570:G:A",
+    "gene": "SEC24D",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:118833611:T:C",
+    "gene": "SEC24D",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:30918851:C:T",
+    "gene": "VARS2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:30925350:G:A",
+    "gene": "VARS2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:67436768:C:T",
+    "gene": "HSD11B2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:67436906:G:A",
+    "gene": "HSD11B2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:177292061:T:G",
+    "gene": "NSD1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:177211489:G:T",
+    "gene": "NSD1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:40062852:C:T",
+    "gene": "CDK13",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:39987886:C:T",
+    "gene": "CDK13",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr22:49910602:C:T",
+    "gene": "ALG12",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr22:49904240:T:C",
+    "gene": "ALG12",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:24127598:C:T",
+    "gene": "THRB",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:24190289:C:T",
+    "gene": "THRB",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:5302704:C:T",
+    "gene": "PROKR2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:5314335:G:C",
+    "gene": "PROKR2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:88593398:T:C",
+    "gene": "EIF2AK3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:88583437:T:A",
+    "gene": "EIF2AK3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr18:22181516:C:T",
+    "gene": "GATA6",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr18:22171206:C:G",
+    "gene": "GATA6",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:100633515:A:T",
+    "gene": "TFR2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:100630910:T:C",
+    "gene": "TFR2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:55327576:G:C",
+    "gene": "PIGB",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:55340746:T:G",
+    "gene": "PIGB",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:102831558:G:A",
+    "gene": "CYP17A1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:102837330:G:A",
+    "gene": "CYP17A1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:23868084:G:A",
+    "gene": "FUCA1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:23868258:G:C",
+    "gene": "FUCA1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:9442156:A:G",
+    "gene": "SETD5",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:9464593:G:A",
+    "gene": "SETD5",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:172665999:G:A",
+    "gene": "FASLG",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:172664365:G:C",
+    "gene": "FASLG",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:144389932:T:C",
+    "gene": "ZEB2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:144389630:C:A",
+    "gene": "ZEB2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:35095211:G:A",
+    "gene": "PIGO",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:35091552:C:G",
+    "gene": "PIGO",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:32128430:C:G",
+    "gene": "SPAST",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:32137112:C:A",
+    "gene": "SPAST",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:29209798:C:T",
+    "gene": "ALK",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:29225535:A:T",
+    "gene": "ALK",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:248365:T:G",
+    "gene": "FAM20C",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:193222:G:A",
+    "gene": "FAM20C",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:42688963:A:C",
+    "gene": "KLHL40",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:42686490:A:C",
+    "gene": "KLHL40",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr14:94378528:G:A",
+    "gene": "SERPINA1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr14:94383037:G:C",
+    "gene": "SERPINA1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:80212804:A:G",
+    "gene": "GNAI1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:80203735:C:A",
+    "gene": "GNAI1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:139341005:A:G",
+    "gene": "NAA15",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:139386216:A:G",
+    "gene": "NAA15",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:56594326:C:T",
+    "gene": "NOG",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:56594291:C:T",
+    "gene": "NOG",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:149981550:T:G",
+    "gene": "SLC26A2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:149981314:T:C",
+    "gene": "SLC26A2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:29798644:G:A",
+    "gene": "KIF22",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:29799706:T:A",
+    "gene": "KIF22",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:40688663:G:A",
+    "gene": "MAFB",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:40687946:G:A",
+    "gene": "MAFB",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:55683819:G:A",
+    "gene": "PNPT1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:55645403:T:C",
+    "gene": "PNPT1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:12658482:A:G",
+    "gene": "MAN2B1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:12647239:T:C",
+    "gene": "MAN2B1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:122488926:G:T",
+    "gene": "HTRA1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:122461989:G:T",
+    "gene": "HTRA1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:45914331:G:A",
+    "gene": "PEX16",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:45915716:C:T",
+    "gene": "PEX16",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr14:105146689:C:T",
+    "gene": "JAG2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr14:105145832:C:T",
+    "gene": "JAG2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:130384607:C:G",
+    "gene": "CPA1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:130382136:C:G",
+    "gene": "CPA1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:111981858:C:T",
+    "gene": "KCND3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:111776180:G:A",
+    "gene": "KCND3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr18:46086419:C:T",
+    "gene": "ATP5F1A",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr18:46095098:C:A",
+    "gene": "ATP5F1A",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:232483155:C:T",
+    "gene": "ECEL1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:232486499:A:G",
+    "gene": "ECEL1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:31860081:C:T",
+    "gene": "NEU1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:31862088:C:G",
+    "gene": "NEU1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:34514436:G:A",
+    "gene": "DNAI1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:34506740:G:A",
+    "gene": "DNAI1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:40092081:T:C",
+    "gene": "PPT1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:40074145:C:G",
+    "gene": "PPT1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:46662452:C:T",
+    "gene": "VPS35",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:46674329:T:C",
+    "gene": "VPS35",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:46010324:T:G",
+    "gene": "MAPT",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:45983657:G:A",
+    "gene": "MAPT",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:36293086:C:T",
+    "gene": "PNPLA1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:36307681:T:C",
+    "gene": "PNPLA1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:125773885:C:T",
+    "gene": "MMP21",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:125775721:G:A",
+    "gene": "MMP21",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:174729222:C:A",
+    "gene": "MSX2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:174729165:T:C",
+    "gene": "MSX2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:94610016:G:A",
+    "gene": "FBP1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:94606867:C:T",
+    "gene": "FBP1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:137108556:G:A",
+    "gene": "MAN1B1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:137096361:C:T",
+    "gene": "MAN1B1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:64736934:C:T",
+    "gene": "RASGRP2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:64730141:G:C",
+    "gene": "RASGRP2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:75426423:G:A",
+    "gene": "CERT1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:75399383:T:C",
+    "gene": "CERT1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:158113455:A:T",
+    "gene": "SERAC1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:158150579:A:T",
+    "gene": "SERAC1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:2538610:G:T",
+    "gene": "BRAT1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:2543273:C:T",
+    "gene": "BRAT1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:662188:C:T",
+    "gene": "PDE6B",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:625999:C:G",
+    "gene": "PDE6B",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:128400160:A:C",
+    "gene": "IMPDH1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:128400136:G:A",
+    "gene": "IMPDH1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:68050224:C:T",
+    "gene": "TCIRG1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:68050556:C:T",
+    "gene": "TCIRG1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:14792753:A:C",
+    "gene": "FREM1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:14801712:C:A",
+    "gene": "FREM1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:132619443:G:T",
+    "gene": "P2RX2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:132621323:T:C",
+    "gene": "P2RX2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:116388756:C:T",
+    "gene": "ATP1A1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:116390373:A:G",
+    "gene": "ATP1A1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:227688216:T:C",
+    "gene": "SLC19A3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:227699195:C:T",
+    "gene": "SLC19A3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:69053193:T:C",
+    "gene": "FXN",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:69046445:A:G",
+    "gene": "FXN",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:158708504:G:C",
+    "gene": "ETFDH",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:158680524:C:T",
+    "gene": "ETFDH",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:65021533:G:A",
+    "gene": "MTFMT",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:65003222:T:C",
+    "gene": "MTFMT",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:12456080:C:T",
+    "gene": "VPS13D",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:12256336:G:A",
+    "gene": "VPS13D",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:44942853:T:C",
+    "gene": "SIX3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:44942162:G:T",
+    "gene": "SIX3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:48579241:C:T",
+    "gene": "COL7A1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:48579807:G:A",
+    "gene": "COL7A1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr14:74290323:C:T",
+    "gene": "ABCD4",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr14:74292774:C:T",
+    "gene": "ABCD4",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:112068282:T:G",
+    "gene": "CCN6",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:112061120:C:T",
+    "gene": "CCN6",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:31779714:G:A",
+    "gene": "VARS1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:31779171:C:G",
+    "gene": "VARS1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:11030816:C:T",
+    "gene": "SMARCA4",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:10986338:C:T",
+    "gene": "SMARCA4",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr21:36936723:C:G",
+    "gene": "HLCS",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr21:36936474:C:T",
+    "gene": "HLCS",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:57614474:C:G",
+    "gene": "SERPING1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:57606486:C:T",
+    "gene": "SERPING1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:2653847:G:A",
+    "gene": "CACNA1C",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:2115386:C:T",
+    "gene": "CACNA1C",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:93850180:G:A",
+    "gene": "CRADD",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:93678904:A:C",
+    "gene": "CRADD",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:10284751:G:T",
+    "gene": "SNAP25",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:10297037:G:A",
+    "gene": "SNAP25",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:133426246:C:T",
+    "gene": "ADAMTS13",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:133437812:A:C",
+    "gene": "ADAMTS13",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:151564146:C:G",
+    "gene": "PRKAG2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:151675632:C:T",
+    "gene": "PRKAG2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:11834367:A:G",
+    "gene": "CLCN6",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:11824498:A:G",
+    "gene": "CLCN6",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:224189891:C:T",
+    "gene": "DEGS1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:224190294:A:G",
+    "gene": "DEGS1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:168506801:C:A",
+    "gene": "RARS1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:168502030:G:A",
+    "gene": "RARS1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:45352226:C:T",
+    "gene": "ERCC2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:45363887:G:A",
+    "gene": "ERCC2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:48452997:C:T",
+    "gene": "RB1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:48376945:A:C",
+    "gene": "RB1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:61346403:G:T",
+    "gene": "TKFC",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:61341502:G:A",
+    "gene": "TKFC",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:51941090:C:T",
+    "gene": "ATP7B",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:51941218:A:G",
+    "gene": "ATP7B",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:102919549:G:A",
+    "gene": "CNNM2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:102918593:G:A",
+    "gene": "CNNM2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:136433158:A:G",
+    "gene": "INPP5E",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:136430382:C:T",
+    "gene": "INPP5E",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:129529058:G:A",
+    "gene": "RHO",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:129530983:G:A",
+    "gene": "RHO",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr22:50074296:C:G",
+    "gene": "MLC1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr22:50077414:C:A",
+    "gene": "MLC1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:75522301:C:T",
+    "gene": "TSEN54",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:75524404:G:C",
+    "gene": "TSEN54",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:49625561:C:T",
+    "gene": "CHAT",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:49622109:C:G",
+    "gene": "CHAT",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:95456305:C:T",
+    "gene": "PTCH1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:95446998:A:G",
+    "gene": "PTCH1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:119541990:T:A",
+    "gene": "HSD17B4",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:119526018:A:G",
+    "gene": "HSD17B4",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:10346081:C:T",
+    "gene": "ATP2B2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:10359892:C:T",
+    "gene": "ATP2B2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:113116840:G:C",
+    "gene": "F7",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:113118845:G:A",
+    "gene": "F7",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:1496340:T:C",
+    "gene": "REEP6",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:1495299:G:A",
+    "gene": "REEP6",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:15456508:G:T",
+    "gene": "COLQ",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:15458206:T:C",
+    "gene": "COLQ",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:75479447:C:T",
+    "gene": "CHST6",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:75479345:G:C",
+    "gene": "CHST6",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:16169667:C:T",
+    "gene": "ABCC6",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:16154934:C:T",
+    "gene": "ABCC6",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:110812310:C:T",
+    "gene": "RBM20",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:110781780:G:A",
+    "gene": "RBM20",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:177397850:G:A",
+    "gene": "SLC34A1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:177398246:G:A",
+    "gene": "SLC34A1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:31533665:T:C",
+    "gene": "SRD5A2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:31580636:G:C",
+    "gene": "SRD5A2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:13947661:C:A",
+    "gene": "ERCC4",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:13944802:T:C",
+    "gene": "ERCC4",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:39912274:C:T",
+    "gene": "MOCS1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:39916132:A:C",
+    "gene": "MOCS1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:23534897:C:A",
+    "gene": "EARS2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:23535266:C:T",
+    "gene": "EARS2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:80180172:G:A",
+    "gene": "FAH",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:80158117:A:G",
+    "gene": "FAH",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:21546421:A:C",
+    "gene": "GYS2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:21537061:C:T",
+    "gene": "GYS2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:148807681:A:G",
+    "gene": "EZH2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:148827254:C:T",
+    "gene": "EZH2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:36091923:C:T",
+    "gene": "ADPRS",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:36088918:C:T",
+    "gene": "ADPRS",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:132295940:A:C",
+    "gene": "SETX",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:132328143:A:C",
+    "gene": "SETX",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:53656522:T:C",
+    "gene": "RPGRIP1L",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:53602096:T:C",
+    "gene": "RPGRIP1L",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:100262050:C:G",
+    "gene": "CWF19L1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:100256287:C:T",
+    "gene": "CWF19L1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:46380276:T:C",
+    "gene": "EPAS1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:46347027:A:G",
+    "gene": "EPAS1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:63634835:G:A",
+    "gene": "PGM1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:63648630:T:C",
+    "gene": "PGM1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:125057574:C:G",
+    "gene": "WASHC5",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:125083129:T:C",
+    "gene": "WASHC5",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:114195977:G:C",
+    "gene": "COL27A1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:114307729:A:G",
+    "gene": "COL27A1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:72122814:C:G",
+    "gene": "SOX9",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:72123815:G:A",
+    "gene": "SOX9",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:138427313:G:A",
+    "gene": "KDM3B",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:138391110:A:G",
+    "gene": "KDM3B",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:42969797:C:A",
+    "gene": "PEX6",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:42975017:C:T",
+    "gene": "PEX6",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:4362236:G:A",
+    "gene": "SUMF1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:4467187:A:C",
+    "gene": "SUMF1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:33013377:C:G",
+    "gene": "AK2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:33021449:T:A",
+    "gene": "AK2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:4048153:C:T",
+    "gene": "ZBTB7A",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:4054392:C:T",
+    "gene": "ZBTB7A",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:149209336:A:T",
+    "gene": "CP",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:149182034:T:C",
+    "gene": "CP",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:165749840:A:T",
+    "gene": "GALNT3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:165761944:C:A",
+    "gene": "GALNT3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:97689545:A:C",
+    "gene": "XPA",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:97687154:A:G",
+    "gene": "XPA",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:55205697:T:C",
+    "gene": "RAB27A",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:55223952:C:T",
+    "gene": "RAB27A",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:115975207:C:T",
+    "gene": "MED13L",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:115991153:A:T",
+    "gene": "MED13L",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:180661868:T:C",
+    "gene": "CCDC39",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:180619294:G:C",
+    "gene": "CCDC39",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:1791591:T:C",
+    "gene": "IGFALS",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:1790892:C:T",
+    "gene": "IGFALS",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:4699570:C:T",
+    "gene": "PRNP",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:4699732:A:G",
+    "gene": "PRNP",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:38496402:G:A",
+    "gene": "LIFR",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:38484788:G:A",
+    "gene": "LIFR",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:137235985:G:A",
+    "gene": "SLC34A3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:137236154:A:T",
+    "gene": "SLC34A3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr14:104703391:A:G",
+    "gene": "INF2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr14:104712542:G:A",
+    "gene": "INF2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:201053539:G:C",
+    "gene": "CACNA1S",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:201043356:C:T",
+    "gene": "CACNA1S",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:7646322:C:T",
+    "gene": "STXBP2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:7642454:G:T",
+    "gene": "STXBP2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:139477423:C:G",
+    "gene": "STING1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:139478334:T:C",
+    "gene": "STING1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:147908085:G:A",
+    "gene": "GJA8",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:147908613:A:G",
+    "gene": "GJA8",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:150302705:A:C",
+    "gene": "LRBA",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:150844707:G:C",
+    "gene": "LRBA",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:215111630:G:A",
+    "gene": "ABCA12",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:215045888:T:C",
+    "gene": "ABCA12",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:120815787:A:T",
+    "gene": "TSPAN12",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:120788677:A:G",
+    "gene": "TSPAN12",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:14158129:T:C",
+    "gene": "XPC",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:14158344:C:G",
+    "gene": "XPC",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:49549530:G:A",
+    "gene": "RCBTB1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:49555524:G:C",
+    "gene": "RCBTB1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:174508699:C:G",
+    "gene": "HPGD",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:174492077:T:C",
+    "gene": "HPGD",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr14:77327990:G:A",
+    "gene": "GSTZ1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr14:77326894:G:A",
+    "gene": "GSTZ1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:50592063:G:A",
+    "gene": "CACNA1G",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:50578403:C:T",
+    "gene": "CACNA1G",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:42694985:G:T",
+    "gene": "GHR",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:42719137:A:C",
+    "gene": "GHR",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:106444495:C:T",
+    "gene": "POLR3B",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:106454636:A:G",
+    "gene": "POLR3B",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:63444762:G:A",
+    "gene": "KCNQ2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:63419667:C:A",
+    "gene": "KCNQ2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:49374343:G:A",
+    "gene": "KCNB1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr20:49373044:G:A",
+    "gene": "KCNB1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:5135556:A:G",
+    "gene": "KDM4B",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:5151384:C:T",
+    "gene": "KDM4B",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:77031225:G:A",
+    "gene": "PSTPIP1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:77035834:C:T",
+    "gene": "PSTPIP1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:12936054:C:T",
+    "gene": "IQSEC1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:12908502:C:T",
+    "gene": "IQSEC1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:103303907:C:T",
+    "gene": "PMPCB",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:103307697:A:T",
+    "gene": "PMPCB",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:47005036:G:A",
+    "gene": "NBEAL2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:47007897:G:A",
+    "gene": "NBEAL2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:31042101:C:T",
+    "gene": "TRPM1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:31050504:C:T",
+    "gene": "TRPM1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:36073439:C:A",
+    "gene": "WDR62",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:36104534:A:C",
+    "gene": "WDR62",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:100817299:A:G",
+    "gene": "EPHB4",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:100819596:C:T",
+    "gene": "EPHB4",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr18:27985714:C:G",
+    "gene": "CDH2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr18:28013808:T:C",
+    "gene": "CDH2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:88448764:G:A",
+    "gene": "FOXI3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:88452388:C:G",
+    "gene": "FOXI3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:144084471:T:C",
+    "gene": "GPAA1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:144085313:G:A",
+    "gene": "GPAA1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:45508833:G:A",
+    "gene": "MMACHC",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:45507452:G:C",
+    "gene": "MMACHC",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:73844839:A:G",
+    "gene": "STAMBP",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:73847476:G:T",
+    "gene": "STAMBP",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:35737893:C:G",
+    "gene": "KMT2B",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:35720390:A:C",
+    "gene": "KMT2B",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:151430154:T:C",
+    "gene": "RMND1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:151445417:G:A",
+    "gene": "RMND1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:72358930:T:C",
+    "gene": "CLPB",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:72293605:C:T",
+    "gene": "CLPB",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:61955726:G:A",
+    "gene": "BEST1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:61962853:C:T",
+    "gene": "BEST1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:856000:G:A",
+    "gene": "ELANE",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr19:855577:C:T",
+    "gene": "ELANE",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:20143138:C:G",
+    "gene": "GJA3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:20142394:G:T",
+    "gene": "GJA3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:75235641:C:T",
+    "gene": "NUP85",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:75225351:A:G",
+    "gene": "NUP85",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:88074889:T:C",
+    "gene": "PKD2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:88038489:G:A",
+    "gene": "PKD2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:7903281:C:T",
+    "gene": "CHD3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:7907627:G:C",
+    "gene": "CHD3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:79055859:T:C",
+    "gene": "DMGDH",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr5:79044463:A:G",
+    "gene": "DMGDH",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:109800666:G:A",
+    "gene": "TRPV4",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:109783656:G:A",
+    "gene": "TRPV4",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:52375574:C:T",
+    "gene": "ORC1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:52385936:G:A",
+    "gene": "ORC1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:92214677:G:A",
+    "gene": "KRIT1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr7:92241020:T:C",
+    "gene": "KRIT1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:135438435:T:A",
+    "gene": "AHI1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr6:135411388:G:A",
+    "gene": "AHI1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:72936496:A:G",
+    "gene": "KCNB2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:72937325:A:G",
+    "gene": "KCNB2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:50710911:C:T",
+    "gene": "NOD2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:50699826:C:T",
+    "gene": "NOD2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:75629452:G:C",
+    "gene": "KARS1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:75640263:G:C",
+    "gene": "KARS1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:2123918:C:T",
+    "gene": "SMARCA2",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:2029209:A:T",
+    "gene": "SMARCA2",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:11273836:A:G",
+    "gene": "UBIAD1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr1:11273755:C:T",
+    "gene": "UBIAD1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:177440375:C:T",
+    "gene": "AGA",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr4:177438806:G:C",
+    "gene": "AGA",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr18:13885298:C:A",
+    "gene": "MC2R",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr18:13884686:A:C",
+    "gene": "MC2R",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:14159926:C:T",
+    "gene": "COX10",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr17:14076741:A:T",
+    "gene": "COX10",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:94268948:G:A",
+    "gene": "PLCE1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:94306584:A:G",
+    "gene": "PLCE1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:72908550:A:G",
+    "gene": "PIBF1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr13:72917115:A:G",
+    "gene": "PIBF1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:48247439:G:A",
+    "gene": "SLC12A1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr15:48207925:G:T",
+    "gene": "SLC12A1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:143215283:C:G",
+    "gene": "GPIHBP1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:143213308:T:G",
+    "gene": "GPIHBP1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:3146489:T:C",
+    "gene": "TRNT1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr3:3147509:T:A",
+    "gene": "TRNT1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:5082630:A:G",
+    "gene": "ALG1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr16:5073200:A:C",
+    "gene": "ALG1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:224503717:T:C",
+    "gene": "CUL3",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr2:224497761:C:T",
+    "gene": "CUL3",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:1780317:G:A",
+    "gene": "CLN8",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr8:1780391:C:G",
+    "gene": "CLN8",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:93655782:T:C",
+    "gene": "PDE6C",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr10:93613196:T:G",
+    "gene": "PDE6C",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:64805718:C:T",
+    "gene": "MEN1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr11:64804546:T:C",
+    "gene": "MEN1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:128222854:G:A",
+    "gene": "DNM1",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr9:128242260:A:G",
+    "gene": "DNM1",
+    "truth": "B/LB",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:52492702:C:T",
+    "gene": "KRT6A",
+    "truth": "P/LP",
+    "effect": "missense"
+  },
+  {
+    "key": "chr12:52491649:G:T",
+    "gene": "KRT6A",
+    "truth": "B/LB",
+    "effect": "missense"
+  }
+]

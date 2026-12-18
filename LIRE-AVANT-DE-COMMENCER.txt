@@ -1,0 +1,17 @@
+Tandem Running 0.15.0 • Windows x64 • Recherche non commerciale
+
+1. Extraire entièrement le ZIP dans un dossier accessible en écriture.
+2. Fermer Tandem. Vérifier la présence des 24 VCF de sites gnomAD exomes
+   v4.1.1 GRCh38 sur le SSD dans D:\Gnomad.exomes.v4.1.1.
+3. Double-cliquer sur Verifier-SSD.cmd pour contrôler les fichiers.
+4. Si le contrôle réussit, double-cliquer sur Comparer-SSD.cmd.
+   Le premier passage indexe les VCF, puis analyse les cinq séries.
+   En cas d’interruption de l’indexation, relancer la même commande.
+5. Ouvrir D:\Tandem\bench-015\bilan.html. Si le dossier existait déjà,
+   le nom du nouveau dossier est affiché en fin de calcul.
+
+Tandem.cmd ouvre l’interface d’analyse locale. Python est fourni.
+La comparaison n’exige ni compte GeneBe, ni VCF de patient, ni réseau.
+Les 24 VCF gnomAD et les index facultatifs du SSD ne sont pas inclus.
+Consulter docs/exome.md pour les options et bench/README.md pour les sources.
+Ne pas utiliser ce benchmark comme validation clinique.
