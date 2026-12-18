@@ -1,2 +1,9 @@
 catalogue/exome/missense-0.13.0.json text eol=lf
 catalogue/exome/missense-0.14.0.json text eol=lf
+/*.cmd -text whitespace=cr-at-eol
+/bench/*/*.json -text
+/.github export-ignore
+/tests export-ignore
+/launch_windows.cmd export-ignore
+/slurm.sh export-ignore
+**/__pycache__ export-ignore

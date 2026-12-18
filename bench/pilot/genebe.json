@@ -1,0 +1,5991 @@
+{
+  "tool": "GeneBe",
+  "created": "2026-12-16T09:54:51.450148+00:00",
+  "build": "GRCh38",
+  "inputs": "89973a52f2fc1cd9ce63af99f2d493ce98a6bd201bb21fc9ac3fdcfcceca59d5",
+  "calls": {
+    "chr6:36293086:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_001374623.1",
+      "gene": "PNPLA1"
+    },
+    "chr7:103307697:A:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "moderate",
+        "BP6": "strong"
+      },
+      "score": -2,
+      "transcript": "NM_004279.3",
+      "gene": "PMPCB"
+    },
+    "chr8:143924012:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_201384.3",
+      "gene": "PLEC"
+    },
+    "chr20:10297037:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PM2": "supporting",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -7,
+      "transcript": "NM_130811.4",
+      "gene": "SNAP25"
+    },
+    "chr3:42686490:A:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_152393.4",
+      "gene": "KLHL40"
+    },
+    "chr12:132621323:T:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "moderate",
+        "BP6": "strong"
+      },
+      "score": -2,
+      "transcript": "NM_006231.4",
+      "gene": "POLE"
+    },
+    "chr3:9464593:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_001080517.3",
+      "gene": "SETD5"
+    },
+    "chr12:21546421:A:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_021957.4",
+      "gene": "GYS2"
+    },
+    "chr15:48247439:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_000338.3",
+      "gene": "SLC12A1"
+    },
+    "chr10:102919549:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 18,
+      "transcript": "NM_017649.5",
+      "gene": "CNNM2"
+    },
+    "chr5:177211489:G:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_022455.5",
+      "gene": "NSD1"
+    },
+    "chr1:147908085:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_005267.5",
+      "gene": "GJA8"
+    },
+    "chr7:148807681:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_004456.5",
+      "gene": "EZH2"
+    },
+    "chr12:68715720:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_020401.4",
+      "gene": "NUP107"
+    },
+    "chr16:46662452:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_018206.6",
+      "gene": "VPS35"
+    },
+    "chr16:75629452:G:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_005548.3",
+      "gene": "KARS1"
+    },
+    "chr20:4699570:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS1": "strong",
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_000311.5",
+      "gene": "PRNP"
+    },
+    "chr1:116390373:A:G": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BP6": "strong"
+      },
+      "score": -3,
+      "transcript": "NR_027646.1",
+      "gene": "ATP1A1-AS1"
+    },
+    "chr4:177440375:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_000027.4",
+      "gene": "AGA"
+    },
+    "chr11:68775362:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_001876.4",
+      "gene": "CPT1A"
+    },
+    "chr13:51941090:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_000053.4",
+      "gene": "ATP7B"
+    },
+    "chr12:52492702:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_005554.4",
+      "gene": "KRT6A"
+    },
+    "chr16:1461461:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_001287.6",
+      "gene": "CLCN7"
+    },
+    "chr5:177607445:C:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_007255.3",
+      "gene": "B4GALT7"
+    },
+    "chr2:88583437:T:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_004836.7",
+      "gene": "EIF2AK3"
+    },
+    "chr6:151445417:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_017909.4",
+      "gene": "RMND1"
+    },
+    "chr3:42688963:A:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_152393.4",
+      "gene": "KLHL40"
+    },
+    "chr12:132619443:G:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS1": "strong",
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP5": "moderate"
+      },
+      "score": 16,
+      "transcript": "NM_170682.4",
+      "gene": "P2RX2"
+    },
+    "chr10:93613196:T:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_006204.4",
+      "gene": "PDE6C"
+    },
+    "chr3:47007897:G:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_015175.3",
+      "gene": "NBEAL2"
+    },
+    "chr2:32137112:C:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM1": "moderate",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_014946.4",
+      "gene": "SPAST"
+    },
+    "chr10:94268948:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_016341.4",
+      "gene": "PLCE1"
+    },
+    "chr8:144084471:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_003801.4",
+      "gene": "GPAA1"
+    },
+    "chr19:50320656:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_004977.3",
+      "gene": "KCNC3"
+    },
+    "chr19:1496340:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_138393.4",
+      "gene": "REEP6"
+    },
+    "chr9:14792753:A:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_001379081.2",
+      "gene": "FREM1"
+    },
+    "chr3:3146489:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_182916.3",
+      "gene": "TRNT1"
+    },
+    "chr1:201043356:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_000069.3",
+      "gene": "CACNA1S"
+    },
+    "chr17:63972750:C:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_000334.4",
+      "gene": "SCN4A"
+    },
+    "chr7:100633515:A:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PVS1": "very_strong",
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 19,
+      "transcript": "NM_001206855.3",
+      "gene": "TFR2"
+    },
+    "chr1:44881723:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_020365.5",
+      "gene": "EIF2B3"
+    },
+    "chr20:40687946:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_005461.5",
+      "gene": "MAFB"
+    },
+    "chr7:80212804:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_002069.6",
+      "gene": "GNAI1"
+    },
+    "chr9:136430382:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -3,
+      "transcript": "NM_019892.6",
+      "gene": "INPP5E"
+    },
+    "chr5:42719137:A:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "PS3": "strong",
+        "PP1": "supporting",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_000163.5",
+      "gene": "GHR"
+    },
+    "chr2:88448764:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_001135649.3",
+      "gene": "FOXI3"
+    },
+    "chr11:72358930:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_001258392.3",
+      "gene": "CLPB"
+    },
+    "chr5:168502030:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_002887.4",
+      "gene": "RARS1"
+    },
+    "chr19:36104534:A:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_001083961.2",
+      "gene": "WDR62"
+    },
+    "chr9:2029209:A:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_003070.5",
+      "gene": "SMARCA2"
+    },
+    "chr2:224497761:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_003590.5",
+      "gene": "CUL3"
+    },
+    "chr18:57620612:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_004539.4",
+      "gene": "NARS1"
+    },
+    "chr12:57796549:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_005726.6",
+      "gene": "TSFM"
+    },
+    "chr15:80180172:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_000137.4",
+      "gene": "FAH"
+    },
+    "chr7:128400136:G:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PP3": "moderate",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_000883.4",
+      "gene": "IMPDH1"
+    },
+    "chr15:80158117:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_000137.4",
+      "gene": "FAH"
+    },
+    "chr11:61955726:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 20,
+      "transcript": "NM_004183.4",
+      "gene": "BEST1"
+    },
+    "chr2:55645403:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_033109.5",
+      "gene": "PNPT1"
+    },
+    "chr9:35095211:G:A": {
+      "status": "returned",
+      "prediction": "VUS",
+      "criteria": {
+        "PM2": "moderate",
+        "PP5": "strong",
+        "BP4": "supporting"
+      },
+      "score": 5,
+      "transcript": "NM_032634.4",
+      "gene": "PIGO"
+    },
+    "chr8:72937325:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_004770.3",
+      "gene": "KCNB2"
+    },
+    "chr1:23868084:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_000147.5",
+      "gene": "FUCA1"
+    },
+    "chr11:61346403:G:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_015533.4",
+      "gene": "TKFC"
+    },
+    "chr11:64805718:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_001370259.2",
+      "gene": "MEN1"
+    },
+    "chr12:21452130:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_024854.5",
+      "gene": "PYROXD1"
+    },
+    "chr16:75479345:G:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_021615.5",
+      "gene": "CHST6"
+    },
+    "chr19:4054392:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_015898.4",
+      "gene": "ZBTB7A"
+    },
+    "chr11:64730141:G:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_001098671.2",
+      "gene": "RASGRP2"
+    },
+    "chr5:71652725:G:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_022132.5",
+      "gene": "MCCC2"
+    },
+    "chr2:189563875:G:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PP3": "supporting",
+        "BP6": "strong"
+      },
+      "score": -3,
+      "transcript": "NM_014585.6",
+      "gene": "SLC40A1"
+    },
+    "chr1:224190294:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_003676.4",
+      "gene": "DEGS1"
+    },
+    "chr1:224189891:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 6,
+      "transcript": "NM_003676.4",
+      "gene": "DEGS1"
+    },
+    "chr11:68050556:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_006019.4",
+      "gene": "TCIRG1"
+    },
+    "chr19:11030816:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PM6": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_003072.5",
+      "gene": "SMARCA4"
+    },
+    "chr3:101232967:A:G": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_016247.4",
+      "gene": "IMPG2"
+    },
+    "chr7:100630910:T:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_003227.4",
+      "gene": "TFR2"
+    },
+    "chr9:133437812:A:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_139027.6",
+      "gene": "ADAMTS13"
+    },
+    "chr4:625999:C:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_000283.4",
+      "gene": "PDE6B"
+    },
+    "chr16:1791591:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_004970.3",
+      "gene": "IGFALS"
+    },
+    "chr17:63959270:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 20,
+      "transcript": "NM_000334.4",
+      "gene": "SCN4A"
+    },
+    "chr15:77031225:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP5": "strong",
+        "BP4": "supporting"
+      },
+      "score": 10,
+      "transcript": "NM_003978.5",
+      "gene": "PSTPIP1"
+    },
+    "chr4:158708504:G:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS1": "very_strong",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 19,
+      "transcript": "NM_004453.4",
+      "gene": "ETFDH"
+    },
+    "chr7:39987886:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -5,
+      "transcript": "NM_003718.5",
+      "gene": "CDK13"
+    },
+    "chr9:97687154:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_000380.4",
+      "gene": "XPA"
+    },
+    "chr17:50578403:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_018896.5",
+      "gene": "CACNA1G"
+    },
+    "chr13:113116840:G:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_019616.4",
+      "gene": "F7"
+    },
+    "chr5:75426423:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_001379029.1",
+      "gene": "CERT1"
+    },
+    "chr7:100817299:A:G": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_004444.5",
+      "gene": "EPHB4"
+    },
+    "chr10:68437072:C:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_001080449.3",
+      "gene": "DNA2"
+    },
+    "chr22:49910602:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_024105.4",
+      "gene": "ALG12"
+    },
+    "chr13:48376945:A:C": {
+      "status": "returned",
+      "prediction": "VUS",
+      "criteria": {
+        "PM1": "supporting",
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "BP6": "strong"
+      },
+      "score": 0,
+      "transcript": "NM_000321.3",
+      "gene": "RB1"
+    },
+    "chr12:106444495:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "supporting",
+        "PP2": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_018082.6",
+      "gene": "POLR3B"
+    },
+    "chr3:12908502:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_001134382.3",
+      "gene": "IQSEC1"
+    },
+    "chr15:42977933:T:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_174916.3",
+      "gene": "UBR1"
+    },
+    "chr3:15456508:G:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS1": "very_strong",
+        "PS3": "strong",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 23,
+      "transcript": "NM_005677.4",
+      "gene": "COLQ"
+    },
+    "chr17:14159926:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_001303.4",
+      "gene": "COX10"
+    },
+    "chr19:35737893:C:G": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_014727.3",
+      "gene": "KMT2B"
+    },
+    "chr5:79044463:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_013391.3",
+      "gene": "DMGDH"
+    },
+    "chr7:148827254:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_004456.5",
+      "gene": "EZH2"
+    },
+    "chr8:72936496:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_004770.3",
+      "gene": "KCNB2"
+    },
+    "chr14:104703391:A:G": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_022489.4",
+      "gene": "INF2"
+    },
+    "chr12:109800666:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_021625.5",
+      "gene": "TRPV4"
+    },
+    "chr7:80203735:C:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PM2": "supporting",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_002069.6",
+      "gene": "GNAI1"
+    },
+    "chr13:49555524:G:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_018191.4",
+      "gene": "RCBTB1"
+    },
+    "chr17:14076741:A:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_001303.4",
+      "gene": "COX10"
+    },
+    "chr16:23534897:C:A": {
+      "status": "returned",
+      "prediction": "VUS",
+      "criteria": {
+        "PM2": "supporting",
+        "PP5": "strong"
+      },
+      "score": 5,
+      "transcript": "NM_001083614.2",
+      "gene": "EARS2"
+    },
+    "chr6:43517313:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_203290.4",
+      "gene": "POLR1C"
+    },
+    "chr5:119541990:T:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_000414.4",
+      "gene": "HSD17B4"
+    },
+    "chr19:7642454:G:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_006949.4",
+      "gene": "STXBP2"
+    },
+    "chr10:102837330:G:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_000102.4",
+      "gene": "CYP17A1"
+    },
+    "chr16:67436906:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_000196.4",
+      "gene": "HSD11B2"
+    },
+    "chr1:201053539:G:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_000069.3",
+      "gene": "CACNA1S"
+    },
+    "chr1:119422166:C:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 18,
+      "transcript": "NM_000198.4",
+      "gene": "HSD3B2"
+    },
+    "chr3:128486323:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "BP6": "strong"
+      },
+      "score": -1,
+      "transcript": "NR_125398.1",
+      "gene": "GATA2-AS1"
+    },
+    "chr7:122076556:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_005763.4",
+      "gene": "AASS"
+    },
+    "chr1:40092081:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_000310.4",
+      "gene": "PPT1"
+    },
+    "chr1:23868258:G:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_000147.5",
+      "gene": "FUCA1"
+    },
+    "chr2:144389630:C:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PM2": "supporting",
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_014795.4",
+      "gene": "ZEB2"
+    },
+    "chr13:51941218:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_000053.4",
+      "gene": "ATP7B"
+    },
+    "chr3:12936054:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP5": "strong",
+        "BP4": "supporting"
+      },
+      "score": 9,
+      "transcript": "NM_001134382.3",
+      "gene": "IQSEC1"
+    },
+    "chr5:138427313:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_016604.4",
+      "gene": "KDM3B"
+    },
+    "chr12:115991153:A:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -5,
+      "transcript": "NM_015335.5",
+      "gene": "MED13L"
+    },
+    "chr9:114195977:G:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_032888.4",
+      "gene": "COL27A1"
+    },
+    "chr17:56594291:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_005450.6",
+      "gene": "NOG"
+    },
+    "chr14:77326894:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_145870.3",
+      "gene": "GSTZ1"
+    },
+    "chr3:4467187:A:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PM5": "moderate",
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_182760.4",
+      "gene": "SUMF1"
+    },
+    "chr1:172664365:G:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_000639.3",
+      "gene": "FASLG"
+    },
+    "chr2:227699195:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_025243.4",
+      "gene": "SLC19A3"
+    },
+    "chr7:40062852:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_003718.5",
+      "gene": "CDK13"
+    },
+    "chr2:88593398:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_004836.7",
+      "gene": "EIF2AK3"
+    },
+    "chr5:126811780:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_005573.4",
+      "gene": "LMNB1"
+    },
+    "chr15:55223952:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -2,
+      "transcript": "NM_183235.3",
+      "gene": "RAB27A"
+    },
+    "chr9:137235985:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_001177316.2",
+      "gene": "SLC34A3"
+    },
+    "chr6:158150579:A:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_032861.4",
+      "gene": "SERAC1"
+    },
+    "chr16:1465307:T:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_001287.6",
+      "gene": "CLCN7"
+    },
+    "chr5:38484788:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_001127671.2",
+      "gene": "LIFR"
+    },
+    "chr5:42694985:G:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_000163.5",
+      "gene": "GHR"
+    },
+    "chr16:89100686:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_001243279.3",
+      "gene": "ACSF3"
+    },
+    "chr16:50699826:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BP6": "strong"
+      },
+      "score": -3,
+      "transcript": "NM_001370466.1",
+      "gene": "NOD2"
+    },
+    "chr9:2123918:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS2": "supporting",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_003070.5",
+      "gene": "SMARCA2"
+    },
+    "chr5:74720648:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 20,
+      "transcript": "NM_000521.4",
+      "gene": "HEXB"
+    },
+    "chr19:38729366:C:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_004924.6",
+      "gene": "ACTN4"
+    },
+    "chr4:662188:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_000283.4",
+      "gene": "PDE6B"
+    },
+    "chr12:2115386:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PM2": "supporting",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -7,
+      "transcript": "NM_000719.7",
+      "gene": "CACNA1C"
+    },
+    "chr1:11824498:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_001286.5",
+      "gene": "CLCN6"
+    },
+    "chr15:31042101:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "supporting",
+        "PM5": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_001252024.2",
+      "gene": "TRPM1"
+    },
+    "chr15:65021533:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_139242.4",
+      "gene": "MTFMT"
+    },
+    "chr10:110812310:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 18,
+      "transcript": "NM_001134363.3",
+      "gene": "RBM20"
+    },
+    "chr19:7646322:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_006949.4",
+      "gene": "STXBP2"
+    },
+    "chr17:46010324:T:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_001377265.1",
+      "gene": "MAPT"
+    },
+    "chr12:68692017:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_020401.4",
+      "gene": "NUP107"
+    },
+    "chr14:74290323:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_005050.4",
+      "gene": "ABCD4"
+    },
+    "chr10:122461989:G:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_002775.5",
+      "gene": "HTRA1"
+    },
+    "chr17:75522301:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_207346.3",
+      "gene": "TSEN54"
+    },
+    "chr5:119526018:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_000414.4",
+      "gene": "HSD17B4"
+    },
+    "chr7:2538610:G:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_152743.4",
+      "gene": "BRAT1"
+    },
+    "chr2:227688216:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 18,
+      "transcript": "NM_025243.4",
+      "gene": "SLC19A3"
+    },
+    "chr12:23536573:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PM6": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_006940.6",
+      "gene": "SOX5"
+    },
+    "chr1:36091923:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_017825.3",
+      "gene": "ADPRS"
+    },
+    "chr14:105146689:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_002226.5",
+      "gene": "JAG2"
+    },
+    "chr5:168506801:C:A": {
+      "status": "returned",
+      "prediction": "VUS",
+      "criteria": {
+        "PM2": "supporting",
+        "PP5": "strong"
+      },
+      "score": 5,
+      "transcript": "NM_002887.4",
+      "gene": "RARS1"
+    },
+    "chr3:14158129:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_004628.5",
+      "gene": "XPC"
+    },
+    "chr11:64736934:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 6,
+      "transcript": "NM_001098671.2",
+      "gene": "RASGRP2"
+    },
+    "chr20:4699732:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "PS3": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_000311.5",
+      "gene": "PRNP"
+    },
+    "chr6:39912274:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_001358530.2",
+      "gene": "MOCS1"
+    },
+    "chr1:45507452:G:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "PP3": "supporting",
+        "BP6": "strong"
+      },
+      "score": -11,
+      "transcript": "NM_015506.3",
+      "gene": "MMACHC"
+    },
+    "chr19:5151384:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_015015.3",
+      "gene": "KDM4B"
+    },
+    "chr3:47005036:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_015175.3",
+      "gene": "NBEAL2"
+    },
+    "chr19:50323685:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PM6": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 19,
+      "transcript": "NM_004977.3",
+      "gene": "KCNC3"
+    },
+    "chr1:63634835:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_002633.3",
+      "gene": "PGM1"
+    },
+    "chr1:52375574:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_004153.4",
+      "gene": "ORC1"
+    },
+    "chr9:136433158:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_019892.6",
+      "gene": "INPP5E"
+    },
+    "chr2:46347027:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_001430.5",
+      "gene": "EPAS1"
+    },
+    "chr11:68780704:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_001876.4",
+      "gene": "CPT1A"
+    },
+    "chr2:29209798:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_004304.5",
+      "gene": "ALK"
+    },
+    "chr7:122126452:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_005763.4",
+      "gene": "AASS"
+    },
+    "chr18:46095098:C:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_004046.6",
+      "gene": "ATP5F1A"
+    },
+    "chr9:132295940:A:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM1": "supporting",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_015046.7",
+      "gene": "SETX"
+    },
+    "chr5:177292061:T:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_022455.5",
+      "gene": "NSD1"
+    },
+    "chr7:100819596:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_004444.5",
+      "gene": "EPHB4"
+    },
+    "chr7:151675632:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_016203.4",
+      "gene": "PRKAG2"
+    },
+    "chr9:27183600:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_000459.5",
+      "gene": "TEK"
+    },
+    "chr14:94383037:G:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM1": "supporting",
+        "PM2": "supporting",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -3,
+      "transcript": "NM_000295.5",
+      "gene": "SERPINA1"
+    },
+    "chr9:95446998:A:G": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "moderate",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_000264.5",
+      "gene": "PTCH1"
+    },
+    "chr20:49373044:G:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "BP6": "strong"
+      },
+      "score": -1,
+      "transcript": "XR_001754659.2",
+      "gene": "LOC105372649"
+    },
+    "chr20:10284751:G:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_130811.4",
+      "gene": "SNAP25"
+    },
+    "chr19:38710286:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_004924.6",
+      "gene": "ACTN4"
+    },
+    "chr10:100262050:C:G": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_018294.6",
+      "gene": "CWF19L1"
+    },
+    "chr5:177397850:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_003052.5",
+      "gene": "SLC34A1"
+    },
+    "chr3:129529058:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_000539.3",
+      "gene": "RHO"
+    },
+    "chr16:5073200:A:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PVS1": "supporting",
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -11,
+      "transcript": "NM_001330504.2",
+      "gene": "ALG1"
+    },
+    "chr19:36073439:C:A": {
+      "status": "returned",
+      "prediction": "VUS",
+      "criteria": {
+        "PM2": "moderate",
+        "PP5": "strong",
+        "BP4": "supporting"
+      },
+      "score": 5,
+      "transcript": "NM_001083961.2",
+      "gene": "WDR62"
+    },
+    "chr7:193222:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_020223.4",
+      "gene": "FAM20C"
+    },
+    "chr20:5302704:C:T": {
+      "status": "returned",
+      "prediction": "VUS",
+      "criteria": {
+        "PM2": "supporting",
+        "PP5": "strong"
+      },
+      "score": 5,
+      "transcript": "NM_144773.4",
+      "gene": "PROKR2"
+    },
+    "chr10:125775721:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_147191.1",
+      "gene": "MMP21"
+    },
+    "chr9:128242260:A:G": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM1": "moderate",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -3,
+      "transcript": "NM_004408.4",
+      "gene": "DNM1"
+    },
+    "chr4:150302705:A:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_001364905.1",
+      "gene": "LRBA"
+    },
+    "chr6:31779171:C:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_006295.3",
+      "gene": "VARS1"
+    },
+    "chr19:45352226:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_000400.4",
+      "gene": "ERCC2"
+    },
+    "chr16:88842769:G:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_000512.5",
+      "gene": "GALNS"
+    },
+    "chr7:248365:T:G": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_020223.4",
+      "gene": "FAM20C"
+    },
+    "chr8:24955722:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_006158.5",
+      "gene": "NEFL"
+    },
+    "chr9:35091552:C:G": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -5,
+      "transcript": "NM_032634.4",
+      "gene": "PIGO"
+    },
+    "chr19:5135556:A:G": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_015015.3",
+      "gene": "KDM4B"
+    },
+    "chr5:79055859:T:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS3": "strong",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_013391.3",
+      "gene": "DMGDH"
+    },
+    "chr8:143215283:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_178172.6",
+      "gene": "GPIHBP1"
+    },
+    "chr18:27985714:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS3": "strong",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 17,
+      "transcript": "NM_001792.5",
+      "gene": "CDH2"
+    },
+    "chr22:49904240:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_024105.4",
+      "gene": "ALG12"
+    },
+    "chr11:45914331:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_004813.4",
+      "gene": "PEX16"
+    },
+    "chr4:118833611:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_014822.4",
+      "gene": "SEC24D"
+    },
+    "chr19:855577:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM1": "moderate",
+        "PM5": "moderate",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_001972.4",
+      "gene": "ELANE"
+    },
+    "chr5:139477423:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PM6": "supporting",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_198282.4",
+      "gene": "STING1"
+    },
+    "chr1:11273755:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_013319.3",
+      "gene": "UBIAD1"
+    },
+    "chr18:22181516:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 20,
+      "transcript": "NM_005257.6",
+      "gene": "GATA6"
+    },
+    "chr1:11273836:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_013319.3",
+      "gene": "UBIAD1"
+    },
+    "chr12:21455251:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_024854.5",
+      "gene": "PYROXD1"
+    },
+    "chr2:144389932:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_014795.4",
+      "gene": "ZEB2"
+    },
+    "chr5:74689411:T:G": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -5,
+      "transcript": "NM_000521.4",
+      "gene": "HEXB"
+    },
+    "chr4:139341005:A:G": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_057175.5",
+      "gene": "NAA15"
+    },
+    "chr3:123318027:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_183357.3",
+      "gene": "ADCY5"
+    },
+    "chr19:12647239:T:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_000528.4",
+      "gene": "MAN2B1"
+    },
+    "chr12:57782806:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_005726.6",
+      "gene": "TSFM"
+    },
+    "chr17:7903281:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_001005273.3",
+      "gene": "CHD3"
+    },
+    "chr12:93850180:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_003805.5",
+      "gene": "CRADD"
+    },
+    "chr3:24127598:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP2": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 18,
+      "transcript": "NM_001354712.2",
+      "gene": "THRB"
+    },
+    "chr3:48579807:G:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_000094.4",
+      "gene": "COL7A1"
+    },
+    "chr17:72123815:G:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BP6": "strong"
+      },
+      "score": -3,
+      "transcript": "NR_103737.1",
+      "gene": "SOX9-AS1"
+    },
+    "chr13:49549530:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS3": "strong",
+        "PP1": "supporting",
+        "PP5": "strong",
+        "BP4": "supporting"
+      },
+      "score": 8,
+      "transcript": "NM_018191.4",
+      "gene": "RCBTB1"
+    },
+    "chr9:69053193:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_000144.5",
+      "gene": "FXN"
+    },
+    "chr5:126777777:G:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_005573.4",
+      "gene": "LMNB1"
+    },
+    "chr6:112068282:T:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_198239.2",
+      "gene": "CCN6"
+    },
+    "chr19:12658482:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_000528.4",
+      "gene": "MAN2B1"
+    },
+    "chr17:75524404:G:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_207346.3",
+      "gene": "TSEN54"
+    },
+    "chr10:100256287:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_018294.6",
+      "gene": "CWF19L1"
+    },
+    "chr2:210639196:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_001875.5",
+      "gene": "CPS1"
+    },
+    "chr4:88038489:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_000297.4",
+      "gene": "PKD2"
+    },
+    "chr9:114307729:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_032888.4",
+      "gene": "COL27A1"
+    },
+    "chr20:63419667:C:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PP2": "supporting",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -7,
+      "transcript": "NM_172107.4",
+      "gene": "KCNQ2"
+    },
+    "chr3:15458206:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_005677.4",
+      "gene": "COLQ"
+    },
+    "chr17:72122814:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_000346.4",
+      "gene": "SOX9"
+    },
+    "chr16:50710911:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_001370466.1",
+      "gene": "NOD2"
+    },
+    "chr11:68050224:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_006019.4",
+      "gene": "TCIRG1"
+    },
+    "chr10:102831558:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_000102.4",
+      "gene": "CYP17A1"
+    },
+    "chr12:106454636:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "PP2": "supporting",
+        "BP6": "strong"
+      },
+      "score": -11,
+      "transcript": "NM_018082.6",
+      "gene": "POLR3B"
+    },
+    "chr11:64804546:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_001370259.2",
+      "gene": "MEN1"
+    },
+    "chr2:165761944:C:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_004482.4",
+      "gene": "GALNT3"
+    },
+    "chr5:71649180:G:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_022132.5",
+      "gene": "MCCC2"
+    },
+    "chr19:42287642:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_001386298.1",
+      "gene": "CIC"
+    },
+    "chr17:56594326:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_005450.6",
+      "gene": "NOG"
+    },
+    "chr13:20143138:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_021954.4",
+      "gene": "GJA3"
+    },
+    "chr2:31533665:T:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_000348.4",
+      "gene": "SRD5A2"
+    },
+    "chr7:2543273:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_152743.4",
+      "gene": "BRAT1"
+    },
+    "chr12:21537061:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_021957.4",
+      "gene": "GYS2"
+    },
+    "chr22:50077414:C:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_015166.4",
+      "gene": "MLC1"
+    },
+    "chr8:143919775:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_201384.3",
+      "gene": "PLEC"
+    },
+    "chr7:103303907:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_004279.3",
+      "gene": "PMPCB"
+    },
+    "chr4:174508699:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_000860.6",
+      "gene": "HPGD"
+    },
+    "chr15:43043376:G:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_174916.3",
+      "gene": "UBR1"
+    },
+    "chr8:144085313:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_003801.4",
+      "gene": "GPAA1"
+    },
+    "chr5:177607477:A:G": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_007255.3",
+      "gene": "B4GALT7"
+    },
+    "chr1:11834367:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS3": "strong",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_001286.5",
+      "gene": "CLCN6"
+    },
+    "chr12:23575765:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PM2": "supporting",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -7,
+      "transcript": "NM_006940.6",
+      "gene": "SOX5"
+    },
+    "chr6:158113455:A:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_032861.4",
+      "gene": "SERAC1"
+    },
+    "chr2:44942853:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 17,
+      "transcript": "NM_005413.4",
+      "gene": "SIX3"
+    },
+    "chr3:101291491:T:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_016247.4",
+      "gene": "IMPG2"
+    },
+    "chr5:139478334:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_198282.4",
+      "gene": "STING1"
+    },
+    "chr2:165749840:A:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS1": "strong",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_004482.4",
+      "gene": "GALNT3"
+    },
+    "chr10:49625561:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_020549.5",
+      "gene": "CHAT"
+    },
+    "chr15:55205697:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_183235.3",
+      "gene": "RAB27A"
+    },
+    "chr2:44942162:G:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_005413.4",
+      "gene": "SIX3"
+    },
+    "chr1:36088918:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PM2": "supporting",
+        "BP4": "strong",
+        "BP6": "strong"
+      },
+      "score": -7,
+      "transcript": "NM_017825.3",
+      "gene": "ADPRS"
+    },
+    "chr2:232486499:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_004826.4",
+      "gene": "ECEL1"
+    },
+    "chr1:116388756:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_000701.8",
+      "gene": "ATP1A1"
+    },
+    "chr4:177438806:G:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_000027.4",
+      "gene": "AGA"
+    },
+    "chr8:1780317:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_018941.4",
+      "gene": "CLN8"
+    },
+    "chr21:25891796:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM1": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_000484.4",
+      "gene": "APP"
+    },
+    "chr7:130384607:C:G": {
+      "status": "returned",
+      "prediction": "VUS",
+      "criteria": {
+        "PM2": "supporting",
+        "PP5": "strong"
+      },
+      "score": 5,
+      "transcript": "NM_001868.4",
+      "gene": "CPA1"
+    },
+    "chr16:29798644:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PM6": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 19,
+      "transcript": "NM_007317.3",
+      "gene": "KIF22"
+    },
+    "chr9:14801712:C:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_001379081.2",
+      "gene": "FREM1"
+    },
+    "chr8:125057574:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_014846.4",
+      "gene": "WASHC5"
+    },
+    "chr7:120788677:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_012338.4",
+      "gene": "TSPAN12"
+    },
+    "chr3:3147509:T:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_182916.3",
+      "gene": "TRNT1"
+    },
+    "chr3:14158344:C:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_004628.5",
+      "gene": "XPC"
+    },
+    "chr8:1780391:C:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_018941.4",
+      "gene": "CLN8"
+    },
+    "chr11:72293605:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_001258392.3",
+      "gene": "CLPB"
+    },
+    "chr16:67436768:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_000196.4",
+      "gene": "HSD11B2"
+    },
+    "chr19:856000:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PM6": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 18,
+      "transcript": "NM_001972.4",
+      "gene": "ELANE"
+    },
+    "chr16:75479447:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_021615.5",
+      "gene": "CHST6"
+    },
+    "chr6:31862088:C:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "PP3": "supporting",
+        "BP6": "strong"
+      },
+      "score": -11,
+      "transcript": "NM_000434.4",
+      "gene": "NEU1"
+    },
+    "chr9:27212710:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_000459.5",
+      "gene": "TEK"
+    },
+    "chr6:31860081:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_000434.4",
+      "gene": "NEU1"
+    },
+    "chr11:61341502:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_015533.4",
+      "gene": "TKFC"
+    },
+    "chr3:129530983:G:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM1": "moderate",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_000539.3",
+      "gene": "RHO"
+    },
+    "chr20:5314335:G:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS3": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_144773.4",
+      "gene": "PROKR2"
+    },
+    "chr15:31050504:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_001252024.2",
+      "gene": "TRPM1"
+    },
+    "chr21:36936723:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_001352514.2",
+      "gene": "HLCS"
+    },
+    "chr11:57606486:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -2,
+      "transcript": "NM_000062.3",
+      "gene": "SERPING1"
+    },
+    "chr6:42975017:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "moderate",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_000287.4",
+      "gene": "PEX6"
+    },
+    "chr18:13884686:A:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_000529.2",
+      "gene": "MC2R"
+    },
+    "chr2:88452388:C:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_001135649.3",
+      "gene": "FOXI3"
+    },
+    "chr1:111776180:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PM2": "moderate",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_001378969.1",
+      "gene": "KCND3"
+    },
+    "chr9:94606867:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_000507.4",
+      "gene": "FBP1"
+    },
+    "chr16:13944802:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "strong",
+        "BP6": "strong"
+      },
+      "score": -16,
+      "transcript": "NM_005236.3",
+      "gene": "ERCC4"
+    },
+    "chr7:130382136:C:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_001868.4",
+      "gene": "CPA1"
+    },
+    "chr10:125773885:C:T": {
+      "status": "returned",
+      "prediction": "VUS",
+      "criteria": {
+        "PP5": "strong",
+        "BP4": "supporting"
+      },
+      "score": 3,
+      "transcript": "NM_147191.1",
+      "gene": "MMP21"
+    },
+    "chr7:128400160:A:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS1": "strong",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_000883.4",
+      "gene": "IMPDH1"
+    },
+    "chr13:72917115:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_006346.4",
+      "gene": "PIBF1"
+    },
+    "chr13:20142394:G:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_021954.4",
+      "gene": "GJA3"
+    },
+    "chr9:132328143:A:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_015046.7",
+      "gene": "SETX"
+    },
+    "chr2:55683819:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_033109.5",
+      "gene": "PNPT1"
+    },
+    "chr5:149981314:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_000112.4",
+      "gene": "SLC26A2"
+    },
+    "chr12:52491649:G:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_005554.4",
+      "gene": "KRT6A"
+    },
+    "chr17:75235641:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_024844.5",
+      "gene": "NUP85"
+    },
+    "chr7:139161018:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_024926.4",
+      "gene": "IFT56"
+    },
+    "chr9:34514436:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "supporting",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_012144.4",
+      "gene": "DNAI1"
+    },
+    "chr19:45363887:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_000400.4",
+      "gene": "ERCC2"
+    },
+    "chr8:125083129:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_014846.4",
+      "gene": "WASHC5"
+    },
+    "chr6:30925350:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_020442.6",
+      "gene": "VARS2"
+    },
+    "chr6:112061120:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_198239.2",
+      "gene": "CCN6"
+    },
+    "chr2:224503717:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_003590.5",
+      "gene": "CUL3"
+    },
+    "chr6:151430154:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PM6": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_017909.4",
+      "gene": "RMND1"
+    },
+    "chr2:46380276:T:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_001430.5",
+      "gene": "EPAS1"
+    },
+    "chr3:180661868:T:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_181426.2",
+      "gene": "CCDC39"
+    },
+    "chr11:45915716:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_004813.4",
+      "gene": "PEX16"
+    },
+    "chr1:172665999:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_000639.3",
+      "gene": "FASLG"
+    },
+    "chr16:29799706:T:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_007317.3",
+      "gene": "KIF22"
+    },
+    "chr19:35720390:A:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_014727.3",
+      "gene": "KMT2B"
+    },
+    "chr4:150844707:G:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "moderate",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_001364905.1",
+      "gene": "LRBA"
+    },
+    "chr3:48579241:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_000094.4",
+      "gene": "COL7A1"
+    },
+    "chr3:9442156:A:G": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_001080517.3",
+      "gene": "SETD5"
+    },
+    "chr16:16154934:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PP3": "supporting",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -7,
+      "transcript": "NM_001171.6",
+      "gene": "ABCC6"
+    },
+    "chr5:174729222:C:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_002449.5",
+      "gene": "MSX2"
+    },
+    "chr1:52385936:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_004153.4",
+      "gene": "ORC1"
+    },
+    "chr5:177398246:G:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_003052.5",
+      "gene": "SLC34A1"
+    },
+    "chr2:215045888:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_173076.3",
+      "gene": "ABCA12"
+    },
+    "chr19:4048153:C:T": {
+      "status": "returned",
+      "prediction": "VUS",
+      "criteria": {
+        "PS2": "supporting",
+        "PM2": "moderate",
+        "PP5": "strong",
+        "BP4": "moderate"
+      },
+      "score": 5,
+      "transcript": "NM_015898.4",
+      "gene": "ZBTB7A"
+    },
+    "chr2:73847476:G:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_213622.4",
+      "gene": "STAMBP"
+    },
+    "chr3:10359892:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_001001331.4",
+      "gene": "ATP2B2"
+    },
+    "chr17:50592063:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 15,
+      "transcript": "NM_018896.5",
+      "gene": "CACNA1G"
+    },
+    "chr4:174492077:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_000860.6",
+      "gene": "HPGD"
+    },
+    "chr3:149209336:A:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_000096.4",
+      "gene": "CP"
+    },
+    "chr16:53656522:T:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_015272.5",
+      "gene": "RPGRIP1L"
+    },
+    "chr15:55327576:G:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_004855.5",
+      "gene": "PIGB"
+    },
+    "chr2:73844839:A:G": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_213622.4",
+      "gene": "STAMBP"
+    },
+    "chr15:65003222:T:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -5,
+      "transcript": "NM_139242.4",
+      "gene": "MTFMT"
+    },
+    "chr16:75640263:G:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "moderate",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_005548.3",
+      "gene": "KARS1"
+    },
+    "chr3:4362236:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 17,
+      "transcript": "NM_182760.4",
+      "gene": "SUMF1"
+    },
+    "chr17:45983657:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_001377265.1",
+      "gene": "MAPT"
+    },
+    "chr10:49622109:C:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_020549.5",
+      "gene": "CHAT"
+    },
+    "chr4:88074889:T:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 9,
+      "transcript": "NM_000297.4",
+      "gene": "PKD2"
+    },
+    "chr11:57614474:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_000062.3",
+      "gene": "SERPING1"
+    },
+    "chr14:77327990:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PS3": "strong",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_145870.3",
+      "gene": "GSTZ1"
+    },
+    "chr9:95456305:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS1": "strong",
+        "PM1": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_000264.5",
+      "gene": "PTCH1"
+    },
+    "chr9:97689545:A:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 17,
+      "transcript": "NM_000380.4",
+      "gene": "XPA"
+    },
+    "chr6:135438435:T:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_001134831.2",
+      "gene": "AHI1"
+    },
+    "chr20:40688663:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_005461.5",
+      "gene": "MAFB"
+    },
+    "chr3:128481833:A:C": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_032638.5",
+      "gene": "GATA2"
+    },
+    "chr20:63444762:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PM6": "supporting",
+        "PP1": "supporting",
+        "PP2": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 20,
+      "transcript": "NM_172107.4",
+      "gene": "KCNQ2"
+    },
+    "chr18:13885298:C:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_000529.2",
+      "gene": "MC2R"
+    },
+    "chr20:49374343:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_004975.4",
+      "gene": "KCNB1"
+    },
+    "chr6:135411388:G:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_001134831.2",
+      "gene": "AHI1"
+    },
+    "chr1:45508833:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_015506.3",
+      "gene": "MMACHC"
+    },
+    "chr18:46086419:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_004046.6",
+      "gene": "ATP5F1A"
+    },
+    "chr8:143213308:T:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "strong",
+        "BP6": "strong"
+      },
+      "score": -16,
+      "transcript": "NM_178172.6",
+      "gene": "GPIHBP1"
+    },
+    "chr7:139181151:G:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_024926.4",
+      "gene": "IFT56"
+    },
+    "chr15:55340746:T:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_004855.5",
+      "gene": "PIGB"
+    },
+    "chr6:39916132:A:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -5,
+      "transcript": "NM_001358530.2",
+      "gene": "MOCS1"
+    },
+    "chr12:13563187:T:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -5,
+      "transcript": "NM_000834.5",
+      "gene": "GRIN2B"
+    },
+    "chr12:2653847:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_000719.7",
+      "gene": "CACNA1C"
+    },
+    "chr1:147908613:A:G": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PP3": "moderate",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_005267.5",
+      "gene": "GJA8"
+    },
+    "chr17:75225351:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_024844.5",
+      "gene": "NUP85"
+    },
+    "chr9:137236154:A:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_001177316.2",
+      "gene": "SLC34A3"
+    },
+    "chr19:10986338:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_003072.5",
+      "gene": "SMARCA4"
+    },
+    "chr16:5082630:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_019109.5",
+      "gene": "ALG1"
+    },
+    "chr10:94306584:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_016341.4",
+      "gene": "PLCE1"
+    },
+    "chr6:36307681:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_001374623.1",
+      "gene": "PNPLA1"
+    },
+    "chr16:89101315:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 6,
+      "transcript": "NM_001243279.3",
+      "gene": "ACSF3"
+    },
+    "chr4:118723570:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_014822.4",
+      "gene": "SEC24D"
+    },
+    "chr7:92214677:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_194454.3",
+      "gene": "KRIT1"
+    },
+    "chr14:94378528:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_000295.5",
+      "gene": "SERPINA1"
+    },
+    "chr1:63648630:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_002633.3",
+      "gene": "PGM1"
+    },
+    "chr6:30918851:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 14,
+      "transcript": "NM_020442.6",
+      "gene": "VARS2"
+    },
+    "chr7:120815787:A:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_012338.4",
+      "gene": "TSPAN12"
+    },
+    "chr7:92241020:T:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -5,
+      "transcript": "NM_019004.2",
+      "gene": "ANKIB1"
+    },
+    "chr5:138391110:A:G": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "moderate"
+      },
+      "score": -6,
+      "transcript": "NM_016604.4",
+      "gene": "KDM3B"
+    },
+    "chr9:128222854:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM6": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_004408.4",
+      "gene": "DNM1"
+    },
+    "chr13:48452997:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "supporting",
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_000321.3",
+      "gene": "RB1"
+    },
+    "chr9:34506740:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PM1": "moderate",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_012144.4",
+      "gene": "DNAI1"
+    },
+    "chr19:42290626:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_001386298.1",
+      "gene": "CIC"
+    },
+    "chr9:137108556:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_016219.5",
+      "gene": "MAN1B1"
+    },
+    "chr1:12256336:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_015378.4",
+      "gene": "VPS13D"
+    },
+    "chr10:68431926:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_001080449.3",
+      "gene": "DNA2"
+    },
+    "chr9:69046445:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_000144.5",
+      "gene": "FXN"
+    },
+    "chr3:180619294:G:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_181426.2",
+      "gene": "CCDC39"
+    },
+    "chr14:74292774:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_005050.4",
+      "gene": "ABCD4"
+    },
+    "chr16:1790892:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_004970.3",
+      "gene": "IGFALS"
+    },
+    "chr11:67490383:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_003977.4",
+      "gene": "AIP"
+    },
+    "chr9:94610016:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PM2": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_000507.4",
+      "gene": "FBP1"
+    },
+    "chr2:32128430:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_014946.4",
+      "gene": "SPAST"
+    },
+    "chr12:109783656:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_021625.5",
+      "gene": "TRPV4"
+    },
+    "chr2:232483155:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_004826.4",
+      "gene": "ECEL1"
+    },
+    "chr7:151564146:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PM6": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 13,
+      "transcript": "NM_016203.4",
+      "gene": "PRKAG2"
+    },
+    "chr18:57605919:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_004539.4",
+      "gene": "NARS1"
+    },
+    "chr16:13947661:C:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_005236.3",
+      "gene": "ERCC4"
+    },
+    "chr2:189562125:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_014585.6",
+      "gene": "SLC40A1"
+    },
+    "chr6:31779714:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_006295.3",
+      "gene": "VARS1"
+    },
+    "chr16:46674329:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_018206.6",
+      "gene": "VPS35"
+    },
+    "chr11:61962853:C:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_004183.4",
+      "gene": "BEST1"
+    },
+    "chr9:133426246:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_139027.6",
+      "gene": "ADAMTS13"
+    },
+    "chr11:67490352:C:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_003977.4",
+      "gene": "AIP"
+    },
+    "chr2:29225535:A:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PP3": "supporting",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -7,
+      "transcript": "NM_004304.5",
+      "gene": "ALK"
+    },
+    "chr3:10346081:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_001001331.4",
+      "gene": "ATP2B2"
+    },
+    "chr10:93655782:T:C": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_006204.4",
+      "gene": "PDE6C"
+    },
+    "chr1:12456080:C:T": {
+      "status": "returned",
+      "prediction": "VUS",
+      "criteria": {
+        "PM2": "moderate",
+        "PP5": "strong",
+        "BP4": "supporting"
+      },
+      "score": 5,
+      "transcript": "NM_015378.4",
+      "gene": "VPS13D"
+    },
+    "chr1:119419576:G:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "BP6": "strong"
+      },
+      "score": -1,
+      "transcript": "NM_000198.4",
+      "gene": "HSD3B2"
+    },
+    "chr6:42969797:C:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP3": "supporting",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_000287.4",
+      "gene": "PEX6"
+    },
+    "chr15:48207925:G:T": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -5,
+      "transcript": "NM_000338.3",
+      "gene": "SLC12A1"
+    },
+    "chr4:139386216:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_057175.5",
+      "gene": "NAA15"
+    },
+    "chr1:33021449:T:A": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_001625.4",
+      "gene": "AK2"
+    },
+    "chr16:16169667:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS1": "very_strong",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 16,
+      "transcript": "NM_001171.6",
+      "gene": "ABCC6"
+    },
+    "chr6:43520406:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_203290.4",
+      "gene": "POLR1C"
+    },
+    "chr1:11790819:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_005957.5",
+      "gene": "MTHFR"
+    },
+    "chr5:149981550:T:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_000112.4",
+      "gene": "SLC26A2"
+    },
+    "chr2:215111630:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 8,
+      "transcript": "NM_173076.3",
+      "gene": "ABCA12"
+    },
+    "chr9:137096361:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_016219.5",
+      "gene": "MAN1B1"
+    },
+    "chr2:31580636:G:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "strong",
+        "BP6": "strong"
+      },
+      "score": -16,
+      "transcript": "NM_000348.4",
+      "gene": "SRD5A2"
+    },
+    "chr4:158680524:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_004453.4",
+      "gene": "ETFDH"
+    },
+    "chr10:122488926:G:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 18,
+      "transcript": "NM_002775.5",
+      "gene": "HTRA1"
+    },
+    "chr13:113118845:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "PS3": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_019616.4",
+      "gene": "F7"
+    },
+    "chr14:104712542:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_022489.4",
+      "gene": "INF2"
+    },
+    "chr19:1495299:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_138393.4",
+      "gene": "REEP6"
+    },
+    "chr16:53602096:T:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -6,
+      "transcript": "NM_015272.5",
+      "gene": "RPGRIP1L"
+    },
+    "chr1:33013377:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_001625.4",
+      "gene": "AK2"
+    },
+    "chr14:105145832:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_002226.5",
+      "gene": "JAG2"
+    },
+    "chr1:11802980:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP5": "strong",
+        "BP4": "supporting"
+      },
+      "score": 12,
+      "transcript": "NM_005957.5",
+      "gene": "MTHFR"
+    },
+    "chr5:75399383:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_001379029.1",
+      "gene": "CERT1"
+    },
+    "chr12:93678904:A:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -5,
+      "transcript": "NM_003805.5",
+      "gene": "CRADD"
+    },
+    "chr22:50074296:C:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS1": "very_strong",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 18,
+      "transcript": "NM_015166.4",
+      "gene": "MLC1"
+    },
+    "chr10:110781780:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_001134363.3",
+      "gene": "RBM20"
+    },
+    "chr2:210591913:A:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_001875.5",
+      "gene": "CPS1"
+    },
+    "chr12:115975207:C:T": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "moderate",
+        "PP3": "moderate",
+        "PP5": "moderate"
+      },
+      "score": 6,
+      "transcript": "NM_015335.5",
+      "gene": "MED13L"
+    },
+    "chr21:36936474:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_001352514.2",
+      "gene": "HLCS"
+    },
+    "chr10:102918593:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_017649.5",
+      "gene": "CNNM2"
+    },
+    "chr3:123352464:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PM5": "moderate",
+        "PP1": "supporting",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 19,
+      "transcript": "NM_183357.3",
+      "gene": "ADCY5"
+    },
+    "chr18:22171206:C:G": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_005257.6",
+      "gene": "GATA6"
+    },
+    "chr17:7907627:G:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM2": "supporting",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -4,
+      "transcript": "NM_001005273.3",
+      "gene": "CHD3"
+    },
+    "chr13:72908550:A:G": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS3": "strong",
+        "PS4": "supporting",
+        "PM2": "moderate",
+        "PP1": "supporting",
+        "PP5": "strong"
+      },
+      "score": 12,
+      "transcript": "NM_006346.4",
+      "gene": "PIBF1"
+    },
+    "chr5:38496402:G:A": {
+      "status": "returned",
+      "prediction": "LP",
+      "criteria": {
+        "PM2": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 7,
+      "transcript": "NM_001127671.2",
+      "gene": "LIFR"
+    },
+    "chr5:174729165:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -13,
+      "transcript": "NM_002449.5",
+      "gene": "MSX2"
+    },
+    "chr18:28013808:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_001792.5",
+      "gene": "CDH2"
+    },
+    "chr8:24955510:G:C": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PM1": "moderate",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -3,
+      "transcript": "NM_006158.5",
+      "gene": "NEFL"
+    },
+    "chr1:111981858:C:T": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PM2": "moderate",
+        "PP3": "strong",
+        "PP5": "strong"
+      },
+      "score": 11,
+      "transcript": "NM_001378969.1",
+      "gene": "KCND3"
+    },
+    "chr1:44941521:C:G": {
+      "status": "returned",
+      "prediction": "LB",
+      "criteria": {
+        "PP3": "supporting",
+        "BP6": "strong"
+      },
+      "score": -3,
+      "transcript": "NM_020365.5",
+      "gene": "EIF2B3"
+    },
+    "chr1:40074145:C:G": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_000310.4",
+      "gene": "PPT1"
+    },
+    "chr10:72008191:G:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_004273.5",
+      "gene": "CHST3"
+    },
+    "chr3:149182034:T:C": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_000096.4",
+      "gene": "CP"
+    },
+    "chr15:77035834:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -10,
+      "transcript": "NM_003978.5",
+      "gene": "PSTPIP1"
+    },
+    "chr12:13611847:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PS2": "supporting",
+        "PS4": "supporting",
+        "PM1": "moderate",
+        "PM2": "moderate",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_000834.5",
+      "gene": "GRIN2B"
+    },
+    "chr16:88842751:G:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BA1": "standalone",
+        "BP6": "strong"
+      },
+      "score": -12,
+      "transcript": "NM_000512.5",
+      "gene": "GALNS"
+    },
+    "chr10:72007788:G:A": {
+      "status": "returned",
+      "prediction": "P",
+      "criteria": {
+        "PM1": "moderate",
+        "PM2": "supporting",
+        "PP1": "supporting",
+        "PP3": "moderate",
+        "PP5": "strong"
+      },
+      "score": 10,
+      "transcript": "NM_004273.5",
+      "gene": "CHST3"
+    },
+    "chr3:24190289:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "PP2": "supporting",
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -8,
+      "transcript": "NM_001354712.2",
+      "gene": "THRB"
+    },
+    "chr16:23535266:C:T": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS1": "strong",
+        "BS2": "strong",
+        "BP4": "moderate",
+        "BP6": "strong"
+      },
+      "score": -14,
+      "transcript": "NM_001083614.2",
+      "gene": "EARS2"
+    },
+    "chr21:26021879:T:A": {
+      "status": "returned",
+      "prediction": "B",
+      "criteria": {
+        "BS2": "strong",
+        "BP4": "supporting",
+        "BP6": "strong"
+      },
+      "score": -9,
+      "transcript": "NM_000484.4",
+      "gene": "APP"
+    }
+  },
+  "meta": {
+    "url": "https://api.genebe.net/cloud/api-public/v1/variants?genome=hg38&useEnsembl=false",
+    "batches": [
+      [
+        "2026-12-16T09:54:04.409092+00:00",
+        "72a28797e91c1f03269e1c872bd4a262e1b19045bf4714f9c627c84b0f7b89ba"
+      ],
+      [
+        "2026-12-16T09:54:05.687801+00:00",
+        "8a8a258b86fc08b2b12327711503773ff2d2952698dd722f4f6adaa33d4e4957"
+      ],
+      [
+        "2026-12-16T09:54:06.280180+00:00",
+        "e4e4963ecf1fce576940f555a8a97a89f6903025608f7d12b55141712e5ec10d"
+      ]
+    ]
+  }
+}
