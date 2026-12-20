@@ -79,10 +79,37 @@ def score(db):
     return result
 
 
+def signals(row, category):
+    fields = (
+        "gene disease mode transcript effect protein priority weights "
+        "tie score status"
+    )
+    detail = {k: row.get(k) for k in fields.split()}
+    obs = row["observations"]
+    ann = row.get("annotation") or {}
+    return dict(
+        detail, category=category, gnomad_pass=bool(obs.get("gnomad")),
+        alpha_available=any(
+            v is not None for v in (obs.get("alpha"), ann.get("alphamissense"))
+        ),
+        spliceai_available=ann.get("spliceai") is not None,
+        revel_available=ann.get("revel") is not None,
+        criteria={
+            r["code"]: r["strength"] for r in row["criteria"]
+            if r["status"] == "applied"
+        },
+    )
+
+
 def details(db, directory, calls):
-    info = {}
-    for key, category in db.execute("SELECT allele,category FROM candidates"):
+    info, selected = {}, {}
+    sql = """SELECT allele,category,payload FROM candidates
+             ORDER BY category='primary' DESC,priority DESC,tie DESC,
+             COALESCE(base,0) DESC,gene,disease,mode"""
+    for key, category, payload in db.execute(sql):
         info.setdefault(key, set()).add(category)
+        if key not in selected:
+            selected[key] = signals(unpack(payload), category)
     path = directory / "research.sqlite"
     known = {}
     if path.exists():
@@ -92,7 +119,10 @@ def details(db, directory, calls):
                 k: bool(lookup.execute(sql, (k,)).fetchone()) for k in calls
             }
     return {
-        k: dict(clinvar=known.get(k), categories=sorted(info.get(k, [])))
+        k: dict(
+            clinvar=known.get(k), categories=sorted(info.get(k, [])),
+            selected=selected.get(k),
+        )
         for k in calls
     }
 
@@ -102,6 +132,7 @@ def provider_for(off, masked):
         def __init__(self, *args):
             super().__init__(*args)
             if off:
+                self.hide_frequency = True
                 self.population.lookup = lambda a: None
             if masked and self.db:
                 self.db.close()

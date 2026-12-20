@@ -273,6 +273,8 @@ class Population:
 
 
 def annotation(site):
+    if site and site.get("no_pass"):
+        return {"population_source": site["source"]}
     if not site or not site["group_an"] or not site["group"]:
         return {}
     row = {

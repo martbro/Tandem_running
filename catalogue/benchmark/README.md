@@ -8,6 +8,14 @@ champs GRCh38 de chaque allèle public, sans classe, contexte ni génotype.
 Ne jamais envoyer de données du laboratoire. Consulter les conditions
 d’accès de [GeneBe](https://genebe.net/api) avant des séries volumineuses.
 
+## Tandem 0.18.0
+
+[Bilan SSD 0.17 et essai ciblé de couverture PM2](audit-0.18.md).
+Le fichier `bilan.json` permet de comparer les neuf gènes initiaux
+(`panel_017`) et les seize gènes actuels (`panel_genes`). Le champ
+`missed_targets` précise la meilleure hypothèse principale ou, à défaut,
+une hypothèse hors classement, les critères et les indices de tri.
+
 ## Tandem 0.17.0
 
 [Bilan SSD 0.16 et essai ciblé des règles 0.17](audit-0.17.md).

@@ -5,6 +5,7 @@ import zlib
 from collections import Counter
 from contextlib import closing
 
+from .panel_coverage import panel_input
 from .exome_data import Research, default_folder
 from .exome_effects import reports
 from .exome_frequency import frequency_note
@@ -102,7 +103,8 @@ def prepare_item(engine, resources, item, options, stats):
         stats["quality_flags"] += 1
     splice = splice_scores(resources.splice, a, line)
     alpha = alpha_provider(engine, resources, a)
-    results = list(reports(engine, a, line, csq, site, splice, hide, alpha))
+    panel = panel_input(resources.population, a, site, hide)
+    results = list(reports(engine, a, line, csq, panel, splice, hide, alpha))
     if not results:
         stats["unprojected"] += 1
         results = [dict(

@@ -40,7 +40,14 @@ def subset(refs, calls):
     )
 
 
+LEGACY = set("RUNX1 PAH GAA ACADVL IDUA HNF1A HNF4A GCK MYOC".split())
+
+
 def compare(refs, after):
     calls = {r["key"]: scoped(r, after["calls"][r["key"]]) for r in refs}
     subset_refs = [r for r in refs if r["gene"] in policies()]
-    return dict(all=subset(refs, calls), panel_genes=subset(subset_refs, calls))
+    legacy = [r for r in refs if r["gene"] in LEGACY]
+    return dict(
+        all=subset(refs, calls), panel_genes=subset(subset_refs, calls),
+        panel_017=subset(legacy, calls),
+    )

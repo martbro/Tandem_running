@@ -29,7 +29,19 @@ def limits(rows):
     )
 
 
-def audit(folder):
+def missed_case(row, details):
+    data = details.get(row["allele"], {})
+    return dict(
+        allele=row["allele"], gene=row["gene"], rank=row["A"] or None,
+        reason=outcome(row), background=row["fond"],
+        bounds=[row["A_min"], row["A_max"]] if row["A"] else None,
+        clinvar=data.get("clinvar"), selected=data.get("selected"),
+    )
+
+
+def audit(folder, snapshot=None):
+    logs = (snapshot or {}).get("meta", {}).get("logs", {})
+    details = logs.get("spikes", {}).get("details", {})
     with (folder / "rangs.tsv").open(encoding="utf-8-sig", newline="") as src:
         rows = list(csv.DictReader(src, delimiter="\t"))
     cases = [r for r in rows if r["reference"] == "P/LP"]
@@ -42,8 +54,7 @@ def audit(folder):
     tsv(folder / "manques.tsv", fields + " motif", missed)
     result = {"P/LP": limits(cases)}
     result["missed_targets"] = [
-        dict(allele=r["allele"], gene=r["gene"], rank=r["A"] or None,
-             reason=outcome(r), background=r["fond"])
+        missed_case(r, details)
         for r in cases if outcome(r) != "retenu"
     ]
     if controls:
