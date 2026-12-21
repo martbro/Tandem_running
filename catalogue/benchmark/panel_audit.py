@@ -71,6 +71,9 @@ def loss_audit(refs, calls):
         call = calls[ref["key"]]
         counts = groups.setdefault(consequence(call), Counter())
         counts["n"] += 1
+        if state := call.get("splice_state"):
+            counts["model_available"] += 1
+            counts["splice_" + state] += 1
         label = ref.get("met", {}).get("PVS1")
         strength = (call.get("criteria") or {}).get("PVS1")
         proposed = (call.get("panel_suspended") or {}).get("PVS1")

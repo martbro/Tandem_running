@@ -1,0 +1,190 @@
+{
+  "0.19.0": {
+    "before_panel_guard": {
+      "against_negative": 1,
+      "applied": 146,
+      "comparable": 145,
+      "expert": 694,
+      "recovered": 145,
+      "same_strength": 140,
+      "unknown_output": 27
+    },
+    "by_effect": {
+      "canonical": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 4,
+        "expert": 232,
+        "n": 238,
+        "recovered": 4,
+        "same_strength": 4,
+        "suspended": 0
+      },
+      "other": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 0,
+        "expert": 71,
+        "n": 3721,
+        "recovered": 0,
+        "same_strength": 0,
+        "suspended": 0
+      },
+      "start_lost": {
+        "against_negative": 0,
+        "against_negative_before": 1,
+        "applied": 9,
+        "expert": 24,
+        "n": 27,
+        "recovered": 9,
+        "same_strength": 9,
+        "suspended": 4
+      },
+      "stop_gained": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 127,
+        "expert": 340,
+        "n": 355,
+        "recovered": 127,
+        "same_strength": 127,
+        "suspended": 2
+      },
+      "unresolved": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 0,
+        "expert": 27,
+        "n": 659,
+        "recovered": 0,
+        "same_strength": 0,
+        "suspended": 0
+      }
+    },
+    "by_gene_applied": {
+      "ACADVL": 5,
+      "ADA": 4,
+      "CTLA4": 3,
+      "DCLRE1C": 4,
+      "GAA": 19,
+      "GAMT": 5,
+      "GUCY2D": 3,
+      "HNF1A": 13,
+      "HNF4A": 12,
+      "IDUA": 12,
+      "IL2RG": 6,
+      "ITGA2B": 13,
+      "ITGB3": 3,
+      "PAH": 23,
+      "RPE65": 10,
+      "RS1": 5
+    },
+    "n": 5000,
+    "retained": {
+      "applied": 140,
+      "comparable": 140,
+      "expert": 694,
+      "recovered": 140,
+      "same_strength": 140,
+      "unknown_output": 27
+    }
+  },
+  "0.20.0": {
+    "before_panel_guard": {
+      "against_negative": 1,
+      "applied": 169,
+      "comparable": 168,
+      "expert": 694,
+      "recovered": 168,
+      "same_strength": 162,
+      "unknown_output": 27
+    },
+    "by_effect": {
+      "canonical": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 20,
+        "expert": 232,
+        "model_available": 94,
+        "n": 238,
+        "recovered": 20,
+        "same_strength": 20,
+        "splice_GN120": 4,
+        "splice_boundary": 3,
+        "splice_gain": 36,
+        "splice_loss": 19,
+        "splice_panel": 7,
+        "splice_projected": 17,
+        "splice_site": 8,
+        "suspended": 1
+      },
+      "other": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 0,
+        "expert": 71,
+        "n": 3721,
+        "recovered": 0,
+        "same_strength": 0,
+        "suspended": 0
+      },
+      "start_lost": {
+        "against_negative": 0,
+        "against_negative_before": 1,
+        "applied": 15,
+        "expert": 24,
+        "n": 27,
+        "recovered": 15,
+        "same_strength": 15,
+        "suspended": 4
+      },
+      "stop_gained": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 127,
+        "expert": 340,
+        "n": 355,
+        "recovered": 127,
+        "same_strength": 127,
+        "suspended": 2
+      },
+      "unresolved": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 0,
+        "expert": 27,
+        "n": 659,
+        "recovered": 0,
+        "same_strength": 0,
+        "suspended": 0
+      }
+    },
+    "by_gene_applied": {
+      "ACADVL": 9,
+      "ADA": 4,
+      "CTLA4": 3,
+      "DCLRE1C": 4,
+      "GAA": 23,
+      "GAMT": 6,
+      "GUCY2D": 3,
+      "HNF1A": 15,
+      "HNF4A": 12,
+      "IDUA": 17,
+      "IL2RG": 6,
+      "ITGA2B": 13,
+      "ITGB3": 3,
+      "PAH": 29,
+      "RPE65": 10,
+      "RS1": 5
+    },
+    "n": 5000,
+    "retained": {
+      "applied": 162,
+      "comparable": 162,
+      "expert": 694,
+      "recovered": 162,
+      "same_strength": 162,
+      "unknown_output": 27
+    }
+  }
+}

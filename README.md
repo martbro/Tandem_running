@@ -15,7 +15,16 @@ Les rapports se consultent et se recalculent hors ligne.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
-La version **0.19.0** ajoute 13 profils partiels de perte de fonction.
+La version **0.20.0** ajoute un atlas hors ligne de 1 812 substitutions
+canoniques sur 11 gènes. Elle explique le saut d’exon envisagé, la force
+proposée pour PVS1 et les situations qui nécessitent une revue. Pour
+rejouer le test SSD, extraire le kit dans un dossier distinct et lancer
+`Comparer-indexes.cmd`. Les index existants sont réutilisés.
+
+[Épissage et exemple PAH](docs/exome.md#épissage-canonique-en-020) ·
+[Audit PVS1](catalogue/benchmark/audit-0.20.md)
+
+La version 0.19.0 ajoute 13 profils partiels de perte de fonction.
 Les rapports expliquent la position du codon stop, la prédiction de
 dégradation de l’ARN et les situations à examiner. Pour répéter le test
 sur les index existants, exécuter `Comparer-indexes.cmd`.

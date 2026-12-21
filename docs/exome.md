@@ -1,4 +1,4 @@
-# Prioriser un exome GRCh38 avec Tandem 0.19.0
+# Prioriser un exome GRCh38 avec Tandem 0.20.0
 
 **Usage de recherche.** La liste initiale organise la revue. Un rang bas ou
 une liste vide ne permettent pas d’écarter un diagnostic. Sur 91 paires de réplication,
@@ -351,6 +351,73 @@ l’allèle et au gène. Les scores déjà annotés ont priorité, puis viennent
 INFO/SpliceAI du cas et l’index. Pour le donneur +2T>C, c’est DS_DL qui
 renseigne la perte du donneur, même si une autre composante est plus élevée.
 
+### Épissage canonique en 0.20
+
+Le ZIP contient les mesures de 1 812 SNV GRCh38 sur 11 transcrits MANE
+Select. Les trois substitutions possibles en +1, +2, −1 et −2 de chaque
+intron sont couvertes, y compris les jonctions pour lesquelles aucun
+point n’est automatique. Les autres gènes et les variants non canoniques
+restent hors de cette extension. Aucune installation supplémentaire
+n’est nécessaire.
+
+Exemple à saisir hors connexion dans Tandem, `12-102852814-C-T` (PAH).
+Dans l’indication GN006@2.1, le variant correspond à
+`NM_000277.3:c.842+1G>A`. La perte minimale du donneur vaut 0,959 et le
+gain maximal voisin 0,009. Si l’exon 7 est sauté, le cadre change, un arrêt
+apparaît au codon 295 et le NMD est prédit. Tandem propose PVS1 très fort
+(8 points) pour revue. Vérifier le produit ARN, les autres transcrits et
+la possibilité de sauvetage avant toute conclusion clinique.
+
+**Comment lire la proposition**
+
+1. Le profil de perte de fonction, l’indication, la transmission et le
+   transcrit versionné doivent correspondre. La projection MANE locale
+   vérifie la référence et le motif GT ou AG sur le bon brin. Les
+   substitutions +2T>C, les donneurs GC dont celui de l’intron 8
+   d’ACADVL et les projections incompatibles restent en revue.
+2. Pour les sept nouveaux profils ci-dessous, le filtre expérimental
+   demande une probabilité moyenne du site natif ≥ 0,80 avant et ≤ 0,20
+   après substitution. Chacun des cinq modèles doit prédire une perte
+   ≥ 0,80 au site attendu et aucun gain ≥ 0,20 dans les 50 bases de
+   chaque côté. Ces seuils internes ne sont pas des recommandations
+   ClinGen. Un gain évoque un site concurrent sans prouver un sauvetage.
+3. Si SpliceAI est fourni, les quatre deltas AG, AL, DG et DL doivent
+   être complets, avec perte du bon type de site ≥ 0,80 et gains < 0,20.
+   Les scores VEP sont conservés séparément. La donnée OpenSpliceAI
+   n’alimente ni PP3 ni BP4. Elle ne démontre ni un saut d’exon ni
+   l’absence d’un site cryptique plus éloigné.
+4. Tandem simule le retrait de l’exon interne adjacent, entièrement
+   codant, en préservant les extrémités de la séquence codante. Il
+   recalcule les jonctions et recherche le premier arrêt en cas de
+   décalage. La force dépend de la conséquence projetée et du profil.
+   Les branches absentes du tableau restent à examiner.
+
+| Profil CSpec | Saut d’exon hypothétique retenu pour PVS1 |
+|---|---|
+| PAH GN006@2.1 | Très fort si décalage et NMD prédit. Fort en phase pour les exons 9 et 10. |
+| IDUA GN091@1.2 et ACADVL GN021@2.2 | Très fort si décalage, arrêt prématuré et NMD prédit. |
+| GAA GN010@2.0 | Décalage avec arrêt avant le codon 916 très fort, après 916 modéré si échappement, borne en revue. En phase, exons 8, 10 et 18 très fort, 6 et 9 fort, 17 et 19 modéré si perte < 10 %. |
+| HNF1A GN017@3.1 | Très fort si décalage pour les exons 2 à 6, 8 et 9, ou perte en phase > 10 % en exon 7. |
+| HNF4A GN085@4.0 | Très fort si décalage en exon 2, 3, 4 ou 6. Fort si perte en phase > 10 % en exon 5, 7, 8 ou 9. |
+| GCK GN086@3.1 | Très fort si décalage en exon 2, 3, 6 ou 7, ou perte en phase < 10 % pour les exons 4 et 5 (site de liaison) ou > 10 % pour 8 et 9. |
+
+L’atlas informe aussi la revue de GAMT, ITGA2B et ITGB3. Aucune force
+supplémentaire n’est attribuée dans ces trois profils. Pour GAMT, examiner
+notamment les sites de secours à ±20 nt avec SpliceAI selon GN026.
+RPE65 conserve sa règle GN120 décrite ci-dessous, indépendante de
+l’atlas. Les pertes d’initiateur bénéficient par ailleurs des branches
+HNF1A et IDUA (très fort) et GAMT (modéré).
+
+Dans le JSON, `splice_prediction` du critère PVS1 conserve le modèle,
+le transcrit, les probabilités moyennes, la perte minimale au site natif,
+le gain maximal, les quatre deltas et le motif de décision. En cas de
+désaccord avec un avis expert du même contexte, la proposition suspendue
+reste visible sans ses points. Un indice de tri exploratoire peut rester
+visible pour un saut incertain. Il est séparé du score ACMG.
+
+[Construction et provenance](../catalogue/exome/epissage.md) ·
+[Mesures et limites](../catalogue/benchmark/audit-0.20.md)
+
 ### PVS1 et dégradation de l’ARN en 0.19
 
 Pour chaque arrêt prématuré, lire la justification du critère et la colonne
@@ -399,8 +466,8 @@ Pour RPE65, Tandem vérifie le motif GT ou AG de référence sur le brin
 du transcrit et la position intronique ±1 ou ±2. Le changement +2T>C
 reste en revue. Si SpliceAI est fourni, la perte du site concerné doit
 atteindre 0,2. Un maximum isolé ne suffit pas. Le saut de l’exon demeure
-une hypothèse. Les autres profils ne transforment pas automatiquement
-un saut simulé en preuve PVS1.
+une hypothèse. Les nouveaux profils de la 0.20 sont détaillés
+dans la section précédente.
 
 Un signal d’épissage concurrent pour un non-sens, une réserve LOFTEE,
 un transcrit de secours fonctionnel signalé ou une discordance avec
@@ -813,7 +880,7 @@ dans `D:\Gnomad.exomes.v4.1.1`. Les fichiers sources restent en lecture seule.
    aucune de ces trois sources et ne transmet aucun variant.
 2. Hors connexion, lancer `Comparer-indexes.cmd`. Il contrôle les 24 index
    gnomAD existants dans `D:\Tandem\ressources` sans relire les VCF.
-3. Ouvrir `D:\Tandem\bench-019\bilan.html`. Le lanceur affiche le chemin
+3. Ouvrir `D:\Tandem\bench-020\bilan.html`. Le lanceur affiche le chemin
    utilisé si le dossier existait déjà. L’ancienne analyse est conservée.
 
 `Installer-ressources.cmd` lance `setup-ssd`. Le cache se trouve dans
@@ -843,7 +910,7 @@ par ancêtres HPO reste facultative et demande `index-hpo`.
    les index dans `D:\Tandem\ressources`. Une interruption de l’import permet
    une reprise par chromosome. Garder le SSD branché et éviter la mise en
    veille pendant les calculs.
-3. Ouvrir `D:\Tandem\bench-019\bilan.html`. Si le dossier existe déjà, le
+3. Ouvrir `D:\Tandem\bench-020\bilan.html`. Si le dossier existe déjà, le
    lanceur ajoute un suffixe et affiche le nouveau chemin en fin de calcul.
 
 Les index locaux ClinVar/HPO, AlphaMissense et SpliceAI restent facultatifs.

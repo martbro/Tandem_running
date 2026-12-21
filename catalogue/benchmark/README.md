@@ -8,6 +8,17 @@ champs GRCh38 de chaque allèle public, sans classe, contexte ni génotype.
 Ne jamais envoyer de données du laboratoire. Consulter les conditions
 d’accès de [GeneBe](https://genebe.net/api) avant des séries volumineuses.
 
+## Tandem 0.20.0
+
+[Bilan SSD 0.19 et mesures sur l’épissage](audit-0.20.md).
+Dans `series.clingen.audit.clingen.pvs1.canonical`, `model_available`
+compte les prédictions consultées. Les compteurs `splice_*` séparent les
+projections avant contrôle (`projected`), la règle antérieure (`GN120`),
+un problème de site (`site`), un autre site possible (`gain`), une perte
+incertaine (`loss`), les conflits (`conflict`), les limites de projection
+(`boundary`) et les autres branches à examiner (`panel`). Un compteur
+absent vaut zéro pour cette version.
+
 ## Tandem 0.19.0
 
 [Bilan SSD 0.18 et comparaison de PVS1](audit-0.19.md).

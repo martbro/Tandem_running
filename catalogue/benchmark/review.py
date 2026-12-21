@@ -174,7 +174,7 @@ def loss_table(groups):
     rows = [
         "<h3>PVS1 par conséquence dans l’indication de référence</h3>",
         "<table cellpadding=5><tr><th>Conséquence<th>Experts +"
-        "<th>Retrouvés<th>Même force<th>Suspensions",
+        "<th>Retrouvés<th>Même force<th>Suspensions<th>OpenSpliceAI",
     ]
     for key, label in labels.items():
         counts = groups.get(key)
@@ -183,5 +183,6 @@ def loss_table(groups):
                 f"<tr><td>{label}<td>{counts['expert']}"
                 f"<td>{counts['recovered']}<td>{counts['same_strength']}"
                 f"<td>{counts['suspended']}"
+                f"<td>{counts.get('model_available', '—')}"
             )
     return "".join(rows) + "</table>"

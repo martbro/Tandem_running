@@ -93,12 +93,13 @@ def skipped(meta, seq, start, size, ends):
     sequence = seq[:a] + seq[b:]
     remaining = ends[:exon - 1] + [e - length for e in ends[exon:]]
     for i in range(start + (a - start) // 3 * 3, len(sequence) - 2, 3):
-        codon = sequence[i:i + 3]
-        if set(codon) - set("ACGT"):
+        if set(codon := sequence[i:i + 3]) - set("ACGT"):
             return
         if codon in STOPS:
             skip.update(nmd_geometry(remaining, i, start))
             if i < start + size - 3:
+                skip["stop_residue"] = (i - start) // 3 + 1
+                skip["nmd_note"] = nmd_note(remaining, i, start, skip)
                 skip["protein_fraction_lost"] = 1 - (i - start) / (size - 3)
             return
 

@@ -12,6 +12,7 @@ from .common import allele, snapshot
 
 def decision(report):
     ctx = report["context"]
+    pvs = next((r for r in report["criteria"] if r["code"] == "PVS1"), {})
     applied = {
         r["code"]: r["strength"]
         for r in report["criteria"]
@@ -19,6 +20,7 @@ def decision(report):
     }
     return dict(
         prediction=report["classification"],
+        splice_state=pvs.get("splice_prediction", {}).get("state"),
         status=report["status"],
         provisional=report.get("provisional_classification"),
         criteria=applied,

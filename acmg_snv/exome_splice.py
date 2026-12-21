@@ -103,4 +103,5 @@ def apply(row, values):
             spliceai_source=source,
             spliceai_donor_loss=ds[3],
             spliceai_deltas=ds,
+            spliceai_complete=True,
         )
