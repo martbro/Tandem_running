@@ -8,6 +8,7 @@ from .exome_indicators import describe
 from .exome_predict import lookup as alpha_score
 from .exome_population import annotation
 from .exome_splice import lookup
+from .panel_coverage import panel_input
 
 
 def provenance(population, chrom, site):
@@ -32,7 +33,7 @@ def explain(report, origin):
     if origin["matched"]:
         text += " · Allèle PASS retrouvé. Éligibilité clinique à vérifier."
     else:
-        text += " · Aucun site PASS apparié. Absence non démontrée pour PM2."
+        text += " · Aucun site PASS apparié. Vérifier la justification PM2."
     report["alerts"].append(text)
     for sub in report.get("disease_reports", []):
         explain(sub, origin)
@@ -59,17 +60,16 @@ class InstalledClassifier(Classifier):
 
     def classify(self, variant, *args, **kwargs):
         data = self.installed
-        # The exome pipeline already resolved these fields for the call.
         if not data or any(k.startswith("local_") for k in kwargs):
             return super().classify(variant, *args, **kwargs)
         a = Allele(variant.chrom, variant.pos, variant.ref, variant.alt)
         site = None if self.without_population else data.population.lookup(a)
+        disabled = self.without_population
+        evidence = panel_input(data.population, a, site, disabled)
         result = super().classify(
-            variant,
-            *args,
-            **kwargs,
-            local_population=annotation(site),
-            local_site=site,
+            variant, *args, **kwargs,
+            local_population=annotation(evidence),
+            local_site=evidence,
             local_splice=lookup(data.splice, a, ""),
             local_alpha=alpha_provider(self, data, a),
         )

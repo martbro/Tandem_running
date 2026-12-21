@@ -1,4 +1,4 @@
-# Prioriser un exome GRCh38 avec Tandem 0.17.0
+# Prioriser un exome GRCh38 avec Tandem 0.18.0
 
 **Usage de recherche.** La liste initiale organise la revue. Un rang bas ou
 une liste vide ne permettent pas d’écarter un diagnostic. Sur 91 paires de réplication,
@@ -152,8 +152,8 @@ L’appariement est exact, y compris pour les indels. Le détail et le TSV
 distinguent AC/AN global, AC/AN du groupe de fréquence maximale, FAF95 et
 son propre groupe avec son AN, ainsi que le nombre d’homozygotes disponible.
 Les fréquences alimentent le tri. L’index seul n’établit ni l’admissibilité
-clinique d’un groupe ni un seuil propre à la maladie. Aucune absence n’active
-PM2. Les données cliniques déjà qualifiées restent prioritaires pour la
+clinique d’un groupe ni un seuil propre à la maladie. Une absence dans l’index
+ne suffit pas à activer PM2. Les données cliniques déjà qualifiées restent prioritaires pour la
 classification. L’ancien [index de mesures SNV et REVEL](precalcul-acmg.md)
 reste disponible pour les manifestes personnalisés.
 
@@ -239,13 +239,13 @@ et les preuves discordantes, notamment avant une conclusion fondée sur BS1.
 La validation du profil complet reste nécessaire. Les sources CSpec
 versionnées sont indiquées dans le détail des critères.
 
-### Fréquences par indication en 0.17
+### Fréquences par indication en 0.18
 
-Les profils partiels utilisent uniquement des sites PASS observés sur un
+Les profils partiels demandent un index vérifié pour le
 chromosome complet gnomAD exomes 4.1.1 GRCh38. Le moteur vérifie l’allèle,
 la référence, le gène, la maladie, la transmission, la version CSpec,
 le jeu de règles et son empreinte. Un profil de laboratoire est prioritaire.
-Une absence de ligne PASS ne déclenche jamais PM2. Les données des anciens
+L’absence de ligne PASS exige des contrôles supplémentaires. Les données des anciens
 index restent utilisables. Il suffit de relancer le benchmark.
 
 AF est AC/AN du groupe maximal. FAF est la fréquence filtrante maximale
@@ -255,7 +255,7 @@ la colonne BA1/BS1 s’appliquent dans cet ordre. BA1 est autonome, BS1 fort.
 
 | Gène | CSpec | MONDO | Mode | BA1 / BS1 | PM2 |
 |---|---|---|---|---|---|
-| RUNX1 | GN008@3.1 | 0011071 | AD | AF ≥ 0,0015 / ≥ 0,00015 | FAF ≤ 0,00005, revue 20× |
+| RUNX1 | GN008@3.1 | 0011071 | AD | AF ≥ 0,0015 / ≥ 0,00015 | FAF ≤ 0,00005, en revue |
 | PAH | GN006@2.1 | 0009861 | AR | AF ≥ 0,015 / ≥ 0,002 | AF < 0,0002 |
 | GAA | GN010@2.0 | 0009290 | AR | AF > 0,01 / > 0,005 | AF < 0,001, modéré |
 | ACADVL | GN021@2.2 | 0008723 | AR | AF ≥ 0,007 / ≥ 0,0035 | AF < 0,001 |
@@ -264,10 +264,22 @@ la colonne BA1/BS1 s’appliquent dans cet ordre. BA1 est autonome, BS1 fort.
 | HNF4A | GN085@4.0 | 0015967 | AD | FAF ≥ 0,0001 / ≥ 0,000033 | FAF ≤ 0,000003 |
 | GCK | GN086@3.1 | 0015967 | semi-dominant | FAF ≥ 0,0001 / ≥ 0,00004 | FAF ≤ 0,000003 |
 | MYOC | GN019@2.1 | 0005338 | AD | AF ≥ 0,01 / ≥ 0,001 | AF ≤ 0,0001 |
+| KCNQ1 | GN112@1.0 | 0100316 | AD | AF ≥ 0,004 / ≥ 0,0004 | AF < 0,00001 |
+| SERPINC1 | GN084@1.1 | 0013144 | AD | AF ≥ 0,002 / > 0,0002 | AF < 0,00002 |
+| RPE65 | GN120@1.0 | 0100368 | AR | FAF ≥ 0,008 / ≥ 0,0008 | FAF ≤ 0,0002 |
+| VHL | GN078@1.1 | 0008667 | AD | FAF ≥ 0,000156 / ≥ 0,0000156 | FAF ≤ 0,00000156 |
+| ABCA4 | GN164@1.0 | 0800406 | AR | AF > 0,163 / > 0,0163 | AF totale < 0,0001 |
+| SCN1A | GN067@2.0 | 0100135 | AD | AF > 0,0002 / > 0,000004 | AC total ≤ 1 |
+| DICER1 | GN024@1.5 | 0100216 | AD | AF > 0,003 / > 0,0003 | AF totale < 0,000005 et couverture |
 
-PM2 est d’appui sauf mention contraire. Pour RUNX1, BA1 et BS1 exigent
-AN ≥ 2 000 et AC ≥ 5. Le contrôle 20× manque dans les index de sites,
-donc la branche PM2 de RUNX1 reste en revue. Pour les autres profils,
+PM2 est d’appui sauf mention contraire. ABCA4 admet aussi BS1 d’appui
+si AF > 0,00163 et ≤ 0,0163. Pour BA1 et BS1, RUNX1, SCN1A et DICER1
+exigent AC ≥ 5 dans le groupe. Minimum de 2 000 allèles pour RUNX1,
+10 000 pour SCN1A. Pour DICER1, le logiciel limite PM2 observé à un seul
+allèle global, faute de détail par sous-population, et contrôle la couverture.
+Pour RUNX1 observé, le moteur indique le seuil et la couverture disponible
+mais laisse PM2 en revue. Les données de fréquence filtrante manquantes
+restent inconnues, même pour VHL. Pour les autres profils,
 Tandem impose AN > 2 000 par prudence. Les seuls groupes acceptés sont
 afr, amr, eas, nfe et sas. Cette sélection conservatrice et l’utilisation
 du maximum fourni par gnomAD ne reconstituent pas chaque sous-population.
@@ -284,6 +296,39 @@ l’indépendance des arguments. Une force différente de l’archive est signal
 dans la justification. Un rejet explicite ou une preuve bénigne face à une
 classification P/LP du même contexte suspend la proposition avant cotation.
 Les classifications restent soumises à la revue VCEP.
+
+### Vérifier PM2 en l’absence de correspondance PASS
+
+Pour **ABCA4, DICER1, MYOC, PAH, RUNX1, SCN1A et VHL**, le kit comprend
+un [atlas](../acmg_snv/data/pm2-coverage.json.gz) des segments codants
+MANE 1.5 et de dix bases de chaque côté. Le même contrôle s’applique
+aux SNV isolés et au traitement par exome. Parmi 26 160 positions,
+13 661 respectent les trois conditions techniques suivantes.
+
+- La position appartient aux régions d’appel Broad et UKB, avec au moins
+  1 300 000 allèles examinés selon la table gnomAD exomes 4.1.
+- Au moins 90 % des exomes atteignent 20× selon les profondeurs 4.0.
+- Le VCF des sites exomiques 4.1.1 ne contient aucune ligne à la
+  position. Même un autre allèle ou une ligne filtrée bloque la proposition.
+
+Ces seuils de qualité sont des choix conservateurs de Tandem. Les trois
+sources proviennent de versions distinctes. Elles documentent la position
+dans les exomes publiés et ne démontrent ni une absence dans les génomes
+ni une couverture suffisante de chaque population. Vérifier la comparabilité
+avec le cas étudié et les zones difficiles à séquencer.
+
+PM2 d’appui (+1) exige aussi le contexte ClinGen exact, une référence
+contrôlée et un chromosome complet 4.1.1. Un rejet explicite ou un avis
+B/LB sans PM2 retenu dans la même indication suspend la proposition.
+La justification indique les mesures. Le compteur PASS reste inchangé.
+Aucune fréquence n’est imputée. Les extraits et le témoin sans gnomAD
+ne permettent pas d’activer cette branche.
+
+Pour reconstruire l’atlas sur un poste connecté, depuis le dépôt source,
+lancer `python -m catalogue.exome.build_coverage`. Le [générateur](../catalogue/exome/build_coverage.py)
+lit des plages des fichiers gnomAD publics épinglés et de leurs index
+Tabix. Le moteur vérifie l’empreinte SHA-256 du contenu décompressé.
+Cette opération est inutile pour le kit distribué.
 
 ### Préparer l’épissage
 
@@ -711,7 +756,7 @@ dans `D:\Gnomad.exomes.v4.1.1`. Les fichiers sources restent en lecture seule.
    aucune de ces trois sources et ne transmet aucun variant.
 2. Hors connexion, lancer `Comparer-indexes.cmd`. Il contrôle les 24 index
    gnomAD existants dans `D:\Tandem\ressources` sans relire les VCF.
-3. Ouvrir `D:\Tandem\bench-017\bilan.html`. Le lanceur affiche le chemin
+3. Ouvrir `D:\Tandem\bench-018\bilan.html`. Le lanceur affiche le chemin
    utilisé si le dossier existait déjà. L’ancienne analyse est conservée.
 
 `Installer-ressources.cmd` lance `setup-ssd`. Le cache se trouve dans
@@ -741,7 +786,7 @@ par ancêtres HPO reste facultative et demande `index-hpo`.
    les index dans `D:\Tandem\ressources`. Une interruption de l’import permet
    une reprise par chromosome. Garder le SSD branché et éviter la mise en
    veille pendant les calculs.
-3. Ouvrir `D:\Tandem\bench-017\bilan.html`. Si le dossier existe déjà, le
+3. Ouvrir `D:\Tandem\bench-018\bilan.html`. Si le dossier existe déjà, le
    lanceur ajoute un suffixe et affiche le nouveau chemin en fin de calcul.
 
 Les index locaux ClinVar/HPO, AlphaMissense et SpliceAI restent facultatifs.

@@ -3,7 +3,7 @@ setlocal
 call "%~dp0Tandem.cmd" verifier
 if errorlevel 1 goto done
 set "data=D:\Tandem\ressources"
-set "out=D:\Tandem\bench-017"
+set "out=D:\Tandem\bench-018"
 if exist "%out%" set "out=%out%-%RANDOM%"
 call "%~dp0Tandem.cmd" benchmark-ssd --bench "%~dp0bench" ^
  --source "D:\Gnomad.exomes.v4.1.1" ^

@@ -101,7 +101,7 @@ def paired(refs, other, directory, stage, cache):
     comparison = report(stage / "genebe", refs, after, other)
     if isinstance(refs, list):
         return clinical(stage, refs, before, after, comparison, change)
-    audit = review.audit(stage / "genebe")
+    audit = review.audit(stage / "genebe", after)
     if not (directory / "research.sqlite").exists():
         return dict(change, audit=audit)
     return dict(change, audit=audit, masked=mask(
@@ -124,7 +124,7 @@ def mask(stage, refs, directory, cache, after):
     masked["meta"]["label"] = "Tandem avec gnomAD, ClinVar local masqué"
     save(stage / "masque.json", masked)
     report(stage / "masque", refs, masked, after)
-    return review.audit(stage / "masque")
+    return review.audit(stage / "masque", masked)
 
 
 def counts(data):

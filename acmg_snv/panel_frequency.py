@@ -1,4 +1,4 @@
-"""Partial, version-pinned CSpec rules for observed gnomAD exome SNVs."""
+"""Partial, version-pinned CSpec rules for local gnomAD exome SNVs."""
 
 import json
 import operator
@@ -10,6 +10,7 @@ from .exome_discordance import review
 from .exome_gnomad import LATEST, release
 from .exome_panel import panel_predictions
 from .expert_repo import expert_records
+from .panel_coverage import check, unobserved
 from .rule_results import number
 from .rule_prediction import splice_effect_predicted
 
@@ -66,8 +67,20 @@ def observations(site, spec):
     return values
 
 
-def compare(code, spec, site, values):
-    metric, op, limit, strength = spec["tests"][code]
+def totals(site, spec):
+    ac, an = site.get("ac"), site.get("an")
+    if type(ac) is not int or type(an) is not int:
+        return {}
+    if not 0 < ac <= an or an < spec["minimum_an"]:
+        return {}
+    if ac < site["group_ac"] or an < site["group_an"]:
+        return {}
+    detail = f"AC/AN global {ac}/{an}"
+    return {"AF_total": (Fraction(ac, an), detail), "AC_total": (ac, detail)}
+
+
+def threshold(test, spec, values):
+    metric, op, limit, strength = test
     if metric not in values:
         return None, f"{metric} ou groupe éligible indisponible."
     value, detail = values[metric]
@@ -77,17 +90,36 @@ def compare(code, spec, site, values):
     )
     if not OPS[op](value, Fraction(str(limit))):
         return False, reason + " Seuil non atteint."
-    if code != "PM2" and site["group_ac"] < spec["minimum_ac"]:
-        return None, reason + " Moins de cinq allèles observés."
-    if code == "PM2" and spec["gene"] == "RUNX1":
-        return None, reason + " Couverture à 20× à documenter pour PM2."
-    if code == "PM2" and site.get("hom"):
+    return strength, reason
+
+
+def compare(code, spec, site, values):
+    strength, reason = threshold(spec["tests"][code], spec, values)
+    if code == "BS1" and strength is False and "bs1_supporting" in spec:
+        strength, reason = threshold(spec["bs1_supporting"], spec, values)
+    if not strength:
+        return strength, reason
+    if code != "PM2":
+        if site["group_ac"] < spec["minimum_ac"]:
+            return None, reason + " Moins de cinq allèles observés."
+        return strength, reason
+    if spec["gene"] in ("RUNX1", "DICER1"):
+        if spec["gene"] == "DICER1" and site["ac"] > 1:
+            return None, reason + " Vérifier les comptes par sous-population."
+        ok, note = check(spec["gene"], site)
+        reason += " " + note
+        if not ok:
+            return None, reason
+        if spec["gene"] == "RUNX1":
+            return None, reason + " RUNX1 observé, revue manuelle requise."
+    if site.get("hom"):
         reason += f" Homozygotes à revoir ({site['hom']})."
     return strength, reason
 
 
 def assign(spec, site, rows, allowed):
     values = observations(site, spec)
+    values.update(totals(site, spec) if values else {})
     source = f"{spec['url']} | {site['source']}"
     winner = None
     for code in ("BA1", "BS1", "PM2"):
@@ -121,7 +153,7 @@ def qualified(site, report, ann, rows):
         return False
     if ann.get("population_source") != site["source"]:
         return False
-    if ann.get("population_pass") is not True:
+    if not site.get("no_pass") and ann.get("population_pass") is not True:
         return False
     if report["context"].get("high_penetrance") is False:
         return False
@@ -154,7 +186,10 @@ def evaluate_panel(report, ann, rows, allowed, site, db):
     if not spec:
         return
     if qualified(site, report, ann, rows):
-        assign(spec, site, rows, allowed)
+        if site.get("no_pass"):
+            unobserved(spec, site, rows["PM2"], allowed)
+        else:
+            assign(spec, site, rows, allowed)
     prediction(spec, ann, rows, allowed)
     aliases = report["gene_catalog"].get("disease_aliases", ())
     records = expert_records(db, ann, report["context"], aliases)
@@ -165,7 +200,13 @@ def conflict(code, record):
     rejected = {x.strip().split("_")[0] for x in record["reported_not_met"]}
     if code in rejected:
         return "critère explicitement écarté"
-    if code.startswith("B") and record["classification"].casefold() in {
+    met = {x.strip().split("_")[0] for x in record["reported_met"]}
+    label = record["classification"].casefold()
+    if code == "PM2" and code not in met and label in {
+        "benign", "likely benign", "likely_benign",
+    }:
+        return "classification B/LB opposée à une preuve pathogène"
+    if code.startswith("B") and label in {
         "pathogenic", "likely pathogenic", "likely_pathogenic",
     }:
         return "classification P/LP opposée à une preuve bénigne"

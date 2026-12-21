@@ -15,13 +15,13 @@ Les rapports se consultent et se recalculent hors ligne.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
-La version **0.17.0** évalue des seuils de fréquence propres à neuf
-indications ClinGen. Elle signale les forces discordantes et suspend les
-propositions incompatibles avec une expertise archivée du même contexte.
-Les index SSD 0.16 sont réutilisables sans téléchargement supplémentaire.
+La version **0.18.0** évalue des seuils de fréquence pour 16 indications
+ClinGen. Pour sept gènes, elle croise les index du SSD avec un atlas de
+26 160 positions pour examiner PM2 hors ligne. Les index 0.16 et 0.17
+sont réutilisables directement avec `Comparer-indexes.cmd`.
 
-[Profils et limites](docs/exome.md#fréquences-par-indication-en-017) ·
-[Résultats et protocole](catalogue/benchmark/audit-0.17.md)
+[Profils et limites](docs/exome.md#fréquences-par-indication-en-018) ·
+[Résultats et protocole](catalogue/benchmark/audit-0.18.md)
 
 La version 0.16.0 prépare ClinVar, les associations HPO et AlphaMissense
 en une fois avec `setup-ssd`. La comparaison peut réutiliser les 24 index

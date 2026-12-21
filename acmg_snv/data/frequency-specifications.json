@@ -420,5 +420,221 @@
         "supporting"
       ]
     }
+  },
+  "KCNQ1": {
+    "key": "GN112@1.0",
+    "rule_set": "1562365913",
+    "sha256": "fb398212647a5d41404a363ac8b8a7d9177cfe8f70912d453f04f653b2010c69",
+    "disease": "MONDO:0100316",
+    "mode": "AD",
+    "catalog_mode": "AD",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "AF",
+        ">=",
+        0.004,
+        "standalone"
+      ],
+      "BS1": [
+        "AF",
+        ">=",
+        0.0004,
+        "strong"
+      ],
+      "PM2": [
+        "AF",
+        "<",
+        1e-05,
+        "supporting"
+      ]
+    }
+  },
+  "SERPINC1": {
+    "key": "GN084@1.1",
+    "rule_set": "1528074035",
+    "sha256": "9c052fbc5b424d83bf637f98ee4066650ff0cbddaf120c0ad7714d60ea2bef52",
+    "disease": "MONDO:0013144",
+    "mode": "AD",
+    "catalog_mode": "AD",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "AF",
+        ">=",
+        0.002,
+        "standalone"
+      ],
+      "BS1": [
+        "AF",
+        ">",
+        0.0002,
+        "strong"
+      ],
+      "PM2": [
+        "AF",
+        "<",
+        2e-05,
+        "supporting"
+      ]
+    }
+  },
+  "RPE65": {
+    "key": "GN120@1.0",
+    "rule_set": "1566365968",
+    "sha256": "f8de2fca31533ac7231827e37a977906a34372894bc9ec78b50e98183ed6db54",
+    "disease": "MONDO:0100368",
+    "mode": "AR",
+    "catalog_mode": "AR",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "FAF95",
+        ">=",
+        0.008,
+        "standalone"
+      ],
+      "BS1": [
+        "FAF95",
+        ">=",
+        0.0008,
+        "strong"
+      ],
+      "PM2": [
+        "FAF95",
+        "<=",
+        0.0002,
+        "supporting"
+      ]
+    }
+  },
+  "VHL": {
+    "key": "GN078@1.1",
+    "rule_set": "1527855768",
+    "sha256": "09ed733ebfb7c59d93d7082664426eec9b33356f9ef4dbf1e6a16e916b05c29c",
+    "disease": "MONDO:0008667",
+    "mode": "AD",
+    "catalog_mode": "AD",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "FAF95",
+        ">=",
+        0.000156,
+        "standalone"
+      ],
+      "BS1": [
+        "FAF95",
+        ">=",
+        1.56e-05,
+        "strong"
+      ],
+      "PM2": [
+        "FAF95",
+        "<=",
+        1.56e-06,
+        "supporting"
+      ]
+    }
+  },
+  "ABCA4": {
+    "key": "GN164@1.0",
+    "rule_set": "1670131001",
+    "sha256": "812f230bca568b8d7a99459f04437c1322ff270ca5949c3b3ce170174475a1b5",
+    "disease": "MONDO:0800406",
+    "mode": "AR",
+    "catalog_mode": "AR",
+    "minimum_an": 2001,
+    "minimum_ac": 1,
+    "tests": {
+      "BA1": [
+        "AF",
+        ">",
+        0.163,
+        "standalone"
+      ],
+      "BS1": [
+        "AF",
+        ">",
+        0.0163,
+        "strong"
+      ],
+      "PM2": [
+        "AF_total",
+        "<",
+        0.0001,
+        "supporting"
+      ]
+    },
+    "bs1_supporting": [
+      "AF",
+      ">",
+      0.00163,
+      "supporting"
+    ]
+  },
+  "SCN1A": {
+    "key": "GN067@2.0",
+    "rule_set": "643243144",
+    "sha256": "4b64684ce906adc295feafe00d5458780e8a29f5d37ccbfc9a68a2a3a1ebda99",
+    "disease": "MONDO:0100135",
+    "mode": "AD",
+    "catalog_mode": "AD",
+    "minimum_an": 10000,
+    "minimum_ac": 5,
+    "tests": {
+      "BA1": [
+        "AF",
+        ">",
+        0.0002,
+        "standalone"
+      ],
+      "BS1": [
+        "AF",
+        ">",
+        4e-06,
+        "strong"
+      ],
+      "PM2": [
+        "AC_total",
+        "<=",
+        1,
+        "supporting"
+      ]
+    }
+  },
+  "DICER1": {
+    "key": "GN024@1.5",
+    "rule_set": "643243101",
+    "sha256": "4647a07846999c188dcf3e1f90383b52573e8903ab32118598ff4d36cb9ec4a8",
+    "disease": "MONDO:0100216",
+    "mode": "AD",
+    "catalog_mode": "AD",
+    "minimum_an": 2001,
+    "minimum_ac": 5,
+    "tests": {
+      "BA1": [
+        "AF",
+        ">",
+        0.003,
+        "standalone"
+      ],
+      "BS1": [
+        "AF",
+        ">",
+        0.0003,
+        "strong"
+      ],
+      "PM2": [
+        "AF_total",
+        "<",
+        5e-06,
+        "supporting"
+      ]
+    }
   }
 }
