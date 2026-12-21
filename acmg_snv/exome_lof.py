@@ -5,7 +5,9 @@ from types import SimpleNamespace
 
 from .ann_mane import _intronic_effect, _intronic_sites, _orient
 from .rule_lof import donor_loss, splice_change
-from .transcript_geometry import STOPS, geometry, nmd_geometry, tx_offset
+from .transcript_geometry import (
+    STOPS, geometry, nmd_geometry, nmd_note, tx_offset,
+)
 
 CANONICAL = {"splice_donor_variant", "splice_acceptor_variant"}
 LOSS = CANONICAL | {"stop_gained", "frameshift_variant", "start_lost"}
@@ -75,6 +77,7 @@ def annotate_stop(meta, stop, start, ends, length):
         fields = nmd_geometry(ends, stop, start)
         fields["protein_fraction_lost"] = 1 - aa / length
         meta["computed_lof"] = fields
+        meta["nmd_note"] = nmd_note(ends, stop, start, fields)
     return meta
 
 

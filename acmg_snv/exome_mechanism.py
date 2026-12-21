@@ -30,7 +30,11 @@ def profile(report, ann):
         return
     if ctx.get("vcep_specification") not in (None, "", spec["key"]):
         return
-    fields = ("key", "rule_set", "gene", "inheritance")
+    if guide["inheritance"] != spec.get("catalog_mode", spec["inheritance"]):
+        return
+    if "protein_length" in spec and report["vcep"].get("profile"):
+        return
+    fields = ("key", "rule_set", "gene")
     if all(guide.get(k) == spec[k] for k in fields):
         return spec
 

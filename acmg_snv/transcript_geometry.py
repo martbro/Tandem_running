@@ -1,4 +1,4 @@
-"""Transcript coordinates for PVS1. Sequence predictions remain separate from observations."""
+"""PVS1 transcript coordinates. Keep predictions separate from observations."""
 
 STOPS = {"TGA", "TAA", "TAG"}
 
@@ -13,7 +13,7 @@ def tx_offset(exons, strand, pos):
 
 
 def nmd_geometry(ends, stop, cds_start):
-    """All coordinates are zero-based. Use the first nucleotide of the new stop."""
+    """Use the zero-based coordinate of the first base of the new stop."""
     first = 0
     for number, end in enumerate(ends, 1):
         if stop < end:
@@ -24,8 +24,10 @@ def nmd_geometry(ends, stop, cds_start):
     # Do not decide a boundary-straddling codon or an uncertain 5' window.
     if stop + 2 >= end:
         return {}
-    if number == len(ends) or (number == len(ends) - 1 and end - stop <= 50):
+    if number == len(ends) or ends[-2] - stop <= 50:
         return {"nmd_region": "3prime_escape", "predicted_nmd": False}
+    if ends[-2] - stop <= 55:
+        return {}
     if stop - cds_start < 100:
         return {"nmd_region": "5prime_escape"}
     if stop - cds_start < 200 or end - first > 400:
@@ -33,25 +35,109 @@ def nmd_geometry(ends, stop, cds_start):
     return {"nmd_region": "standard", "predicted_nmd": True}
 
 
-def geometry(record, reference, variant, effect):
-    exons = sorted(record["exon"], reverse=record["strand"] == "-")
+def nmd_note(ends, stop, start, fields):
+    distance = ends[-2] - stop if len(ends) > 1 else None
+    if distance is None:
+        return "Transcrit mono-exon, échappement au NMD prédit."
+    if distance <= 0:
+        return "Arrêt dans le dernier exon, échappement au NMD prédit."
+    label = f"Arrêt à {distance} nt de la dernière jonction."
+    end = next(e for e in ends if e > stop)
+    if stop + 2 >= end:
+        return label + " Codon partagé entre exons, NMD indéterminé."
+    if distance <= 50:
+        return label + " Échappement au NMD prédit."
+    if distance <= 55:
+        return label + " Zone limite de 51 à 55 nt, NMD indéterminé."
+    if stop - start < 200:
+        return label + " Arrêt précoce, réinitiation à examiner."
+    if fields.get("predicted_nmd") is True:
+        return label + " NMD prédit."
+    return label + " Exon de plus de 400 nt, NMD indéterminé."
+
+
+def splice_motif(record, ref, pos, offset):
+    if offset not in (-2, -1, 1, 2):
+        return
+    step = 1 if record["strand"] == "+" else -1
+    anchor = pos - offset * step
+    sites = (1, 2) if offset > 0 else (-2, -1)
+    bases = "".join(ref.base(record["chrom"], anchor + step * n) for n in sites)
+    if step == -1:
+        return bases.translate(str.maketrans("ACGT", "TGCA"))
+    return bases
+
+
+def transcript(record, reference, exons):
+    chunks = []
+    for a, b in exons:
+        seq = reference.sequence(record["chrom"], a, b)
+        if record["strand"] == "-":
+            seq = seq[::-1].translate(str.maketrans("ACGT", "TGCA"))
+        chunks.append(seq)
+    return "".join(chunks)
+
+
+def skipped(meta, seq, start, size, ends):
+    exon = meta["exon_number"]
+    a = ends[exon - 2] if exon > 1 else 0
+    b = ends[exon - 1]
+    if a < start + 3 or b >= start + size - 3 or exon == len(ends):
+        return
+    length = b - a
+    skip = {"splice_out_of_frame": bool(length % 3)}
+    meta["exon_skip_prediction"] = skip
+    if not length % 3:
+        skip["protein_fraction_lost"] = length / (size - 3)
+        return
+    sequence = seq[:a] + seq[b:]
+    remaining = ends[:exon - 1] + [e - length for e in ends[exon:]]
+    for i in range(start + (a - start) // 3 * 3, len(sequence) - 2, 3):
+        codon = sequence[i:i + 3]
+        if set(codon) - set("ACGT"):
+            return
+        if codon in STOPS:
+            skip.update(nmd_geometry(remaining, i, start))
+            if i < start + size - 3:
+                skip["protein_fraction_lost"] = 1 - (i - start) / (size - 3)
+            return
+
+
+def sequence_effects(meta, seq, pos, start, size, ends):
+    terms = meta["terms"]
+    if "stop_lost" in terms:
+        utr = seq[start + size:]
+        if any(utr[i:i + 3] in STOPS for i in range(0, len(utr) - 2, 3)):
+            meta["computed_lof"]["stop_before_polya"] = True
+        elif set(utr) <= set("ACGT"):
+            meta["no_stop_in_annotated_utr"] = True
+    if pos is not None and {"start_lost", "stop_gained"}.intersection(terms):
+        meta["downstream_in_frame_atg_residues"] = [
+            i // 3 + 1
+            for i in range((pos - start) // 3 * 3 + 3, size - 3, 3)
+            if seq[start + i:start + i + 3] == "ATG"
+        ]
+    if {"splice_donor_variant", "splice_acceptor_variant"}.intersection(terms):
+        skipped(meta, seq, start, size, ends)
+
+
+def stop_effect(meta, pos, start, size, ends):
+    codon = (pos - start) // 3
+    stop = start + codon * 3
+    fields = meta["computed_lof"]
+    fields.update(nmd_geometry(ends, stop, start))
+    fields["protein_fraction_lost"] = 1 - codon / (size // 3 - 1)
+    meta.update(
+        nmd_note=nmd_note(ends, stop, start, fields),
+        first_lost_residue=codon + 1,
+        protein_length=size // 3 - 1,
+        cds_stop_start=codon * 3 + 1,
+        last_junction_distance=(ends[-2] - stop if len(ends) > 1 else None),
+    )
+
+
+def project(meta, record, reference, variant, exons):
     strand = record["strand"]
-    sites = [(n, a, b) for n, (a, b) in enumerate(exons, 1) if a <= variant.pos <= b]
-    if not sites and effect.get("splice_offset"):
-        anchor = variant.pos - effect["splice_offset"] * (1 if strand == "+" else -1)
-        sites = [(n, a, b) for n, (a, b) in enumerate(exons, 1) if a <= anchor <= b]
-    if len(sites) != 1:
-        return {}
-    exon, _, _ = sites[0]
-    meta = {
-        "exon_number": exon,
-        "exon_count": len(exons),
-        "strand": strand,
-        "transcript": record["transcript"],
-        "terms": effect["consequence"].split("&"),
-    }
-    if not record["complete_cds"]:
-        return meta
     ends = []
     for a, b in exons:
         ends.append((ends[-1] if ends else 0) + b - a + 1)
@@ -59,63 +145,39 @@ def geometry(record, reference, variant, effect):
     start = tx_offset(exons, strand, cds[0][0 if strand == "+" else 1])
     size = sum(b - a + 1 for a, b, _ in cds)
     pos = tx_offset(exons, strand, variant.pos)
-    fields = {"last_exon": exon == len(exons)}
-    terms = effect["consequence"].split("&")
-    if pos is not None and "stop_gained" in terms:
-        codon = (pos - start) // 3
-        stop = start + codon * 3
-        fields.update(nmd_geometry(ends, stop, start))
-        fields["protein_fraction_lost"] = 1 - codon / (size // 3 - 1)
-        meta.update(
-            first_lost_residue=codon + 1,
-            protein_length=size // 3 - 1,
-            cds_stop_start=codon * 3 + 1,
-            last_junction_distance=(ends[-2] - stop if len(ends) > 1 else None),
+    meta["computed_lof"] = {"last_exon": meta["exon_number"] == len(exons)}
+    terms = meta["terms"]
+    stop = pos is not None and "stop_gained" in terms
+    if stop:
+        stop_effect(meta, pos, start, size, ends)
+    special = {
+        "stop_lost", "start_lost", "splice_donor_variant",
+        "splice_acceptor_variant",
+    }
+    if special.intersection(terms) or (stop and pos - start < 200):
+        seq = transcript(record, reference, exons)
+        sequence_effects(meta, seq, pos, start, size, ends)
+
+
+def geometry(record, reference, variant, effect):
+    strand = record["strand"]
+    exons = sorted(record["exon"], reverse=strand == "-")
+    offset = effect.get("splice_offset") or 0
+    pos = variant.pos - offset * (1 if strand == "+" else -1)
+    sites = [n for n, (a, b) in enumerate(exons, 1) if a <= pos <= b]
+    if len(sites) != 1:
+        return {}
+    meta = {
+        "exon_number": sites[0],
+        "exon_count": len(exons),
+        "strand": strand,
+        "transcript": record["transcript"],
+        "terms": effect["consequence"].split("&"),
+    }
+    if abs(offset) in {1, 2} and hasattr(reference, "base"):
+        meta["splice_motif"] = splice_motif(
+            record, reference, variant.pos, offset
         )
-    sequence_terms = {"stop_lost", "start_lost", "splice_donor_variant", "splice_acceptor_variant"}
-    early_stop = "stop_gained" in terms and pos is not None and pos - start < 200
-    if sequence_terms.intersection(terms) or early_stop:
-        seq = "".join(
-            reference.sequence(record["chrom"], a, b)
-            if strand == "+"
-            else reference.sequence(record["chrom"], a, b)[::-1].translate(
-                str.maketrans("ACGT", "TGCA")
-            )
-            for a, b in exons
-        )
-        if "stop_lost" in terms:
-            utr = seq[start + size :]
-            codons = [utr[i : i + 3] for i in range(0, len(utr) - 2, 3)]
-            if any(c in STOPS for c in codons):
-                fields["stop_before_polya"] = True
-            elif set(utr) <= set("ACGT"):
-                meta["no_stop_in_annotated_utr"] = True
-        if "start_lost" in terms or early_stop:
-            meta["downstream_in_frame_atg_residues"] = [
-                i // 3 + 1
-                for i in range((pos - start) // 3 * 3 + 3, size - 3, 3)
-                if seq[start + i : start + i + 3] == "ATG"
-            ]
-        if sequence_terms.intersection(terms) - {"stop_lost", "start_lost"}:
-            # One possible event only. A reviewed record must identify exon skipping.
-            a = ends[exon - 2] if exon > 1 else 0
-            b = ends[exon - 1]
-            if start + 3 <= a and b < start + size - 3 and exon < len(ends):
-                length = b - a
-                skip = {"splice_out_of_frame": bool(length % 3)}
-                if length % 3:
-                    sequence = seq[:a] + seq[b:]
-                    for i in range(start + (a - start) // 3 * 3, len(sequence) - 2, 3):
-                        codon = sequence[i : i + 3]
-                        if set(codon) - set("ACGT"):
-                            break
-                        if codon in STOPS:
-                            new_ends = ends[: exon - 1] + [e - length for e in ends[exon:]]
-                            skip.update(nmd_geometry(new_ends, i, start))
-                            if i < start + size - 3:
-                                skip["protein_fraction_lost"] = 1 - (i - start) / (size - 3)
-                            break
-                else:
-                    skip["protein_fraction_lost"] = length / (size - 3)
-                meta["exon_skip_prediction"] = skip
-    return meta | {"computed_lof": fields}
+    if record["complete_cds"]:
+        project(meta, record, reference, variant, exons)
+    return meta

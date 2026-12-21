@@ -49,5 +49,37 @@ def compare(refs, after):
     legacy = [r for r in refs if r["gene"] in LEGACY]
     return dict(
         all=subset(refs, calls), panel_genes=subset(subset_refs, calls),
-        panel_017=subset(legacy, calls),
+        panel_017=subset(legacy, calls), pvs1=loss_audit(refs, calls),
     )
+
+
+def consequence(call):
+    if call.get("criteria") is None:
+        return "unresolved"
+    effect = call.get("effect") or ""
+    if effect in {"stop_gained", "start_lost"}:
+        return effect
+    if effect in {"splice_donor_variant", "splice_acceptor_variant"}:
+        return "canonical"
+    return "other"
+
+
+def loss_audit(refs, calls):
+    """Keep unknown outputs and non-expert proposals visible in each group."""
+    groups = {}
+    for ref in refs:
+        call = calls[ref["key"]]
+        counts = groups.setdefault(consequence(call), Counter())
+        counts["n"] += 1
+        label = ref.get("met", {}).get("PVS1")
+        strength = (call.get("criteria") or {}).get("PVS1")
+        proposed = (call.get("panel_suspended") or {}).get("PVS1")
+        counts["expert"] += bool(label)
+        counts["applied"] += bool(strength)
+        counts["recovered"] += bool(strength and label)
+        counts["same_strength"] += bool(strength and strength == label)
+        counts["suspended"] += bool(proposed)
+        if "PVS1" in ref.get("negative", []):
+            counts["against_negative_before"] += bool(proposed or strength)
+            counts["against_negative"] += bool(strength)
+    return groups

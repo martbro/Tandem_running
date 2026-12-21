@@ -3,6 +3,7 @@
 import re
 
 from .model import Variant
+from .panel_loss import INITIATION, caution, coding_limit, splice_defect
 from .rule_comparison import protein
 from .rule_prediction import splice_effect_predicted
 from .rule_results import number
@@ -85,15 +86,21 @@ def loss(spec, row):
     gene = spec["gene"]
     if row["consequence"] == "start_lost":
         return {
-            "PAH": "strong", "CTLA4": "moderate", "GUCY2D": "very_strong",
+            **INITIATION, "PAH": "strong", "CTLA4": "moderate",
+            "GUCY2D": "very_strong",
         }.get(gene), "Perte du codon initiateur sur " + spec["transcript"]
     meta = row.get("transcript_geometry", {})
     codon = meta.get("first_lost_residue")
     match = re.search(r":c\.(\d+)[ACGT]>[ACGT]$", row.get("hgvsc", ""))
     if not match or not codon or (int(match[1]) + 2) // 3 != codon:
         return None, ""
-    strength = stop_strength(gene, codon, int(match[1]), meta)
-    return strength, f"{row['hgvsc']} · arrêt au codon {codon}"
+    why = f"{row['hgvsc']} · arrêt au codon {codon}. {meta.get('nmd_note', '')}"
+    if "protein_length" in spec:
+        if meta.get("protein_length") != spec["protein_length"] or codon < 2:
+            return None, "Longueur protéique ou codon à vérifier."
+        level, note = coding_limit(gene, codon, int(match[1]), meta)
+        return level, why + " " + note[0].upper() + note[1:].rstrip(".") + "."
+    return stop_strength(gene, codon, int(match[1]), meta), why
 
 
 def regional_strength(gene, ref, pos):
@@ -141,27 +148,62 @@ def regional(spec, ann, rows, allowed):
     award(rows, allowed, spec, "PM1", strength, why)
 
 
+def prediction(spec, row, ann):
+    canonical = {"splice_donor_variant", "splice_acceptor_variant"}
+    if row["consequence"] in canonical:
+        if not splice_defect(spec, row, ann):
+            return None, "Défaut d’épissage à confirmer selon le panel."
+        return "very_strong", f"{row['hgvsc']} · site canonique RPE65."
+    if splice_effect_predicted(ann) or "splice" in str(
+        ann.get("all_consequences", "")
+    ):
+        return None, "Effet d’épissage concurrent à vérifier."
+    level, why = loss(spec, row)
+    if not level and row["consequence"] == "start_lost":
+        return None, "Initiation alternative et sauvetage à examiner."
+    return level, why
+
+
+def loss_rule(spec, store, report, ann, rows, allowed):
+    target = rows["PVS1"]
+    if target["status"] != "not_evaluable":
+        return
+    if any(rows[c]["status"] == "applied" for c in ("PS3", "PP3", "PM4")):
+        target["reason"] += " Indépendance avec PS3, PP3 ou PM4 à vérifier."
+        return
+    blocked = caution(ann, report, rows)
+    if blocked:
+        target["reason"] += " " + blocked
+        return
+    row = native(store, report["variant"]["key"], ann)
+    if not row:
+        target["reason"] += " Projection MANE concordante requise."
+        return
+    level, why = prediction(spec, row, ann)
+    if not level:
+        why = why or "Seuil du panel ou transcrit à vérifier."
+        target.update(reason=f"{spec['key']} · {why}", source=spec["source"])
+        return
+    award(rows, allowed, spec, "PVS1", level, why)
+
+
 def apply_specific(spec, store, report, ann, rows, allowed):
     if not spec or spec["mechanism"] != "LOF":
         return
-    lof = ann.get("lof") or {}
     term = ann.get("consequence")
-    if term not in {"missense_variant", "start_lost", "stop_gained"}:
+    if term in {"start_lost", "stop_gained", "splice_donor_variant",
+                "splice_acceptor_variant"}:
+        return loss_rule(spec, store, report, ann, rows, allowed)
+    if term != "missense_variant" or "protein_length" in spec:
         return
+    lof = ann.get("lof") or {}
     if splice_effect_predicted(ann) or lof.get("rna_confirmed"):
         return
     if "splice" in str(ann.get("all_consequences", "")):
         return
     if lof.get("rescue_possible") or lof.get("transcript_relevant") is False:
         return
-    row = native(store, report["variant"]["key"], ann)
-    if not row:
+    if not report.get("pm1_atlas", {}).get("position"):
         return
-    if term == "missense_variant":
-        if not report.get("pm1_atlas", {}).get("position"):
-            return
+    if native(store, report["variant"]["key"], ann):
         return regional(spec, ann, rows, allowed)
-    if any(rows[c]["status"] == "applied" for c in ("PS3", "PP3", "PM4")):
-        return
-    level, why = loss(spec, row)
-    award(rows, allowed, spec, "PVS1", level, why)

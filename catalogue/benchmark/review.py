@@ -102,7 +102,7 @@ def table(stats):
         )
     rows.append("</table><p>Le contrôle utilise les avis ClinGen archivés. "
                 "Cette comparaison est descriptive et non indépendante.</p>")
-    return "".join(rows)
+    return "".join(rows) + loss_table(stats["clingen"].get("pvs1"))
 
 
 def display(name, data):
@@ -161,3 +161,27 @@ def experts(folder, result):
             "genebe_retrouve genebe_meme_force genebe_contre_negatif",
             rows,
         )
+
+
+def loss_table(groups):
+    if not groups:
+        return ""
+    labels = {
+        "stop_gained": "Non-sens", "start_lost": "Perte d’initiateur",
+        "canonical": "Épissage canonique", "other": "Autre ou combiné",
+        "unresolved": "Indication non résolue",
+    }
+    rows = [
+        "<h3>PVS1 par conséquence dans l’indication de référence</h3>",
+        "<table cellpadding=5><tr><th>Conséquence<th>Experts +"
+        "<th>Retrouvés<th>Même force<th>Suspensions",
+    ]
+    for key, label in labels.items():
+        counts = groups.get(key)
+        if counts:
+            rows.append(
+                f"<tr><td>{label}<td>{counts['expert']}"
+                f"<td>{counts['recovered']}<td>{counts['same_strength']}"
+                f"<td>{counts['suspended']}"
+            )
+    return "".join(rows) + "</table>"

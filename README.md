@@ -15,7 +15,15 @@ Les rapports se consultent et se recalculent hors ligne.
 
 ## Prioriser les variants d’un exome ou d’un génome
 
-La version **0.18.0** évalue des seuils de fréquence pour 16 indications
+La version **0.19.0** ajoute 13 profils partiels de perte de fonction.
+Les rapports expliquent la position du codon stop, la prédiction de
+dégradation de l’ARN et les situations à examiner. Pour répéter le test
+sur les index existants, exécuter `Comparer-indexes.cmd`.
+
+[Règles PVS1](docs/exome.md#pvs1-et-dégradation-de-larn-en-019) ·
+[Résultats et limites](catalogue/benchmark/audit-0.19.md)
+
+La version 0.18.0 évalue des seuils de fréquence pour 16 indications
 ClinGen. Pour sept gènes, elle croise les index du SSD avec un atlas de
 26 160 positions pour examiner PM2 hors ligne. Les index 0.16 et 0.17
 sont réutilisables directement avec `Comparer-indexes.cmd`.
