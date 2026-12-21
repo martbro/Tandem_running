@@ -103,6 +103,8 @@ def _add_predictions(annotation, row):
     if delta_scores:
         scores["spliceai"] = max(delta_scores)
         annotation["spliceai_complete"] = len(delta_scores) == 4
+        if len(delta_scores) == 4:
+            annotation["spliceai_deltas"] = delta_scores
     for predictor, score in scores.items():
         if score is not None:
             annotation[predictor] = score
@@ -117,7 +119,8 @@ def merge_predictions(target, record, source=None):
         target[name] = record[name]
         target[name + "_source"] = source or record[name + "_source"]
         if name == "spliceai":
-            for key in ("spliceai_complete", "spliceai_donor_loss"):
+            fields = ("spliceai_complete", "spliceai_donor_loss")
+            for key in (*fields, "spliceai_deltas"):
                 target.pop(key, None)
                 if key in record:
                     target[key] = record[key]

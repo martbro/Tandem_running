@@ -3,7 +3,8 @@
 import re
 
 from .model import Variant
-from .panel_loss import INITIATION, caution, coding_limit, splice_defect
+from .panel_loss import INITIATION, caution, coding_limit
+from .panel_splice import decision
 from .rule_comparison import protein
 from .rule_prediction import splice_effect_predicted
 from .rule_results import number
@@ -148,12 +149,10 @@ def regional(spec, ann, rows, allowed):
     award(rows, allowed, spec, "PM1", strength, why)
 
 
-def prediction(spec, row, ann):
+def prediction(spec, row, ann, target):
     canonical = {"splice_donor_variant", "splice_acceptor_variant"}
     if row["consequence"] in canonical:
-        if not splice_defect(spec, row, ann):
-            return None, "Défaut d’épissage à confirmer selon le panel."
-        return "very_strong", f"{row['hgvsc']} · site canonique RPE65."
+        return decision(spec, row, ann, target)
     if splice_effect_predicted(ann) or "splice" in str(
         ann.get("all_consequences", "")
     ):
@@ -179,7 +178,7 @@ def loss_rule(spec, store, report, ann, rows, allowed):
     if not row:
         target["reason"] += " Projection MANE concordante requise."
         return
-    level, why = prediction(spec, row, ann)
+    level, why = prediction(spec, row, ann, target)
     if not level:
         why = why or "Seuil du panel ou transcrit à vérifier."
         target.update(reason=f"{spec['key']} · {why}", source=spec["source"])

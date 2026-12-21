@@ -7,7 +7,8 @@ from .rule_results import number
 NMD_ONLY = {"ITGA2B", "ITGB3", "IL2RG", "ADA", "DCLRE1C", "ACADVL"}
 INITIATION = {
     "GAA": "strong", "ACADVL": "strong", "RPE65": "strong",
-    "HNF4A": "strong", "GCK": "supporting",
+    "HNF4A": "strong", "GCK": "supporting", "GAMT": "moderate",
+    "HNF1A": "very_strong", "IDUA": "very_strong",
 }
 
 
