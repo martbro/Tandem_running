@@ -42,7 +42,7 @@ class Specific(unittest.TestCase):
             return self.engine.classify(v, ctx, ann | extra)
 
     def test_scopes(self):
-        self.assertEqual(len(profiles()), 12)
+        self.assertEqual(len(profiles()), 25)
         for (gene, disease, mode, tx), profile in profiles().items():
             scope = self.engine.catalog.resolve(gene, disease, mode)
             guide, = [g for g in scope["guidance"] if g["exact"]]

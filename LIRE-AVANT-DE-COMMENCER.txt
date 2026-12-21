@@ -1,10 +1,10 @@
-Tandem Running 0.18.0 • Windows x64 • Recherche non commerciale
+Tandem Running 0.19.0 • Windows x64 • Recherche non commerciale
 
 Extraire entièrement le ZIP dans un nouveau dossier accessible en écriture.
 Fermer les autres instances de Tandem. Le kit inclut Python et les cinq
 séries de test publiques avec les prédictions GeneBe figées.
 
-Si le test 0.16 ou 0.17 avec ClinVar et AlphaMissense a déjà réussi, passer
+Si le test 0.16, 0.17 ou 0.18 avec ClinVar et AlphaMissense a déjà réussi, passer
 directement à l’étape 2. Aucun nouveau téléchargement n’est requis.
 Après calcul, le fichier bilan.json contient les cibles publiques manquées
 et les mesures par critère. Garder les anciennes analyses séparées.
@@ -19,7 +19,7 @@ Si les 24 index gnomAD v4.1.1 sont déjà dans D:\Tandem\ressources
    documentée dans docs/exome.md, section « Comparaison sur SSD ».
 2. Hors connexion, double-cliquer sur Comparer-indexes.cmd.
    Ce lanceur réutilise les 24 index sans relire les VCF gnomAD.
-3. Ouvrir D:\Tandem\bench-018\bilan.html. Si le dossier existait déjà,
+3. Ouvrir D:\Tandem\bench-019\bilan.html. Si le dossier existait déjà,
    lire le nouveau chemin dans la fenêtre en fin de calcul.
 
 Lors de la première indexation de gnomAD

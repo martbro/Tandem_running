@@ -15,7 +15,7 @@ if "%rc%"=="0" echo OK
 pause
 exit /b %rc%
 """
-COMPARE = r"""set "out=D:\Tandem\bench-018"
+COMPARE = r"""set "out=D:\Tandem\bench-019"
 if exist "%out%" set "out=%out%-%RANDOM%"
 call "%~dp0Tandem.cmd" benchmark-ssd --bench "%~dp0bench" ^
  --source "D:\Gnomad.exomes.v4.1.1" ^

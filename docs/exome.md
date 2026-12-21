@@ -1,4 +1,4 @@
-# Prioriser un exome GRCh38 avec Tandem 0.18.0
+# Prioriser un exome GRCh38 avec Tandem 0.19.0
 
 **Usage de recherche.** La liste initiale organise la revue. Un rang bas ou
 une liste vide ne permettent pas d’écarter un diagnostic. Sur 91 paires de réplication,
@@ -350,6 +350,63 @@ Les quatre deltas sont requis pour ce format. Les sources sont appariées à
 l’allèle et au gène. Les scores déjà annotés ont priorité, puis viennent
 INFO/SpliceAI du cas et l’index. Pour le donneur +2T>C, c’est DS_DL qui
 renseigne la perte du donneur, même si une autre composante est plus élevée.
+
+### PVS1 et dégradation de l’ARN en 0.19
+
+Pour chaque arrêt prématuré, lire la justification du critère et la colonne
+`pvs1_review` du TSV. Tandem mesure la distance entre le début du nouveau
+codon stop et la dernière jonction du transcrit épissé. Pour les petits
+indels, il reconstruit les jonctions après modification de la séquence.
+
+- Dans le dernier exon ou les 50 nucléotides avant la dernière jonction,
+  un échappement à la dégradation de l’ARN (NMD) est prédit.
+- De 51 à 55 nucléotides, le calcul général reste indéterminé. Un codon
+  réparti sur deux exons reste également en revue.
+- Plus en amont, Tandem signale les arrêts dans les 200 premiers
+  nucléotides codants et les exons de plus de 400 nucléotides. Ces
+  précautions logicielles laissent la possibilité d’une réinitiation
+  ou d’un échappement. Ailleurs, le modèle prédit le NMD.
+
+Un seuil explicite du panel peut fixer la force indépendamment du NMD.
+Les forces très forte, forte, modérée et d’appui valent respectivement
+8, 4, 2 et 1 points. Les règles ci-dessous concernent les **SNV**
+avec conséquence concordante, dans l’indication précise des
+[profils versionnés](../acmg_snv/data/mechanisms.json). La colonne MONDO
+donne le suffixe de l’identifiant. Les règles restent partielles.
+
+| Gène | CSpec | MONDO et transmission | Branche implémentée |
+|---|---|---|---|
+| GAA | GN010@2.0 | 0009290 AR | Arrêt avant le codon 916 très fort. Après 916, modéré si échappement prédit. Codon 916 en revue. Perte de l’initiateur forte. |
+| HNF1A | GN017@3.1 | 0015967 AD | Non-sens avant c.1768 très fort, de c.1769 à c.1803 fort, puis d’appui. Limite c.1768 en revue. |
+| HNF4A | GN085@4.0 | 0015967 AD | Arrêt jusqu’au codon 419 très fort, puis d’appui. Perte de l’initiateur forte. |
+| GCK | GN086@3.1 | 0015967 semi-dominant | Non-sens avec NMD prédit ou en exon 10 très fort. Perte de l’initiateur d’appui. |
+| RPE65 | GN120@1.0 | 0100368 AR | Codons 2 à 528 très fort, 529 à 533 fort. Perte de l’initiateur forte. Atteinte canonique admissible très forte. |
+| GAMT | GN026@2.0 | 0012999 AR | Avec NMD prédit très fort. Si échappement prédit, perte > 10 % forte, < 10 % modérée. |
+| ACADVL | GN021@2.2 | 0008723 AR | Avec NMD prédit très fort. Perte de l’initiateur forte. |
+| ITGA2B et ITGB3 | GN011@2.1 | 0100326 AR | Non-sens avec NMD prédit très fort, uniquement dans la thrombasthénie de Glanzmann. |
+| IL2RG | GN129@2.2 | 0010315 XL | Non-sens avec NMD prédit très fort. |
+| ADA | GN114@2.2 | 0007064 AR | Non-sens avec NMD prédit très fort. |
+| DCLRE1C | GN116@2.2 | 0011225 AR | Non-sens avec NMD prédit très fort. |
+| DICER1 | GN024@1.5 | 0100216 AD | Non-sens avec NMD prédit avant Pro1850 très fort. |
+
+Pour GAA, HNF1A, GAMT, ITGA2B et ITGB3, le champ de transmission
+du catalogue CSpec est vide. Tandem limite chaque règle au mode indiqué
+ci-dessus. Pour HNF4A et GCK, les séquences codantes des versions citées
+et des versions embarquées ont été comparées à RefSeq. Les empreintes
+figurent dans l’[audit](../catalogue/benchmark/audit-0.19.md).
+
+Pour RPE65, Tandem vérifie le motif GT ou AG de référence sur le brin
+du transcrit et la position intronique ±1 ou ±2. Le changement +2T>C
+reste en revue. Si SpliceAI est fourni, la perte du site concerné doit
+atteindre 0,2. Un maximum isolé ne suffit pas. Le saut de l’exon demeure
+une hypothèse. Les autres profils ne transforment pas automatiquement
+un saut simulé en preuve PVS1.
+
+Un signal d’épissage concurrent pour un non-sens, une réserve LOFTEE,
+un transcrit de secours fonctionnel signalé ou une discordance avec
+l’expertise du même contexte demandent une revue. Une proposition
+suspendue reste visible sans point ni bonus PVS1. Les résultats restent
+provisoires et ne remplacent pas la validation du laboratoire.
 
 ### Examiner PVS1 et les variants courts
 
@@ -756,7 +813,7 @@ dans `D:\Gnomad.exomes.v4.1.1`. Les fichiers sources restent en lecture seule.
    aucune de ces trois sources et ne transmet aucun variant.
 2. Hors connexion, lancer `Comparer-indexes.cmd`. Il contrôle les 24 index
    gnomAD existants dans `D:\Tandem\ressources` sans relire les VCF.
-3. Ouvrir `D:\Tandem\bench-018\bilan.html`. Le lanceur affiche le chemin
+3. Ouvrir `D:\Tandem\bench-019\bilan.html`. Le lanceur affiche le chemin
    utilisé si le dossier existait déjà. L’ancienne analyse est conservée.
 
 `Installer-ressources.cmd` lance `setup-ssd`. Le cache se trouve dans
@@ -786,7 +843,7 @@ par ancêtres HPO reste facultative et demande `index-hpo`.
    les index dans `D:\Tandem\ressources`. Une interruption de l’import permet
    une reprise par chromosome. Garder le SSD branché et éviter la mise en
    veille pendant les calculs.
-3. Ouvrir `D:\Tandem\bench-018\bilan.html`. Si le dossier existe déjà, le
+3. Ouvrir `D:\Tandem\bench-019\bilan.html`. Si le dossier existe déjà, le
    lanceur ajoute un suffixe et affiche le nouveau chemin en fin de calcul.
 
 Les index locaux ClinVar/HPO, AlphaMissense et SpliceAI restent facultatifs.

@@ -8,6 +8,14 @@ champs GRCh38 de chaque allèle public, sans classe, contexte ni génotype.
 Ne jamais envoyer de données du laboratoire. Consulter les conditions
 d’accès de [GeneBe](https://genebe.net/api) avant des séries volumineuses.
 
+## Tandem 0.19.0
+
+[Bilan SSD 0.18 et comparaison de PVS1](audit-0.19.md).
+Les champs de `series.clingen.audit.clingen.pvs1` et le tableau HTML
+distinguent non-sens, pertes d’initiateur, atteintes canoniques, autres
+conséquences et contextes non résolus. Les suspensions PVS1 dues aux
+avis ClinGen sont également comptées avant et après contrôle.
+
 ## Tandem 0.18.0
 
 [Bilan SSD 0.17 et essai ciblé de couverture PM2](audit-0.18.md).

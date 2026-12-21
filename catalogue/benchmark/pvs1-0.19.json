@@ -1,0 +1,162 @@
+{
+  "0.18.0": {
+    "by_effect": {
+      "canonical": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 0,
+        "expert": 232,
+        "n": 238,
+        "recovered": 0,
+        "same_strength": 0,
+        "suspended": 0
+      },
+      "other": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 0,
+        "expert": 71,
+        "n": 3721,
+        "recovered": 0,
+        "same_strength": 0,
+        "suspended": 0
+      },
+      "start_lost": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 3,
+        "expert": 24,
+        "n": 27,
+        "recovered": 3,
+        "same_strength": 3,
+        "suspended": 0
+      },
+      "stop_gained": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 43,
+        "expert": 340,
+        "n": 355,
+        "recovered": 43,
+        "same_strength": 43,
+        "suspended": 0
+      },
+      "unresolved": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 0,
+        "expert": 27,
+        "n": 659,
+        "recovered": 0,
+        "same_strength": 0,
+        "suspended": 0
+      }
+    },
+    "by_gene_applied": {
+      "CTLA4": 3,
+      "GUCY2D": 3,
+      "IDUA": 12,
+      "PAH": 23,
+      "RS1": 5
+    },
+    "n": 5000,
+    "retained": {
+      "applied": 46,
+      "comparable": 46,
+      "expert": 694,
+      "recovered": 46,
+      "same_strength": 46,
+      "unknown_output": 27
+    }
+  },
+  "0.19.0": {
+    "before_panel_guard": {
+      "against_negative": 1,
+      "applied": 146,
+      "comparable": 145,
+      "expert": 694,
+      "recovered": 145,
+      "same_strength": 140,
+      "unknown_output": 27
+    },
+    "by_effect": {
+      "canonical": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 4,
+        "expert": 232,
+        "n": 238,
+        "recovered": 4,
+        "same_strength": 4,
+        "suspended": 0
+      },
+      "other": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 0,
+        "expert": 71,
+        "n": 3721,
+        "recovered": 0,
+        "same_strength": 0,
+        "suspended": 0
+      },
+      "start_lost": {
+        "against_negative": 0,
+        "against_negative_before": 1,
+        "applied": 9,
+        "expert": 24,
+        "n": 27,
+        "recovered": 9,
+        "same_strength": 9,
+        "suspended": 4
+      },
+      "stop_gained": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 127,
+        "expert": 340,
+        "n": 355,
+        "recovered": 127,
+        "same_strength": 127,
+        "suspended": 2
+      },
+      "unresolved": {
+        "against_negative": 0,
+        "against_negative_before": 0,
+        "applied": 0,
+        "expert": 27,
+        "n": 659,
+        "recovered": 0,
+        "same_strength": 0,
+        "suspended": 0
+      }
+    },
+    "by_gene_applied": {
+      "ACADVL": 5,
+      "ADA": 4,
+      "CTLA4": 3,
+      "DCLRE1C": 4,
+      "GAA": 19,
+      "GAMT": 5,
+      "GUCY2D": 3,
+      "HNF1A": 13,
+      "HNF4A": 12,
+      "IDUA": 12,
+      "IL2RG": 6,
+      "ITGA2B": 13,
+      "ITGB3": 3,
+      "PAH": 23,
+      "RPE65": 10,
+      "RS1": 5
+    },
+    "n": 5000,
+    "retained": {
+      "applied": 140,
+      "comparable": 140,
+      "expert": 694,
+      "recovered": 140,
+      "same_strength": 140,
+      "unknown_output": 27
+    }
+  }
+}

@@ -54,6 +54,7 @@ def rescue(db, ann, ctx):
 
 def loss_note(ann, rescue):
     notes = []
+    nmd = (ann.get("transcript_geometry") or {}).get("nmd_note")
     other = rescue.get("other_mane")
     if other:
         notes.append("Autres transcrits MANE à vérifier " + ", ".join(other))
@@ -70,6 +71,8 @@ def loss_note(ann, rescue):
         ])))
     if notes:
         notes.append("Sauvetage et rôle critique à vérifier.")
+    if nmd and not ann.get("projection_conflict"):
+        notes.insert(0, nmd)
     return " · ".join(notes)
 
 
